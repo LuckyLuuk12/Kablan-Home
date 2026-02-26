@@ -1,11 +1,14 @@
+<script lang="ts">
+  import Navbar from "$lib/components/Navbar.svelte";
+</script>
+
 <svelte:head>
   <title>Terms of Service — Luuk (Kablan)</title>
-  <meta name="description" content="Terms of Service for Luuk's personal site and project hub." />
+  <meta
+    name="description"
+    content="Terms of Service for Luuk's personal site and project hub."
+  />
 </svelte:head>
-
-<script lang="ts">
-  import Navbar from '$lib/components/Navbar.svelte';
-</script>
 
 <Navbar />
 
@@ -16,7 +19,9 @@
         <i class="fa-solid fa-file-contract"></i>
         Terms of Service
       </div>
-      <h1 class="hero-title">Simple <span class="gradient-text">Terms</span></h1>
+      <h1 class="hero-title">
+        Simple <span class="gradient-text">Terms</span>
+      </h1>
       <p class="hero-lead">
         By using this site, you agree to these straightforward terms.
       </p>
@@ -27,8 +32,9 @@
     <div class="container">
       <div class="intro-card">
         <p>
-          This is a personal site maintained by an individual. The following terms are simple
-          and designed to protect both you and me. This is not legal advice.
+          This is a personal site maintained by an individual. The following
+          terms are simple and designed to protect both you and me. This is not
+          legal advice.
         </p>
       </div>
 
@@ -39,13 +45,14 @@
           </div>
           <h2>Use of Site</h2>
           <p>
-            All content on this site is provided "as-is" for informational and reference purposes.
-            You may browse the site, follow links to projects and subdomains, and use any openly
-            shared tools or resources responsibly.
+            All content on this site is provided "as-is" for informational and
+            reference purposes. You may browse the site, follow links to
+            projects and subdomains, and use any openly shared tools or
+            resources responsibly.
           </p>
           <p>
-            Do not attempt to disrupt the site, access unauthorized areas, or misuse any services
-            or content provided.
+            Do not attempt to disrupt the site, access unauthorized areas, or
+            misuse any services or content provided.
           </p>
         </div>
 
@@ -55,12 +62,14 @@
           </div>
           <h2>Intellectual Property</h2>
           <p>
-            All original content, code, and creative work on this site is owned by Luuk (Kablan)
-            unless otherwise stated. Many projects are open-source and licensed accordingly—check
-            individual repositories for specific licenses.
+            All original content, code, and creative work on this site is owned
+            by Luuk (Kablan) unless otherwise stated. Many projects are
+            open-source and licensed accordingly—check individual repositories
+            for specific licenses.
           </p>
           <p>
-            Do not copy, redistribute, or claim ownership of proprietary content without permission.
+            Do not copy, redistribute, or claim ownership of proprietary content
+            without permission.
           </p>
         </div>
 
@@ -70,12 +79,13 @@
           </div>
           <h2>Disclaimer of Warranties</h2>
           <p>
-            This site and its content are provided without warranties of any kind. I make no
-            guarantees about the accuracy, reliability, or availability of the site or its links.
+            This site and its content are provided without warranties of any
+            kind. I make no guarantees about the accuracy, reliability, or
+            availability of the site or its links.
           </p>
           <p>
-            Use of any tools, code, or information is at your own risk. I am not liable for any
-            damages or issues arising from the use of this site.
+            Use of any tools, code, or information is at your own risk. I am not
+            liable for any damages or issues arising from the use of this site.
           </p>
         </div>
 
@@ -85,12 +95,12 @@
           </div>
           <h2>Changes to Terms</h2>
           <p>
-            I may update these terms from time to time. Continued use of the site after changes
-            constitutes acceptance of the updated terms.
+            I may update these terms from time to time. Continued use of the
+            site after changes constitutes acceptance of the updated terms.
           </p>
           <p>
-            For significant changes, I'll make a reasonable effort to notify users through the site
-            or linked channels.
+            For significant changes, I'll make a reasonable effort to notify
+            users through the site or linked channels.
           </p>
         </div>
       </div>
@@ -98,14 +108,24 @@
       <div class="contact-card">
         <h2>Questions?</h2>
         <p>
-          If you have questions about these terms, reach out via the <a href="/about">About page</a> or contact me directly:
+          If you have questions about these terms, reach out via the <a
+            href="/about">About page</a
+          > or contact me directly:
         </p>
         <div class="contact-links">
-          <a href="https://github.com/LuckyLuuk12" target="_blank" class="contact-link">
+          <a
+            href="https://luuk.kablan.nl/github"
+            target="_blank"
+            class="contact-link"
+          >
             <i class="fa-brands fa-github"></i>
             <span>GitHub</span>
           </a>
-          <a href="https://www.linkedin.com/in/luuk-kablan/" target="_blank" class="contact-link">
+          <a
+            href="https://luuk.kablan.nl/linkedin"
+            target="_blank"
+            class="contact-link"
+          >
             <i class="fa-brands fa-linkedin"></i>
             <span>LinkedIn</span>
           </a>
@@ -125,7 +145,11 @@
   .hero-section {
     position: relative;
     padding: 4rem 2rem 2rem;
-    background: linear-gradient(180deg, rgba(236, 72, 153, 0.05) 0%, transparent 100%);
+    background: linear-gradient(
+      180deg,
+      rgba(236, 72, 153, 0.05) 0%,
+      transparent 100%
+    );
     text-align: center;
   }
 
@@ -157,7 +181,11 @@
   }
 
   .gradient-text {
-    background: linear-gradient(135deg, var(--secondary-400), var(--primary-400));
+    background: linear-gradient(
+      135deg,
+      var(--secondary-400),
+      var(--primary-400)
+    );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -217,7 +245,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, var(--secondary-600), var(--secondary-700));
+    background: linear-gradient(
+      135deg,
+      var(--secondary-600),
+      var(--secondary-700)
+    );
     border-radius: 0.75rem;
     margin-bottom: 1rem;
   }
@@ -245,7 +277,11 @@
   }
 
   .contact-card {
-    background: linear-gradient(135deg, rgba(236, 72, 153, 0.1), rgba(139, 92, 246, 0.1));
+    background: linear-gradient(
+      135deg,
+      rgba(236, 72, 153, 0.1),
+      rgba(139, 92, 246, 0.1)
+    );
     border: 1px solid rgba(236, 72, 153, 0.3);
     border-radius: 1rem;
     padding: 2.5rem;

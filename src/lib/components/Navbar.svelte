@@ -2,32 +2,32 @@
 no description yet
 -->
 <script lang="ts">
-  import { page } from '$app/stores';
-  
+  import { page } from "$app/stores";
+
   let mobileMenuOpen = false;
   let expandedGroups: Record<string, boolean> = {};
-  
+
   const navGroups = [
-    { 
-      name: 'About', 
-      path: '/about',
-      children: []
+    {
+      name: "About",
+      path: "/about",
+      children: [],
     },
-    { 
-      name: 'Projects', 
-      path: '/projects',
-      children: []
+    {
+      name: "Projects",
+      path: "/projects",
+      children: [],
     },
-    { 
-      name: 'More', 
-      path: '#',
+    {
+      name: "More",
+      path: "#",
       children: [
-        { name: 'Privacy Policy', path: '/privacy' },
-        { name: 'Terms of Service', path: '/terms' }
-      ]
-    }
+        { name: "Privacy Policy", path: "/privacy" },
+        { name: "Terms of Service", path: "/terms" },
+      ],
+    },
   ];
-  
+
   function toggleGroup(groupName: string) {
     expandedGroups[groupName] = !expandedGroups[groupName];
   }
@@ -35,32 +35,36 @@ no description yet
 
 <nav class="navbar">
   <div class="navbar-container">
-    <a href="/" class="navbar-brand gradient-primary-secondary">
-      <span class="brand-text">Kablan Home</span>
+    <a href="/" class="navbar-brand">
+      <span class="brand-text">Kablan.nl</span>
     </a>
-    
-    <button 
+
+    <button
       class="mobile-menu-toggle"
-      on:click={() => mobileMenuOpen = !mobileMenuOpen}
+      on:click={() => (mobileMenuOpen = !mobileMenuOpen)}
       aria-label="Toggle mobile menu"
     >
       <i class="fa-solid {mobileMenuOpen ? 'fa-times' : 'fa-bars'}"></i>
     </button>
-    
+
     <div class="navbar-menu" class:open={mobileMenuOpen}>
       {#each navGroups as group}
         <div class="nav-group">
-          <a 
-            href={group.path} 
+          <a
+            href={group.path}
             class="nav-link"
-            on:click={() => group.children.length > 0 && toggleGroup(group.name)}
+            on:click={() =>
+              group.children.length > 0 && toggleGroup(group.name)}
           >
             {group.name}
             {#if group.children.length > 0}
-              <i class="fa-solid fa-chevron-down" class:expanded={expandedGroups[group.name]}></i>
+              <i
+                class="fa-solid fa-chevron-down"
+                class:expanded={expandedGroups[group.name]}
+              ></i>
             {/if}
           </a>
-          
+
           {#if group.children.length > 0 && expandedGroups[group.name]}
             <div class="nav-dropdown">
               {#each group.children as child}
@@ -86,7 +90,7 @@ no description yet
     border-bottom: 1px solid rgba(139, 92, 246, 0.2);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
   }
-  
+
   .navbar-container {
     max-width: 1400px;
     margin: 0 auto;
@@ -96,7 +100,7 @@ no description yet
     justify-content: space-between;
     height: 70px;
   }
-  
+
   .navbar-brand {
     font-size: 1.75rem;
     font-weight: 800;
@@ -105,14 +109,18 @@ no description yet
     align-items: center;
     gap: 0.5rem;
   }
-  
+
   .brand-text {
-    background: linear-gradient(135deg, var(--primary-400), var(--secondary-400));
+    background: linear-gradient(
+      135deg,
+      var(--primary-400),
+      var(--secondary-400)
+    );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
-  
+
   .mobile-menu-toggle {
     display: none;
     background: transparent;
@@ -122,17 +130,17 @@ no description yet
     cursor: pointer;
     padding: 0.5rem;
   }
-  
+
   .navbar-menu {
     display: flex;
     gap: 2rem;
     align-items: center;
   }
-  
+
   .nav-group {
     position: relative;
   }
-  
+
   .nav-link {
     color: var(--text);
     text-decoration: none;
@@ -145,21 +153,21 @@ no description yet
     gap: 0.5rem;
     cursor: pointer;
   }
-  
+
   .nav-link:hover {
     background: rgba(139, 92, 246, 0.1);
     color: var(--primary-300);
   }
-  
+
   .nav-link i.fa-chevron-down {
     font-size: 0.75rem;
     transition: transform 0.3s ease;
   }
-  
+
   .nav-link i.fa-chevron-down.expanded {
     transform: rotate(180deg);
   }
-  
+
   .nav-dropdown {
     position: absolute;
     top: 100%;
@@ -173,7 +181,7 @@ no description yet
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     animation: fadeIn 0.2s ease;
   }
-  
+
   @keyframes fadeIn {
     from {
       opacity: 0;
@@ -184,7 +192,7 @@ no description yet
       transform: translateY(0);
     }
   }
-  
+
   .nav-dropdown-link {
     display: flex;
     align-items: center;
@@ -196,17 +204,17 @@ no description yet
     transition: all 0.2s ease;
     font-size: 0.95rem;
   }
-  
+
   .nav-dropdown-link:hover {
     background: rgba(139, 92, 246, 0.15);
     color: var(--primary-300);
   }
-  
+
   @media (max-width: 768px) {
     .mobile-menu-toggle {
       display: block;
     }
-    
+
     .navbar-menu {
       position: absolute;
       top: 70px;
@@ -222,22 +230,22 @@ no description yet
       overflow: hidden;
       transition: max-height 0.3s ease;
     }
-    
+
     .navbar-menu.open {
       max-height: 500px;
     }
-    
+
     .nav-group {
       width: 100%;
     }
-    
+
     .nav-link {
       width: 100%;
       padding: 1rem 2rem;
       border-radius: 0;
       justify-content: space-between;
     }
-    
+
     .nav-dropdown {
       position: static;
       margin-top: 0;
@@ -245,7 +253,7 @@ no description yet
       border-radius: 0;
       background: rgba(139, 92, 246, 0.05);
     }
-    
+
     .nav-dropdown-link {
       padding-left: 3rem;
     }

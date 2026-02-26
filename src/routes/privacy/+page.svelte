@@ -1,11 +1,14 @@
+<script lang="ts">
+  import Navbar from "$lib/components/Navbar.svelte";
+</script>
+
 <svelte:head>
   <title>Privacy Policy — Luuk (Kablan)</title>
-  <meta name="description" content="Privacy policy for Luuk's personal site and project hub." />
+  <meta
+    name="description"
+    content="Privacy policy for Luuk's personal site and project hub."
+  />
 </svelte:head>
-
-<script lang="ts">
-  import Navbar from '$lib/components/Navbar.svelte';
-</script>
 
 <Navbar />
 
@@ -16,7 +19,9 @@
         <i class="fa-solid fa-shield-halved"></i>
         Privacy Policy
       </div>
-      <h1 class="hero-title">Your <span class="gradient-text">Privacy</span> Matters</h1>
+      <h1 class="hero-title">
+        Your <span class="gradient-text">Privacy</span> Matters
+      </h1>
       <p class="hero-lead">
         Transparent information about how this site collects and uses data.
       </p>
@@ -27,9 +32,9 @@
     <div class="container">
       <div class="intro-card">
         <p>
-          This is the privacy policy for Luuk's personal site (Kablan). I maintain this
-          site as an individual and care about your privacy. The following explains what
-          data may be collected and how it is used.
+          This is the privacy policy for Luuk's personal site (Kablan). I
+          maintain this site as an individual and care about your privacy. The
+          following explains what data may be collected and how it is used.
         </p>
       </div>
 
@@ -40,12 +45,14 @@
           </div>
           <h2>Information Collected</h2>
           <p>
-            When you visit this site, basic technical information such as your IP address,
-            browser type, and pages visited may be collected by server logs and third-party
-            services used on the site (for example analytics or advertising providers).
+            When you visit this site, basic technical information such as your
+            IP address, browser type, and pages visited may be collected by
+            server logs and third-party services used on the site (for example
+            analytics or advertising providers).
           </p>
           <p>
-            This information is used solely for site operation, analytics, and improvement purposes.
+            This information is used solely for site operation, analytics, and
+            improvement purposes.
           </p>
         </div>
 
@@ -55,13 +62,14 @@
           </div>
           <h2>Cookies & Advertising</h2>
           <p>
-            I use Google AdSense to serve ads on this site. AdSense may set cookies and collect
-            information about how you use the site. You can accept or refuse advertising cookies
-            using the cookie banner that appears on your first visit.
+            I use Google AdSense to serve ads on this site. AdSense may set
+            cookies and collect information about how you use the site. You can
+            accept or refuse advertising cookies using the cookie banner that
+            appears on your first visit.
           </p>
           <p>
-            If you refuse cookies, ad scripts will not be loaded on this site. Your choice is
-            stored locally in your browser.
+            If you refuse cookies, ad scripts will not be loaded on this site.
+            Your choice is stored locally in your browser.
           </p>
         </div>
 
@@ -71,12 +79,13 @@
           </div>
           <h2>Third-Party Services</h2>
           <p>
-            The site links to and embeds content from other services (GitHub, LinkedIn, blog
-            platforms, Ko-fi, etc.). Those services have their own privacy policies and may collect data
-            separately from this site.
+            The site links to and embeds content from other services (GitHub,
+            LinkedIn, blog platforms, Ko-fi, etc.). Those services have their
+            own privacy policies and may collect data separately from this site.
           </p>
           <p>
-            I am not responsible for the privacy practices of external sites and services.
+            I am not responsible for the privacy practices of external sites and
+            services.
           </p>
         </div>
 
@@ -86,28 +95,36 @@
           </div>
           <h2>Data Retention & Requests</h2>
           <p>
-            I retain only necessary data for site operation and for services used. If you have
-            specific requests regarding data (access, deletion, correction), please reach out via
-            the contact links on the <a href="/about">About page</a>.
+            I retain only necessary data for site operation and for services
+            used. If you have specific requests regarding data (access,
+            deletion, correction), please reach out via the contact links on the <a
+              href="/about">About page</a
+            >.
           </p>
           <p>
-            Responses to data requests will be handled promptly and in compliance with applicable
-            privacy regulations.
+            Responses to data requests will be handled promptly and in
+            compliance with applicable privacy regulations.
           </p>
         </div>
       </div>
 
       <div class="contact-card">
         <h2>Questions or Concerns?</h2>
-        <p>
-          For privacy questions or data requests, contact me via:
-        </p>
+        <p>For privacy questions or data requests, contact me via:</p>
         <div class="contact-links">
-          <a href="https://github.com/LuckyLuuk12" target="_blank" class="contact-link">
+          <a
+            href="https://luuk.kablan.nl/github"
+            target="_blank"
+            class="contact-link"
+          >
             <i class="fa-brands fa-github"></i>
             <span>GitHub</span>
           </a>
-          <a href="https://www.linkedin.com/in/luuk-kablan/" target="_blank" class="contact-link">
+          <a
+            href="https://luuk.kablan.nl/linkedin"
+            target="_blank"
+            class="contact-link"
+          >
             <i class="fa-brands fa-linkedin"></i>
             <span>LinkedIn</span>
           </a>
@@ -127,7 +144,11 @@
   .hero-section {
     position: relative;
     padding: 4rem 2rem 2rem;
-    background: linear-gradient(180deg, rgba(139, 92, 246, 0.05) 0%, transparent 100%);
+    background: linear-gradient(
+      180deg,
+      rgba(139, 92, 246, 0.05) 0%,
+      transparent 100%
+    );
     text-align: center;
   }
 
@@ -159,7 +180,11 @@
   }
 
   .gradient-text {
-    background: linear-gradient(135deg, var(--primary-400), var(--secondary-400));
+    background: linear-gradient(
+      135deg,
+      var(--primary-400),
+      var(--secondary-400)
+    );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -257,7 +282,11 @@
   }
 
   .contact-card {
-    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.1));
+    background: linear-gradient(
+      135deg,
+      rgba(139, 92, 246, 0.1),
+      rgba(236, 72, 153, 0.1)
+    );
     border: 1px solid rgba(139, 92, 246, 0.3);
     border-radius: 1rem;
     padding: 2.5rem;
