@@ -62,8 +62,8 @@
       <div class="footer-brand">
         <p class="footer-title">Kablan.nl</p>
         <p class="footer-description">
-          A compact discoverability hub for projects, writing, and tools built
-          by one developer.
+          A compact discoverability hub for practical tooling, projects, and
+          technical writing.
         </p>
       </div>
 
@@ -87,6 +87,11 @@
         <nav class="footer-links" aria-label="Project links">
           <a href="https://kable.kablan.nl" target="_blank" rel="noreferrer"
             >Kable Launcher</a
+          >
+          <a
+            href="https://github.com/SacBase/vscode/"
+            target="_blank"
+            rel="noreferrer">SaC VS Code Extension</a
           >
           <a
             href="https://github.com/LuckyLuuk12/kable"

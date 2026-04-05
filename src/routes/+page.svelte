@@ -31,9 +31,9 @@
   ];
 
   const stats = [
-    { number: "10+", label: "Active Projects" },
+    { number: "10+", label: "Active Tools" },
     { number: "5+", label: "Core Stacks" },
-    { number: "100%", label: "Solo Built" },
+    { number: "100%", label: "Configurable by Design" },
   ];
 </script>
 
@@ -41,7 +41,7 @@
   <title>Kablan - Software Engineering & Web Development</title>
   <meta
     name="description"
-    content="Independent software engineering with focused apps, developer tools, and project ecosystems."
+    content="I build practical, developer- and user-friendly tooling with configurable workflows and clean architecture."
   />
 </svelte:head>
 
@@ -56,18 +56,19 @@
         <div class="hero-copy">
           <div class="hero-badge">
             <i class="fa-solid fa-sparkles"></i>
-            Single developer. Multi-project ecosystem.
+            Practical tooling for developers and users.
           </div>
 
           <h1 class="hero-title">
-            A practical launchpad for
-            <span class="accent-text">apps, tools & experiments</span>
+            I build
+            <span class="accent-text">useful, configurable tooling</span>
           </h1>
 
           <p class="hero-description">
-            This site is my discoverability hub: a place to browse projects,
-            find the right starting point, and move quickly between my work,
-            writing, and community links.
+            This is my discoverability hub for developer tools, user-facing
+            utilities, and internal workflow helpers. The focus is simple:
+            configurable products that are widely compatible, structured well,
+            and optimized for real use.
           </p>
 
           <div class="hero-actions">
@@ -84,8 +85,9 @@
           <p class="aside-kicker">Current focus</p>
           <h2>Building small, purposeful products</h2>
           <p>
-            I work on targeted web experiences, Minecraft tooling, and developer
-            utilities with a strong emphasis on clarity and control.
+            I focus on targeted web experiences, Minecraft tooling, and
+            developer utilities with strong defaults, clear structure, and
+            compatibility across real-world environments.
           </p>
 
           <div class="aside-stats">
@@ -108,8 +110,8 @@
             <h2 class="section-title">A small set of focused lanes</h2>
           </div>
           <p class="section-lead">
-            Rather than a giant portfolio wall, the site is organized around a
-            few clear categories so people can find the right project quickly.
+            I keep this organized around a few clear categories so people can
+            quickly find tooling that fits their workflow.
           </p>
         </div>
 
@@ -135,8 +137,8 @@
           <p class="section-kicker">Next step</p>
           <h2 class="cta-title">Start with one project, then branch out</h2>
           <p class="cta-description">
-            Explore by category, jump into the tools directly, or read the blog
-            when you want the longer technical version.
+            Explore by category, jump straight into the tools, or read the blog
+            for deeper implementation notes and design decisions.
           </p>
         </div>
 

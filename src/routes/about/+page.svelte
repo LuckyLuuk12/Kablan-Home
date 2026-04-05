@@ -3,10 +3,10 @@
   import Navbar from "$lib/components/Navbar.svelte";
 
   const principles = [
-    "Single-purpose products beat bloated suites",
-    "Configuration should empower users, not overwhelm them",
-    "Fast iteration with clear release quality bars",
-    "Readable UI over flashy complexity",
+    "Configurability that enables real workflows",
+    "Useful outcomes first, with wide compatibility",
+    "Well-structured systems that stay maintainable",
+    "Optimization where it clearly improves user experience",
   ];
 
   const focusAreas = [
@@ -32,7 +32,7 @@
   <title>About — Luuk (Kablan)</title>
   <meta
     name="description"
-    content="Luuk Kablan — solo software engineer building focused products across web, tooling, and Minecraft ecosystems."
+    content="Luuk Kablan builds practical tooling across web, developer workflows, and Minecraft ecosystems with a focus on configurability and clean architecture."
   />
 </svelte:head>
 
@@ -45,20 +45,35 @@
         <p class="eyebrow">About</p>
         <h1>Hi, I’m Luuk.</h1>
         <p class="lead">
-          I’m an independent software engineer building focused, high-value tools for
-          web, development workflows, and gaming communities.
+          I build practical, high-value tooling for the web, developer
+          workflows, and gaming communities.
         </p>
 
         <div class="intro-actions">
-          <a class="social-btn github" href="https://luuk.kablan.nl/github" target="_blank" rel="noopener">
+          <a
+            class="social-btn github"
+            href="https://luuk.kablan.nl/github"
+            target="_blank"
+            rel="noopener"
+          >
             <i class="fa-brands fa-github"></i>
             GitHub
           </a>
-          <a class="social-btn linkedin" href="https://luuk.kablan.nl/linkedin" target="_blank" rel="noopener">
+          <a
+            class="social-btn linkedin"
+            href="https://luuk.kablan.nl/linkedin"
+            target="_blank"
+            rel="noopener"
+          >
             <i class="fa-brands fa-linkedin"></i>
             LinkedIn
           </a>
-          <a class="social-btn discord" href="https://luuk.kablan.nl/discord" target="_blank" rel="noopener">
+          <a
+            class="social-btn discord"
+            href="https://luuk.kablan.nl/discord"
+            target="_blank"
+            rel="noopener"
+          >
             <i class="fa-brands fa-discord"></i>
             Discord
           </a>
@@ -85,9 +100,10 @@
         <p class="eyebrow">Direction</p>
         <h2>Small scope, high clarity</h2>
         <p>
-          This site is intentionally not a traditional portfolio wall. It’s a discoverability hub:
-          a practical map to projects, experiments, and writing. The goal is simple: help users,
-          contributors, and recruiters quickly find the right thing.
+          This site is intentionally not a traditional portfolio wall. It is a
+          discoverability hub: a practical map to the tools I build, what they
+          solve, and how they fit together. The goal is simple: help people
+          quickly find something genuinely useful.
         </p>
       </div>
 
@@ -111,25 +127,46 @@
         <p class="eyebrow">Contact</p>
         <h2>Open to collaboration and requests</h2>
         <p>
-          I’m available for custom plugin development, targeted tooling, and technical collaboration.
-          If you have a concrete idea, reach out through one of the channels below.
+          I’m available for custom plugin development, targeted tooling, and
+          technical collaboration. If you have a concrete idea, reach out
+          through one of the channels below.
         </p>
       </div>
 
       <div class="contact-links">
-        <a href="https://luuk.kablan.nl/discord" target="_blank" rel="noopener" class="contact-link">
+        <a
+          href="https://luuk.kablan.nl/discord"
+          target="_blank"
+          rel="noopener"
+          class="contact-link"
+        >
           <i class="fa-brands fa-discord"></i>
           <span>Discord Community</span>
         </a>
-        <a href="https://luuk.kablan.nl/github" target="_blank" rel="noopener" class="contact-link">
+        <a
+          href="https://luuk.kablan.nl/github"
+          target="_blank"
+          rel="noopener"
+          class="contact-link"
+        >
           <i class="fa-brands fa-github"></i>
           <span>GitHub</span>
         </a>
-        <a href="https://luuk.kablan.nl/linkedin" target="_blank" rel="noopener" class="contact-link">
+        <a
+          href="https://luuk.kablan.nl/linkedin"
+          target="_blank"
+          rel="noopener"
+          class="contact-link"
+        >
           <i class="fa-brands fa-linkedin"></i>
           <span>LinkedIn</span>
         </a>
-        <a href="https://luuk.kablan.nl/kofi" target="_blank" rel="noopener" class="contact-link">
+        <a
+          href="https://luuk.kablan.nl/kofi"
+          target="_blank"
+          rel="noopener"
+          class="contact-link"
+        >
           <i class="fa-solid fa-mug-hot"></i>
           <span>Support on Ko-fi</span>
         </a>
@@ -198,7 +235,10 @@
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease;
   }
 
   .social-btn:hover {
@@ -345,7 +385,9 @@
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    transition: background 0.2s ease, border-color 0.2s ease;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease;
   }
 
   .contact-link i {

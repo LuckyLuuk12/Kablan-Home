@@ -45,7 +45,8 @@ no description yet
 <nav class="navbar">
   <div class="navbar-container">
     <a href="/" class="navbar-brand">
-      <span class="brand-text">Kablan.nl</span>
+      <img src="/favicon.png" alt="Kablan.nl logo" width="28" height="28" />
+      <span class="brand-text">ablan.nl</span>
     </a>
 
     <button
@@ -121,8 +122,13 @@ no description yet
     text-decoration: none;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    justify-content: center;
+    gap: -0.5rem;
     color: var(--text-main);
+    /* We use the favicon for the letter K of Kablan which is a bit italic and the / and \ part of the K are bigger so another font is used */
+    font-style: italic;
+    font-size: 1.5rem;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   }
 
   .brand-text {
