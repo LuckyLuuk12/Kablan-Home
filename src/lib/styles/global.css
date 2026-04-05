@@ -1,58 +1,237 @@
-/* Global styles - working with clean-ui */
+:root {
+    color-scheme: light;
+
+    --brand-300: #7a86ff;
+    --brand-400: #6774ff;
+    --brand-500: #5865f2;
+    --brand-600: #4d56cc;
+
+    --accent-400: #48a8ff;
+    --accent-500: #31b6ff;
+
+    --bg-root: #f4f7ff;
+    --bg-layer: #ebf0fc;
+    --surface-glass: rgba(255, 255, 255, 0.72);
+    --surface-elevated: rgba(255, 255, 255, 0.88);
+
+    --line-soft: rgba(56, 74, 136, 0.16);
+    --line-strong: rgba(88, 101, 242, 0.46);
+
+    --text-main: #1a2140;
+    --text-muted: #4f5c88;
+    --text-soft: #67749f;
+
+    --shadow-soft: 0 14px 36px rgba(37, 58, 123, 0.12);
+    --shadow-strong: 0 24px 58px rgba(18, 32, 78, 0.2);
+
+    --grid-line: rgba(92, 118, 201, 0.13);
+
+    /* Backward compatibility tokens for existing components */
+    --text: var(--text-main);
+    --placeholder: var(--text-muted);
+    --card: var(--surface-glass);
+    --background: var(--bg-root);
+    --container: var(--bg-layer);
+    --primary-200: #a3b0ff;
+    --primary-300: var(--brand-300);
+    --primary-400: var(--brand-400);
+    --primary-500: var(--brand-500);
+    --primary-600: var(--brand-600);
+    --primary-700: #424ab0;
+    --secondary-300: #65c8ff;
+    --secondary-400: var(--accent-400);
+    --secondary-500: var(--accent-500);
+    --secondary-600: #2095d8;
+    --secondary-700: #1a7cb2;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg-root: #090d19;
+    --bg-layer: #0f1528;
+    --surface-glass: rgba(14, 24, 48, 0.66);
+    --surface-elevated: rgba(12, 19, 40, 0.82);
+
+    --line-soft: rgba(127, 153, 255, 0.23);
+    --line-strong: rgba(127, 153, 255, 0.52);
+
+    --text-main: #edf1ff;
+    --text-muted: #bdc8ea;
+    --text-soft: #95a5d1;
+
+    --shadow-soft: 0 16px 40px rgba(0, 0, 0, 0.34);
+    --shadow-strong: 0 25px 68px rgba(0, 0, 0, 0.45);
+
+    --grid-line: rgba(125, 149, 247, 0.19);
+
+    --text: var(--text-main);
+    --placeholder: var(--text-muted);
+    --card: var(--surface-glass);
+    --background: var(--bg-root);
+    --container: var(--bg-layer);
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-html {
+html,
+body {
     width: 100%;
+    min-height: 100%;
     overflow-x: hidden;
+}
+
+html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--brand-400) var(--bg-layer);
+}
+
+:root[data-theme="dark"] html {
+    scrollbar-color: var(--brand-300) var(--bg-layer);
 }
 
 body {
-    width: 100%;
     min-height: 100vh;
-    overflow-x: hidden;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: var(--background);
-    color: var(--text);
+    font-family: "Sora", "Manrope", "Segoe UI", sans-serif;
+    background: linear-gradient(170deg, var(--bg-root), var(--bg-layer));
+    color: var(--text-main);
+    line-height: 1.6;
+    position: relative;
 }
 
-/* Custom scrollbar */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+body::before {
+    z-index: -2;
+    background:
+        radial-gradient(56rem 36rem at 10% -10%, rgba(88, 101, 242, 0.2), transparent 62%),
+        radial-gradient(44rem 32rem at 90% 0%, rgba(49, 182, 255, 0.12), transparent 60%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 18%, transparent 82%, rgba(0, 0, 0, 0.05));
+}
+
+body::after {
+    z-index: -1;
+    background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.18;
+    mask-image: radial-gradient(circle at 50% 12%, black 0 34%, transparent 74%);
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+main {
+    width: 100%;
+}
+
+[data-reveal] {
+    animation: page-fade-in 0.5s ease both;
+}
+
+@keyframes page-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.glass-panel {
+    background: var(--surface-glass);
+    border: 1px solid var(--line-soft);
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: saturate(130%) blur(6px);
+}
+
+.section-band {
+    position: relative;
+    padding: 4rem 0;
+}
+
+.section-band::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.02) 48%, transparent);
+    pointer-events: none;
+}
+
+.section-band.is-flat {
+    background: linear-gradient(180deg, transparent, rgba(88, 101, 242, 0.035) 50%, transparent);
+}
+
+.page-container {
+    width: min(1200px, calc(100% - 2rem));
+    margin: 0 auto;
+}
+
+.content-grid {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.wide-panel {
+    background: var(--surface-elevated);
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+}
+
 ::-webkit-scrollbar {
     width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-    background: var(--container);
+    background: var(--bg-layer);
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--primary-400);
-    border-radius: 5px;
+    background: linear-gradient(180deg, var(--brand-400), var(--accent-500));
+    border-radius: 999px;
+    border: 2px solid var(--bg-layer);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--primary-500);
+    filter: brightness(1.08);
 }
 
-/* Mobile improvements */
 @media (max-width: 768px) {
-    /* Reduce large paddings and heavy backgrounds */
     body {
         font-size: 15px;
     }
-    .hero, .features, .cta {
-        padding-left: 1rem !important;
-        padding-right: 1rem !important;
+
+    body::after {
+        background-size: 26px 26px;
+        opacity: 0.42;
     }
-    /* Hide sidebars on smaller screens for safety */
-    .sidebar, .sidebar-left, .sidebar-right {
+
+    .sidebar,
+    .sidebar-left,
+    .sidebar-right {
         display: none !important;
-    }
-    /* Make buttons full width for easier tapping */
-    .btn-primary, .btn-secondary, .btn-outline {
-        width: 100% !important;
     }
 }

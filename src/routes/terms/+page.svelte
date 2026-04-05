@@ -13,123 +13,97 @@
 <Navbar />
 
 <main class="page-wrapper">
-  <section class="hero-section">
-    <div class="container">
-      <div class="hero-badge">
-        <i class="fa-solid fa-file-contract"></i>
-        Terms of Service
+  <section class="section-band intro-band is-flat" data-reveal>
+    <div class="page-container intro-layout">
+      <div>
+        <p class="eyebrow">Terms</p>
+        <h1>Simple terms for using this site.</h1>
+        <p class="lead">
+          These terms define reasonable use of the site, ownership boundaries,
+          and disclaimers. They are intentionally concise and practical.
+        </p>
       </div>
-      <h1 class="hero-title">
-        Simple <span class="gradient-text">Terms</span>
-      </h1>
-      <p class="hero-lead">
-        By using this site, you agree to these straightforward terms.
-      </p>
+
+      <aside class="intro-panel glass-panel">
+        <h2>At a glance</h2>
+        <ul>
+          <li><i class="fa-solid fa-check"></i><span>Use the site respectfully</span></li>
+          <li><i class="fa-solid fa-check"></i><span>Original content remains owned by Luuk (Kablan)</span></li>
+          <li><i class="fa-solid fa-check"></i><span>Service is provided as-is</span></li>
+        </ul>
+      </aside>
     </div>
   </section>
 
-  <section class="content-section">
-    <div class="container">
-      <div class="intro-card">
+  <section class="section-band" data-reveal>
+    <div class="page-container terms-grid">
+      <article class="term-entry">
+        <h2>1. Use of Site</h2>
         <p>
-          This is a personal site maintained by an individual. The following
-          terms are simple and designed to protect both you and me. This is not
-          legal advice.
+          Content is provided for informational and reference use. You may browse pages,
+          follow links, and use publicly shared resources responsibly.
+        </p>
+        <p>
+          Disruptive behavior, unauthorized access attempts, or abuse of provided services
+          is not allowed.
+        </p>
+      </article>
+
+      <article class="term-entry">
+        <h2>2. Intellectual Property</h2>
+        <p>
+          Original code, content, and design are owned by Luuk (Kablan) unless otherwise stated.
+          Some projects are open-source and governed by their specific repository licenses.
+        </p>
+        <p>
+          Do not redistribute or claim ownership of proprietary material without permission.
+        </p>
+      </article>
+
+      <article class="term-entry">
+        <h2>3. Disclaimer</h2>
+        <p>
+          The site and linked resources are provided without warranties. Availability, correctness,
+          and suitability are not guaranteed.
+        </p>
+        <p>
+          Use of information, tools, or linked resources is at your own risk.
+        </p>
+      </article>
+
+      <article class="term-entry">
+        <h2>4. Updates</h2>
+        <p>
+          Terms may be updated over time. Continued use after updates indicates acceptance of
+          the revised terms.
+        </p>
+        <p>
+          Major changes may be surfaced through this site or linked communication channels.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-band contact-band wide-panel" data-reveal>
+    <div class="page-container contact-layout">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2>Need clarification?</h2>
+        <p>
+          For terms-related questions, reach out through the links below or visit the
+          <a href="/about">About page</a>.
         </p>
       </div>
 
-      <div class="terms-sections">
-        <div class="term-card">
-          <div class="term-icon">
-            <i class="fa-solid fa-hand-pointer"></i>
-          </div>
-          <h2>Use of Site</h2>
-          <p>
-            All content on this site is provided "as-is" for informational and
-            reference purposes. You may browse the site, follow links to
-            projects and subdomains, and use any openly shared tools or
-            resources responsibly.
-          </p>
-          <p>
-            Do not attempt to disrupt the site, access unauthorized areas, or
-            misuse any services or content provided.
-          </p>
-        </div>
-
-        <div class="term-card">
-          <div class="term-icon">
-            <i class="fa-solid fa-copyright"></i>
-          </div>
-          <h2>Intellectual Property</h2>
-          <p>
-            All original content, code, and creative work on this site is owned
-            by Luuk (Kablan) unless otherwise stated. Many projects are
-            open-source and licensed accordingly—check individual repositories
-            for specific licenses.
-          </p>
-          <p>
-            Do not copy, redistribute, or claim ownership of proprietary content
-            without permission.
-          </p>
-        </div>
-
-        <div class="term-card">
-          <div class="term-icon">
-            <i class="fa-solid fa-shield-halved"></i>
-          </div>
-          <h2>Disclaimer of Warranties</h2>
-          <p>
-            This site and its content are provided without warranties of any
-            kind. I make no guarantees about the accuracy, reliability, or
-            availability of the site or its links.
-          </p>
-          <p>
-            Use of any tools, code, or information is at your own risk. I am not
-            liable for any damages or issues arising from the use of this site.
-          </p>
-        </div>
-
-        <div class="term-card">
-          <div class="term-icon">
-            <i class="fa-solid fa-scale-balanced"></i>
-          </div>
-          <h2>Changes to Terms</h2>
-          <p>
-            I may update these terms from time to time. Continued use of the
-            site after changes constitutes acceptance of the updated terms.
-          </p>
-          <p>
-            For significant changes, I'll make a reasonable effort to notify
-            users through the site or linked channels.
-          </p>
-        </div>
-      </div>
-
-      <div class="contact-card">
-        <h2>Questions?</h2>
-        <p>
-          If you have questions about these terms, reach out via the <a
-            href="/about">About page</a
-          > or contact me directly:
-        </p>
-        <div class="contact-links">
-          <a
-            href="https://luuk.kablan.nl/github"
-            target="_blank"
-            class="contact-link"
-          >
-            <i class="fa-brands fa-github"></i>
-            <span>GitHub</span>
-          </a>
-          <a
-            href="https://luuk.kablan.nl/linkedin"
-            target="_blank"
-            class="contact-link"
-          >
-            <i class="fa-brands fa-linkedin"></i>
-            <span>LinkedIn</span>
-          </a>
-        </div>
+      <div class="contact-links">
+        <a href="https://luuk.kablan.nl/github" target="_blank" rel="noopener" class="contact-link">
+          <i class="fa-brands fa-github"></i>
+          <span>GitHub</span>
+        </a>
+        <a href="https://luuk.kablan.nl/linkedin" target="_blank" rel="noopener" class="contact-link">
+          <i class="fa-brands fa-linkedin"></i>
+          <span>LinkedIn</span>
+        </a>
       </div>
     </div>
   </section>
@@ -137,222 +111,169 @@
 
 <style>
   .page-wrapper {
-    position: relative;
     min-height: 100vh;
-    padding-top: 70px;
   }
 
-  .hero-section {
-    position: relative;
-    padding: 4rem 2rem 2rem;
-    background: linear-gradient(
-      180deg,
-      rgba(236, 72, 153, 0.05) 0%,
-      transparent 100%
-    );
-    text-align: center;
+  .intro-band {
+    padding-top: 4.25rem;
+    padding-bottom: 2.8rem;
   }
 
-  .container {
-    max-width: 1000px;
-    margin: 0 auto;
-  }
-
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 1.5rem;
-    background: rgba(236, 72, 153, 0.1);
-    border: 1px solid rgba(236, 72, 153, 0.3);
-    border-radius: 2rem;
-    color: var(--secondary-300);
-    font-size: 0.875rem;
-    font-weight: 600;
-    margin-bottom: 1.5rem;
-  }
-
-  .hero-title {
-    font-size: clamp(2rem, 5vw, 3rem);
-    font-weight: 900;
-    line-height: 1.1;
-    margin-bottom: 1rem;
-    color: var(--text);
-  }
-
-  .gradient-text {
-    background: linear-gradient(
-      135deg,
-      var(--secondary-400),
-      var(--primary-400)
-    );
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .hero-lead {
-    font-size: 1.125rem;
-    line-height: 1.7;
-    color: var(--placeholder);
-    max-width: 600px;
-    margin: 0 auto;
-  }
-
-  .content-section {
-    padding: 3rem 2rem 5rem;
-  }
-
-  .intro-card {
-    background: rgba(38, 38, 42, 0.4);
-    border: 1px solid rgba(236, 72, 153, 0.2);
-    border-radius: 1rem;
-    padding: 2rem;
-    margin-bottom: 3rem;
-    text-align: center;
-  }
-
-  .intro-card p {
-    color: var(--placeholder);
-    line-height: 1.7;
+  .eyebrow {
     margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text-soft);
   }
 
-  .terms-sections {
+  .intro-layout {
     display: grid;
-    gap: 2rem;
-    margin-bottom: 3rem;
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+    gap: 1.2rem;
   }
 
-  .term-card {
-    background: rgba(38, 38, 42, 0.6);
-    border: 1px solid rgba(236, 72, 153, 0.15);
-    border-radius: 1rem;
-    padding: 2rem;
-    backdrop-filter: blur(10px);
-    transition: all 0.3s ease;
+  .intro-layout h1 {
+    margin: 0.45rem 0 0;
+    color: var(--text-main);
+    font-size: clamp(2rem, 5.7vw, 3.7rem);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
   }
 
-  .term-card:hover {
-    transform: translateX(4px);
-    border-color: var(--secondary-400);
-    box-shadow: 0 8px 20px rgba(236, 72, 153, 0.15);
+  .lead {
+    margin: 0.95rem 0 0;
+    max-width: 64ch;
+    color: var(--text-muted);
+    line-height: 1.72;
+    font-size: 1.04rem;
   }
 
-  .term-icon {
-    width: 48px;
-    height: 48px;
+  .intro-panel {
+    padding: 1.2rem;
+  }
+
+  .intro-panel h2 {
+    margin: 0;
+    color: var(--text-main);
+    font-size: 1.15rem;
+  }
+
+  .intro-panel ul {
+    margin: 0.85rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.58rem;
+  }
+
+  .intro-panel li {
     display: flex;
+    gap: 0.58rem;
+    color: var(--text-muted);
+    line-height: 1.52;
+  }
+
+  .intro-panel i {
+    margin-top: 0.2rem;
+    color: var(--brand-400);
+  }
+
+  .terms-grid {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .term-entry {
+    border-left: 3px solid color-mix(in srgb, var(--brand-500) 58%, transparent);
+    padding: 0.15rem 0 0.15rem 0.95rem;
+  }
+
+  .term-entry h2 {
+    margin: 0;
+    color: var(--text-main);
+    font-size: clamp(1.08rem, 2.8vw, 1.38rem);
+    letter-spacing: -0.01em;
+  }
+
+  .term-entry p {
+    margin: 0.55rem 0 0;
+    color: var(--text-muted);
+    line-height: 1.68;
+    max-width: 84ch;
+  }
+
+  .contact-band {
+    padding-top: 2rem;
+    padding-bottom: 2.7rem;
+  }
+
+  .contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr);
+    gap: 1rem;
     align-items: center;
-    justify-content: center;
-    background: linear-gradient(
-      135deg,
-      var(--secondary-600),
-      var(--secondary-700)
-    );
-    border-radius: 0.75rem;
-    margin-bottom: 1rem;
+    padding: 1.6rem 0;
   }
 
-  .term-icon i {
-    font-size: 1.5rem;
-    color: white;
+  .contact-layout h2 {
+    margin: 0.42rem 0 0;
+    color: var(--text-main);
+    font-size: clamp(1.35rem, 3.4vw, 2rem);
+    line-height: 1.12;
   }
 
-  .term-card h2 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    color: var(--text);
+  .contact-layout p {
+    margin: 0.7rem 0 0;
+    color: var(--text-muted);
+    line-height: 1.65;
   }
 
-  .term-card p {
-    color: var(--placeholder);
-    line-height: 1.7;
-    margin-bottom: 0.75rem;
+  .contact-layout a:not(.contact-link) {
+    color: var(--brand-300);
   }
 
-  .term-card p:last-child {
-    margin-bottom: 0;
-  }
-
-  .contact-card {
-    background: linear-gradient(
-      135deg,
-      rgba(236, 72, 153, 0.1),
-      rgba(139, 92, 246, 0.1)
-    );
-    border: 1px solid rgba(236, 72, 153, 0.3);
-    border-radius: 1rem;
-    padding: 2.5rem;
-    text-align: center;
-  }
-
-  .contact-card h2 {
-    font-size: 1.75rem;
-    font-weight: 700;
-    margin-bottom: 0.75rem;
-    color: var(--text);
-  }
-
-  .contact-card > p {
-    color: var(--placeholder);
-    margin-bottom: 1.5rem;
-  }
-
-  .contact-card a:not(.contact-link) {
-    color: var(--secondary-300);
-    text-decoration: underline;
+  .contact-layout a:not(.contact-link):hover {
+    color: var(--accent-500);
   }
 
   .contact-links {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    flex-wrap: wrap;
+    display: grid;
+    gap: 0.6rem;
   }
 
   .contact-link {
+    border: 1px solid var(--line-soft);
+    background: rgba(88, 101, 242, 0.06);
+    border-radius: 10px;
+    padding: 0.66rem 0.82rem;
+    text-decoration: none;
+    color: var(--text-main);
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    background: rgba(38, 38, 42, 0.8);
-    border: 1px solid rgba(236, 72, 153, 0.3);
-    border-radius: 0.75rem;
-    text-decoration: none;
-    color: var(--text);
-    font-weight: 600;
-    transition: all 0.3s ease;
-  }
-
-  .contact-link:hover {
-    background: rgba(236, 72, 153, 0.2);
-    border-color: var(--secondary-400);
-    transform: translateY(-2px);
+    gap: 0.58rem;
+    transition: background 0.2s ease, border-color 0.2s ease;
   }
 
   .contact-link i {
-    color: var(--secondary-400);
-    font-size: 1.25rem;
+    color: var(--brand-400);
   }
 
-  @media (max-width: 768px) {
-    .hero-section {
-      padding: 3rem 1.5rem 1.5rem;
+  .contact-link:hover {
+    border-color: var(--line-strong);
+    background: rgba(88, 101, 242, 0.12);
+  }
+
+  @media (max-width: 900px) {
+    .intro-layout,
+    .contact-layout {
+      grid-template-columns: 1fr;
     }
 
-    .content-section {
-      padding: 2rem 1.5rem 3rem;
-    }
-
-    .contact-links {
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    .contact-link {
-      justify-content: center;
+    .intro-band {
+      padding-top: 3.2rem;
+      padding-bottom: 2.2rem;
     }
   }
 </style>

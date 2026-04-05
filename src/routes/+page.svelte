@@ -1,50 +1,39 @@
 <script lang="ts">
+  import InlineAd from "$lib/components/InlineAd.svelte";
   import Navbar from "$lib/components/Navbar.svelte";
   import Sidebars from "$lib/components/Sidebars.svelte";
-  import InlineAd from "$lib/components/InlineAd.svelte";
-  import { onMount } from "svelte";
-
-  let scrollY = 0;
-
-  onMount(() => {
-    const handleScroll = () => {
-      scrollY = window.scrollY;
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  });
 
   const features = [
     {
       icon: "fa-solid fa-code",
       title: "Web Applications",
       description:
-        "Custom web apps combining clean, intuitive interfaces with powerful backend functionality",
+        "Custom web apps that combine clean user flow with practical backend power.",
     },
     {
       icon: "fa-solid fa-cube",
-      title: "Minecraft Tools & Plugins",
+      title: "Minecraft Tools",
       description:
-        "Launchers, plugins, mods, and utilities with deep configurability and seamless user experience",
+        "Launchers, plugins, utilities, and protocol tooling with strong usability.",
     },
     {
       icon: "fa-solid fa-toolbox",
       title: "Developer Utilities",
       description:
-        "Productivity tools and integrations built with user control and flexibility in mind",
+        "Focused productivity tools for creators and software workflows.",
     },
     {
       icon: "fa-solid fa-sliders",
-      title: "Configurability First",
+      title: "Configurable by Default",
       description:
-        "Every project emphasizes user customization and control without sacrificing simplicity",
+        "Projects are built around flexibility so users can shape their own workflow.",
     },
   ];
 
   const stats = [
     { number: "10+", label: "Active Projects" },
-    { number: "5+", label: "Technologies" },
-    { number: "100%", label: "Passion Driven" },
+    { number: "5+", label: "Core Stacks" },
+    { number: "100%", label: "Solo Built" },
   ];
 </script>
 
@@ -52,111 +41,111 @@
   <title>Kablan - Software Engineering & Web Development</title>
   <meta
     name="description"
-    content="Professional software engineering services specializing in full-stack development, modern web applications, and developer tools"
+    content="Independent software engineering with focused apps, developer tools, and project ecosystems."
   />
 </svelte:head>
 
 <Navbar />
+
 <div class="page-wrapper">
   <Sidebars />
 
   <main class="main-content">
-    <!-- Animated Background -->
-    <div
-      class="bg-gradient"
-      style="transform: translateY({scrollY * 0.5}px)"
-    ></div>
-    <div class="bg-overlay"></div>
+    <section class="section-band hero-band is-flat" data-reveal>
+      <div class="page-container hero-layout">
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <i class="fa-solid fa-sparkles"></i>
+            Single developer. Multi-project ecosystem.
+          </div>
 
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="hero-container">
-        <div class="hero-badge">
-          <i class="fa-solid fa-star"></i>
-          Targeted Software & Tools
-        </div>
-        <h1 class="hero-title">
-          Building dedicated
-          <span class="gradient-text">web apps & tools</span>
-        </h1>
-        <p class="hero-description">
-          I create web applications, developer utilities, and Minecraft tools.
-          Combining intuitive UX with complex backend functionality while
-          prioritizing configurability and user control.
-        </p>
-        <div class="hero-actions">
-          <a href="/projects" class="btn-primary">
-            View Projects
-            <i class="fa-solid fa-arrow-right"></i>
-          </a>
-          <div class="portfolio-button-wrapper">
-            <a
-              href="https://luuk.kablan.nl"
-              target="_blank"
-              class="btn-secondary"
-            >
-              Portfolio
-              <i class="fa-solid fa-external-link-alt"></i>
+          <h1 class="hero-title">
+            A practical launchpad for
+            <span class="accent-text">apps, tools & experiments</span>
+          </h1>
+
+          <p class="hero-description">
+            This site is my discoverability hub: a place to browse projects,
+            find the right starting point, and move quickly between my work,
+            writing, and community links.
+          </p>
+
+          <div class="hero-actions">
+            <a href="/projects" class="btn-primary">
+              View Projects
+              <i class="fa-solid fa-arrow-right"></i>
             </a>
-            <div class="portfolio-tooltip">
-              <div class="tooltip-header">
-                <i class="fa-solid fa-info-circle"></i>
-                <strong>Short and sweet</strong>
-              </div>
-              <p>
-                The portfolio uses a minimalist, dashboard-style design inspired
-                by internal tooling — prioritizing efficiency and clarity over
-                visual flair.
-              </p>
-            </div>
+
+            <a href="/about" class="btn-outline"> About Me </a>
           </div>
         </div>
 
-        <!-- Stats -->
-        <div class="stats-grid">
-          {#each stats as stat}
-            <div class="stat-card">
-              <div class="stat-number">{stat.number}</div>
-              <div class="stat-label">{stat.label}</div>
-            </div>
-          {/each}
-        </div>
+        <aside class="hero-aside glass-panel">
+          <p class="aside-kicker">Current focus</p>
+          <h2>Building small, purposeful products</h2>
+          <p>
+            I work on targeted web experiences, Minecraft tooling, and developer
+            utilities with a strong emphasis on clarity and control.
+          </p>
+
+          <div class="aside-stats">
+            {#each stats as stat}
+              <div class="stat-card" data-reveal>
+                <div class="stat-number">{stat.number}</div>
+                <div class="stat-label">{stat.label}</div>
+              </div>
+            {/each}
+          </div>
+        </aside>
       </div>
     </section>
 
-    <!-- Features Section -->
-    <section class="features">
-      <div class="features-container">
-        <h2 class="section-title">What I Do</h2>
+    <section class="section-band" data-reveal>
+      <div class="page-container content-grid">
+        <div class="section-heading-row">
+          <div>
+            <p class="section-kicker">What I build</p>
+            <h2 class="section-title">A small set of focused lanes</h2>
+          </div>
+          <p class="section-lead">
+            Rather than a giant portfolio wall, the site is organized around a
+            few clear categories so people can find the right project quickly.
+          </p>
+        </div>
+
         <div class="features-grid">
           {#each features as feature}
-            <div class="feature-card">
+            <article class="feature-card glass-panel" data-reveal>
               <div class="feature-icon">
                 <i class={feature.icon}></i>
               </div>
               <h3 class="feature-title">{feature.title}</h3>
               <p class="feature-description">{feature.description}</p>
-            </div>
+            </article>
           {/each}
         </div>
       </div>
     </section>
 
-    <!-- Inline Ad (mobile only - between Features and CTA) -->
     <InlineAd />
 
-    <!-- CTA Section -->
-    <section class="cta">
-      <div class="cta-container">
-        <h2 class="cta-title">Ready to Explore?</h2>
-        <p class="cta-description">
-          Check out the portfolio of projects and technical writing
-        </p>
+    <section class="section-band cta-band wide-panel" data-reveal>
+      <div class="page-container cta-layout">
+        <div>
+          <p class="section-kicker">Next step</p>
+          <h2 class="cta-title">Start with one project, then branch out</h2>
+          <p class="cta-description">
+            Explore by category, jump into the tools directly, or read the blog
+            when you want the longer technical version.
+          </p>
+        </div>
+
         <div class="cta-actions">
           <a href="/projects" class="btn-primary large">
-            Browse All Projects
-            <i class="fa-solid fa-grid"></i>
+            Browse Project Index
+            <i class="fa-solid fa-grid-2"></i>
           </a>
+
           <a
             href="https://luuks-lab.kablan.nl"
             target="_blank"
@@ -171,21 +160,6 @@
   </main>
 </div>
 
-<footer class="footer">
-  <div class="footer-container">
-    <p>&copy; {new Date().getFullYear()} Kablan.nl - All Rights Reserved</p>
-    <div class="footer-links">
-      <a href="/projects">Projects</a>
-      <a href="/about">About</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms">Terms</a>
-      <a href="https://kable.kablan.nl" target="_blank">Kable Launcher</a>
-      <a href="https://luuk.kablan.nl" target="_blank">Portfolio</a>
-      <a href="https://luuks-lab.kablan.nl" target="_blank">Blog</a>
-    </div>
-  </div>
-</footer>
-
 <style>
   .page-wrapper {
     position: relative;
@@ -199,141 +173,71 @@
     width: 100%;
     max-width: 100vw;
     overflow-x: hidden;
+    padding: 0 0 0;
   }
 
-  /* Animated Background */
-  .bg-gradient {
-    position: fixed;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(
-        circle at 20% 50%,
-        rgba(139, 92, 246, 0.15) 0%,
-        transparent 50%
-      ),
-      radial-gradient(
-        circle at 80% 50%,
-        rgba(236, 72, 153, 0.15) 0%,
-        transparent 50%
-      ),
-      radial-gradient(
-        circle at 50% 80%,
-        rgba(14, 165, 233, 0.1) 0%,
-        transparent 50%
-      );
-    animation: gradientShift 20s ease infinite;
-    pointer-events: none;
-    z-index: 0;
+  .hero-band {
+    padding-top: 4.5rem;
+    padding-bottom: 3.5rem;
   }
 
-  @keyframes gradientShift {
-    0%,
-    100% {
-      transform: translate(0, 0) rotate(0deg);
-    }
-    33% {
-      transform: translate(5%, -5%) rotate(120deg);
-    }
-    66% {
-      transform: translate(-5%, 5%) rotate(240deg);
-    }
+  .hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.9fr);
+    gap: 1.5rem;
+    align-items: stretch;
   }
 
-  .bg-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(
-      circle at center,
-      transparent 0%,
-      rgba(10, 10, 15, 0.8) 100%
-    );
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  /* Hero Section */
-  .hero {
-    position: relative;
-    z-index: 2;
-    min-height: calc(100vh - 70px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4rem 2rem;
-  }
-
-  .hero-container {
-    max-width: 900px;
-    text-align: center;
-    animation: fadeInUp 1s ease-out;
-  }
-
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  .hero-copy {
+    display: grid;
+    align-content: center;
+    padding: 1.8rem 0;
   }
 
   .hero-badge {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 1.5rem;
-    background: rgba(139, 92, 246, 0.1);
-    border: 1px solid rgba(139, 92, 246, 0.3);
-    border-radius: 2rem;
-    color: var(--primary-300);
-    font-size: 0.875rem;
+    gap: 0.55rem;
+    padding: 0.52rem 1.3rem;
+    margin-bottom: 1.4rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-soft);
+    background: rgba(88, 101, 242, 0.12);
+    color: var(--brand-300);
+    font-size: 0.86rem;
     font-weight: 600;
-    margin-bottom: 2rem;
   }
 
   .hero-title {
-    font-size: clamp(2.5rem, 8vw, 4.5rem);
-    font-weight: 900;
-    line-height: 1.1;
-    margin-bottom: 1.5rem;
-    color: var(--text);
+    font-size: clamp(2.4rem, 6.5vw, 4.3rem);
+    line-height: 1.06;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
+    max-width: 12ch;
   }
 
-  .gradient-text {
-    background: linear-gradient(
-      135deg,
-      var(--primary-400),
-      var(--secondary-400),
-      var(--primary-600)
-    );
+  .accent-text {
+    background: linear-gradient(125deg, var(--brand-400), var(--accent-500));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
   .hero-description {
-    font-size: clamp(1.125rem, 2vw, 1.375rem);
-    line-height: 1.7;
-    color: var(--placeholder);
-    margin-bottom: 3rem;
-    max-width: 700px;
-    margin-left: auto;
-    margin-right: auto;
+    margin: 1.25rem 0 0;
+    max-width: 60ch;
+    font-size: clamp(1.02rem, 1.7vw, 1.2rem);
+    line-height: 1.72;
+    color: var(--text-muted);
   }
 
   .hero-actions {
     display: flex;
-    gap: 1rem;
-    justify-content: center;
     flex-wrap: wrap;
-    margin-bottom: 4rem;
+    justify-content: flex-start;
+    gap: 0.85rem;
+    margin-top: 1.9rem;
   }
 
   .btn-primary,
@@ -341,401 +245,273 @@
   .btn-outline {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 1rem 2rem;
-    border-radius: 0.75rem;
-    font-weight: 600;
+    justify-content: center;
+    gap: 0.52rem;
     text-decoration: none;
-    transition: all 0.3s ease;
-    font-size: 1.125rem;
+    padding: 0.9rem 1.5rem;
+    border-radius: 11px;
+    font-size: 0.98rem;
+    font-weight: 650;
+    transition:
+      transform 0.22s ease,
+      box-shadow 0.22s ease,
+      border-color 0.22s ease,
+      background 0.22s ease;
   }
 
   .btn-primary {
-    background: linear-gradient(135deg, var(--primary-600), var(--primary-700));
-    color: white;
-    border: 2px solid var(--primary-500);
-    box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3);
+    background: linear-gradient(135deg, var(--brand-500), var(--brand-600));
+    color: #fff;
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 12px 24px rgba(88, 101, 242, 0.25);
   }
 
   .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 32px rgba(139, 92, 246, 0.4);
+    box-shadow: 0 18px 34px rgba(88, 101, 242, 0.32);
   }
 
   .btn-secondary {
-    background: rgba(236, 72, 153, 0.1);
-    color: var(--secondary-300);
-    border: 2px solid var(--secondary-600);
+    background: rgba(49, 182, 255, 0.1);
+    color: var(--accent-500);
+    border: 1px solid rgba(49, 182, 255, 0.45);
   }
 
   .btn-secondary:hover {
-    background: rgba(236, 72, 153, 0.2);
     transform: translateY(-2px);
-  }
-
-  .portfolio-button-wrapper {
-    position: relative;
-    display: inline-flex;
-  }
-
-  .portfolio-tooltip {
-    position: absolute;
-    top: calc(100% + 1rem);
-    left: 50%;
-    transform: translateX(-50%) translateY(10px);
-    width: max-content;
-    max-width: 320px;
-    padding: 1rem 1.25rem;
-    background: rgba(38, 38, 42, 0.98);
-    border: 1px solid rgba(139, 92, 246, 0.4);
-    border-radius: 0.75rem;
-    backdrop-filter: blur(20px);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s ease;
-    z-index: 100;
-    pointer-events: none;
-  }
-
-  .portfolio-button-wrapper:hover .portfolio-tooltip {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(-50%) translateY(0);
-  }
-
-  .tooltip-header {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.5rem;
-    color: var(--primary-300);
-    font-size: 0.95rem;
-  }
-
-  .tooltip-header i {
-    font-size: 1rem;
-  }
-
-  .portfolio-tooltip p {
-    margin: 0;
-    font-size: 0.875rem;
-    line-height: 1.6;
-    color: var(--placeholder);
-  }
-
-  /* Arrow for tooltip */
-  .portfolio-tooltip::before {
-    content: "";
-    position: absolute;
-    top: -6px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 12px;
-    height: 12px;
-    background: rgba(38, 38, 42, 0.98);
-    border-left: 1px solid rgba(139, 92, 246, 0.4);
-    border-top: 1px solid rgba(139, 92, 246, 0.4);
-    transform: translateX(-50%) rotate(45deg);
+    background: rgba(49, 182, 255, 0.18);
   }
 
   .btn-outline {
-    background: transparent;
-    color: var(--text);
-    border: 2px solid rgba(255, 255, 255, 0.2);
+    background: rgba(88, 101, 242, 0.07);
+    color: var(--text-main);
+    border: 1px solid var(--line-soft);
   }
 
   .btn-outline:hover {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: var(--primary-400);
     transform: translateY(-2px);
+    background: rgba(88, 101, 242, 0.12);
+    border-color: var(--line-strong);
   }
 
-  .btn-primary.large,
-  .btn-outline {
-    padding: 1.25rem 2.5rem;
-  }
-
-  /* Stats Grid */
-  .stats-grid {
+  .hero-aside {
+    padding: 1.5rem;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    margin-top: 3rem;
+    align-content: space-between;
+    gap: 1.2rem;
+    min-height: 100%;
+  }
+
+  .aside-kicker,
+  .section-kicker {
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-soft);
+  }
+
+  .hero-aside h2 {
+    margin: 0;
+    color: var(--text-main);
+    font-size: 1.45rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-aside p {
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .aside-stats {
+    display: grid;
+    gap: 0.85rem;
   }
 
   .stat-card {
-    padding: 1.5rem;
-    background: rgba(38, 38, 42, 0.5);
-    border: 1px solid rgba(139, 92, 246, 0.2);
-    border-radius: 1rem;
-    backdrop-filter: blur(10px);
+    padding: 1rem 1.05rem;
+    border-radius: 0.9rem;
+    border: 1px solid var(--line-soft);
+    background: rgba(88, 101, 242, 0.06);
   }
 
   .stat-number {
-    font-size: 2.5rem;
-    font-weight: 900;
-    background: linear-gradient(
-      135deg,
-      var(--primary-300),
-      var(--secondary-300)
-    );
+    font-size: 2rem;
+    line-height: 1;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    background: linear-gradient(130deg, var(--brand-400), var(--accent-500));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    margin-bottom: 0.5rem;
   }
 
   .stat-label {
-    font-size: 0.875rem;
-    color: var(--placeholder);
+    color: var(--text-soft);
     text-transform: uppercase;
-    letter-spacing: 1px;
+    font-size: 0.77rem;
+    letter-spacing: 0.11em;
+    font-weight: 650;
   }
 
-  /* Features Section */
-  .features {
-    position: relative;
-    z-index: 2;
-    padding: 6rem 2rem;
-    background: linear-gradient(
-      180deg,
-      transparent 0%,
-      rgba(26, 26, 42, 0.5) 100%
-    );
-  }
-
-  .features-container {
-    max-width: 1200px;
-    margin: 0 auto;
+  .section-heading-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 0.8fr);
+    gap: 1rem;
+    align-items: end;
   }
 
   .section-title {
-    font-size: clamp(2rem, 5vw, 3rem);
-    font-weight: 800;
-    text-align: center;
-    margin-bottom: 3rem;
-    background: linear-gradient(135deg, var(--text), var(--primary-300));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    margin: 0.35rem 0 0;
+    font-size: clamp(1.9rem, 4vw, 2.75rem);
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
+  }
+
+  .section-lead {
+    margin: 0;
+    color: var(--text-muted);
+    line-height: 1.7;
   }
 
   .features-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 2rem;
-  }
-
-  .features-grid > * {
-    flex: 1 1 280px;
-    max-width: 350px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
   }
 
   .feature-card {
-    padding: 2.5rem;
-    background: rgba(38, 38, 42, 0.6);
-    border: 1px solid rgba(139, 92, 246, 0.2);
-    border-radius: 1rem;
-    backdrop-filter: blur(10px);
-    transition: all 0.3s ease;
+    padding: 1.5rem;
+    transition:
+      transform 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
   }
 
   .feature-card:hover {
-    transform: translateY(-8px);
-    border-color: var(--primary-400);
-    box-shadow: 0 20px 40px rgba(139, 92, 246, 0.2);
+    transform: translateY(-4px);
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-soft);
   }
 
   .feature-icon {
-    width: 64px;
-    height: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, var(--primary-600), var(--primary-700));
-    border-radius: 1rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .feature-icon i {
-    font-size: 2rem;
-    color: white;
+    width: 2.9rem;
+    height: 2.9rem;
+    border-radius: 0.75rem;
+    display: grid;
+    place-items: center;
+    margin-bottom: 0.9rem;
+    background: linear-gradient(135deg, var(--brand-500), var(--accent-500));
+    color: #fff;
+    font-size: 1.15rem;
   }
 
   .feature-title {
-    font-size: 1.5rem;
+    font-size: 1.15rem;
     font-weight: 700;
-    margin-bottom: 1rem;
-    color: var(--text);
+    color: var(--text-main);
+    margin-bottom: 0.45rem;
   }
 
   .feature-description {
-    font-size: 1rem;
-    line-height: 1.7;
-    color: var(--placeholder);
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-size: 0.95rem;
   }
 
-  /* CTA Section */
-  .cta {
-    position: relative;
-    z-index: 2;
-    padding: 6rem 2rem;
-    background: linear-gradient(
-      180deg,
-      rgba(26, 26, 42, 0.5) 0%,
-      rgba(139, 92, 246, 0.05) 100%
-    );
+  .cta-band {
+    padding-top: 2rem;
+    padding-bottom: 4rem;
   }
 
-  .cta-container {
-    max-width: 800px;
-    margin: 0 auto;
-    text-align: center;
+  .cta-layout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 2rem 0;
   }
 
   .cta-title {
-    font-size: clamp(2rem, 5vw, 3rem);
-    font-weight: 800;
-    margin-bottom: 1rem;
-    color: var(--text);
+    color: var(--text-main);
+    font-size: clamp(1.85rem, 4.8vw, 2.9rem);
+    line-height: 1.1;
+    font-weight: 760;
+    margin-bottom: 0.8rem;
   }
 
   .cta-description {
-    font-size: 1.25rem;
-    color: var(--placeholder);
-    margin-bottom: 2.5rem;
+    color: var(--text-muted);
+    font-size: 1.03rem;
+    margin-top: 0.75rem;
   }
 
   .cta-actions {
     display: flex;
-    gap: 1rem;
-    justify-content: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
     flex-wrap: wrap;
   }
 
-  /* Footer */
-  .footer {
-    position: relative;
-    z-index: 2;
-    padding: 3rem 2rem;
-    background: rgba(26, 26, 42, 0.8);
-    border-top: 1px solid rgba(139, 92, 246, 0.2);
-  }
-
-  .footer-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
-
-  .footer-links {
-    display: flex;
-    gap: 2rem;
-  }
-
-  .footer-links a {
-    color: var(--placeholder);
-    text-decoration: none;
-    transition: color 0.3s ease;
-  }
-
-  .footer-links a:hover {
-    color: var(--primary-300);
-  }
-
-  /* Responsive */
   @media (max-width: 768px) {
-    .hero {
-      min-height: calc(100vh - 70px);
-      padding: 3rem 1.5rem;
+    .hero-band,
+    .cta-band {
+      padding-top: 2.5rem;
+      padding-bottom: 2.5rem;
     }
 
-    .stats-grid {
+    .hero-layout,
+    .section-heading-row,
+    .cta-layout {
       grid-template-columns: 1fr;
-      gap: 1rem;
+      display: grid;
     }
 
-    .features {
-      padding: 4rem 1.5rem;
+    .hero-copy {
+      padding: 0;
     }
 
-    .cta {
-      padding: 4rem 1.5rem;
-    }
-
-    .footer-container {
-      flex-direction: column;
-      text-align: center;
+    .hero-title {
+      max-width: none;
     }
 
     .hero-actions {
       flex-direction: column;
-      align-items: stretch;
+      align-items: flex-start;
     }
 
     .btn-primary,
-    .btn-secondary {
+    .btn-outline {
       width: 100%;
       justify-content: center;
     }
 
-    .portfolio-button-wrapper {
+    .hero-aside,
+    .cta-layout {
+      padding: 0;
+    }
+
+    .features-grid {
+      grid-template-columns: 1fr;
+      margin-top: 1rem;
+    }
+
+    .cta-actions {
+      justify-content: flex-start;
       width: 100%;
     }
 
-    .portfolio-tooltip {
-      left: 1rem;
-      right: 1rem;
-      max-width: none;
-      transform: translateX(0) translateY(10px);
+    .cta-actions a {
+      width: 100%;
     }
 
-    .portfolio-button-wrapper:hover .portfolio-tooltip {
-      transform: translateX(0) translateY(0);
-    }
-
-    .portfolio-tooltip::before {
-      left: 50%;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .hero-badge {
-      font-size: 0.75rem;
-      padding: 0.375rem 1rem;
-    }
-    /* Reduce heavy animation and spacing on very small screens */
-    /* .bg-gradient, .bg-overlay { display: none; } */
-    .hero {
-      padding: 2rem 1rem;
-    }
-    .hero-title {
-      font-size: clamp(1.75rem, 8vw, 2.5rem);
-    }
-    .btn-primary,
-    .btn-secondary,
-    .btn-outline {
-      font-size: 1rem;
-      padding: 0.75rem 1rem;
-    }
-
-    .portfolio-tooltip {
-      font-size: 0.8125rem;
-      padding: 0.875rem 1rem;
-    }
-
-    .tooltip-header {
-      font-size: 0.875rem;
-    }
-
-    .portfolio-tooltip p {
-      font-size: 0.8125rem;
+    .section-title {
+      font-size: clamp(1.6rem, 7vw, 2.2rem);
     }
   }
 </style>

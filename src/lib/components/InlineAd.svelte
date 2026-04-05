@@ -2,33 +2,38 @@
 no description yet
 -->
 <script lang="ts">
-  import { consent } from '$lib/stores/consent';
-  import { onMount } from 'svelte';
+  import { adsenseStatus, probeAdsenseAvailability } from "$lib/stores/adsense";
+  import { consent } from "$lib/stores/consent";
+  import { onMount } from "svelte";
 
   let showAd = false;
 
   onMount(() => {
-    const unsubscribe = consent.subscribe(value => {
-      showAd = value === 'granted';
-    });
-    return unsubscribe;
+    probeAdsenseAvailability();
   });
+
+  $: showAd = $consent === "granted" && $adsenseStatus === "available";
 </script>
 
 {#if showAd}
   <div class="inline-ad-container">
     <div class="inline-ad">
-      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8329850616808451"
-           crossorigin="anonymous"></script>
+      <script
+        async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8329850616808451"
+        crossorigin="anonymous"
+      ></script>
       <!-- Inline Ad -->
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-8329850616808451"
-           data-ad-slot="3777214661"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
+      <ins
+        class="adsbygoogle"
+        style="display:block"
+        data-ad-client="ca-pub-8329850616808451"
+        data-ad-slot="3777214661"
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      ></ins>
       <script>
-           (adsbygoogle = window.adsbygoogle || []).push({});
+        (adsbygoogle = window.adsbygoogle || []).push({});
       </script>
     </div>
   </div>

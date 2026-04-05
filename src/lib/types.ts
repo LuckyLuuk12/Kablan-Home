@@ -1,9 +1,19 @@
-// Type/interface to hold "subsite" information: url, name, description, and optional group
+export type ProjectCategory =
+    | "web"
+    | "minecraft"
+    | "tooling"
+    | "open-source"
+    | "educational";
+
+// Type/interface to hold project information and optional metadata used by project cards
 export interface Site {
     url: string;
     name: string;
     description: string;
     place?: number;
-    group?: string; // Optional grouping for organizing sites (e.g., "portfolio", "tools", "projects")
-    icon?: string; // Optional FontAwesome icon class
+    group?: string;
+    icon?: string;
+    categories?: ProjectCategory[];
+    websiteUrl?: string;
+    githubUrl?: string;
 }

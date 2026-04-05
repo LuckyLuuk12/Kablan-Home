@@ -31,6 +31,15 @@ no description yet
   function toggleGroup(groupName: string) {
     expandedGroups[groupName] = !expandedGroups[groupName];
   }
+
+  $: currentPath = $page.url.pathname;
+
+  function isActiveLink(path: string) {
+    return (
+      path !== "#" &&
+      (currentPath === path || currentPath.startsWith(`${path}/`))
+    );
+  }
 </script>
 
 <nav class="navbar">
@@ -53,6 +62,7 @@ no description yet
           <a
             href={group.path}
             class="nav-link"
+            class:active={isActiveLink(group.path)}
             on:click={() =>
               group.children.length > 0 && toggleGroup(group.name)}
           >
@@ -85,37 +95,38 @@ no description yet
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: rgba(26, 26, 42, 0.95);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(139, 92, 246, 0.2);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    padding: 0;
+    background: transparent;
   }
 
   .navbar-container {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 2rem;
+    width: 100%;
+    margin: 0;
+    padding: 0.95rem 1rem 0.85rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 70px;
+    min-height: 64px;
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--line-soft) 72%, transparent);
+    border-radius: 0;
+    background: color-mix(in srgb, var(--bg-root) 55%, transparent);
+    box-shadow: none;
+    backdrop-filter: saturate(140%) blur(6px);
   }
 
   .navbar-brand {
-    font-size: 1.75rem;
-    font-weight: 800;
+    font-size: 1.3rem;
+    font-weight: 700;
     text-decoration: none;
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    color: var(--text-main);
   }
 
   .brand-text {
-    background: linear-gradient(
-      135deg,
-      var(--primary-400),
-      var(--secondary-400)
-    );
+    background: linear-gradient(120deg, var(--brand-400), var(--accent-500));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -125,15 +136,15 @@ no description yet
     display: none;
     background: transparent;
     border: none;
-    color: var(--text);
-    font-size: 1.5rem;
+    color: var(--text-main);
+    font-size: 1.2rem;
     cursor: pointer;
     padding: 0.5rem;
   }
 
   .navbar-menu {
     display: flex;
-    gap: 2rem;
+    gap: 0.5rem;
     align-items: center;
   }
 
@@ -142,21 +153,28 @@ no description yet
   }
 
   .nav-link {
-    color: var(--text);
+    color: var(--text-muted);
     text-decoration: none;
-    font-weight: 500;
-    padding: 0.5rem 1rem;
-    border-radius: 0.5rem;
-    transition: all 0.3s ease;
+    font-weight: 600;
+    font-size: 0.96rem;
+    padding: 0.5rem 0.78rem;
+    border-radius: 10px;
+    transition: all 0.2s ease;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
     cursor: pointer;
   }
 
   .nav-link:hover {
-    background: rgba(139, 92, 246, 0.1);
-    color: var(--primary-300);
+    background: rgba(88, 101, 242, 0.1);
+    color: var(--text-main);
+  }
+
+  .nav-link.active {
+    background: rgba(88, 101, 242, 0.14);
+    color: var(--text-main);
+    box-shadow: inset 0 0 0 1px var(--line-soft);
   }
 
   .nav-link i.fa-chevron-down {
@@ -172,14 +190,20 @@ no description yet
     position: absolute;
     top: 100%;
     left: 0;
-    margin-top: 0.5rem;
-    background: var(--card);
-    border: 1px solid rgba(139, 92, 246, 0.3);
-    border-radius: 0.5rem;
+    margin-top: 0.35rem;
+    background: var(--surface-elevated);
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
     padding: 0.5rem;
-    min-width: 220px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    min-width: 200px;
+    max-width: min(280px, calc(100vw - 1.25rem));
+    box-shadow: var(--shadow-soft);
     animation: fadeIn 0.2s ease;
+  }
+
+  .nav-group:last-child .nav-dropdown {
+    left: auto;
+    right: 0;
   }
 
   @keyframes fadeIn {
@@ -197,42 +221,48 @@ no description yet
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.75rem 1rem;
-    color: var(--text);
+    padding: 0.65rem 0.85rem;
+    color: var(--text-muted);
     text-decoration: none;
-    border-radius: 0.375rem;
+    border-radius: 8px;
     transition: all 0.2s ease;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
   }
 
   .nav-dropdown-link:hover {
-    background: rgba(139, 92, 246, 0.15);
-    color: var(--primary-300);
+    background: rgba(88, 101, 242, 0.12);
+    color: var(--text-main);
   }
 
   @media (max-width: 768px) {
+    .navbar {
+      padding: 0;
+    }
+
     .mobile-menu-toggle {
       display: block;
     }
 
     .navbar-menu {
       position: absolute;
-      top: 70px;
+      top: 100%;
       left: 0;
       right: 0;
-      background: rgba(26, 26, 42, 0.98);
-      backdrop-filter: blur(20px);
+      background: color-mix(in srgb, var(--bg-root) 78%, transparent);
+      backdrop-filter: saturate(140%) blur(8px);
       flex-direction: column;
       gap: 0;
-      padding: 1rem 0;
-      border-top: 1px solid rgba(139, 92, 246, 0.2);
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid var(--line-soft);
+      border-radius: 0;
       max-height: 0;
       overflow: hidden;
-      transition: max-height 0.3s ease;
+      transition: max-height 0.25s ease;
+      box-shadow: none;
     }
 
     .navbar-menu.open {
-      max-height: 500px;
+      max-height: 420px;
     }
 
     .nav-group {
@@ -241,21 +271,22 @@ no description yet
 
     .nav-link {
       width: 100%;
-      padding: 1rem 2rem;
-      border-radius: 0;
+      padding: 0.78rem 0.8rem;
+      border-radius: 10px;
       justify-content: space-between;
     }
 
     .nav-dropdown {
       position: static;
-      margin-top: 0;
-      border-left: 3px solid var(--primary-500);
+      margin-top: 0.4rem;
+      margin-bottom: 0.4rem;
+      border-left: 2px solid var(--line-strong);
       border-radius: 0;
-      background: rgba(139, 92, 246, 0.05);
+      background: rgba(88, 101, 242, 0.07);
     }
 
     .nav-dropdown-link {
-      padding-left: 3rem;
+      padding-left: 1rem;
     }
   }
 </style>
