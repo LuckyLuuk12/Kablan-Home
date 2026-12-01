@@ -1,299 +1,50 @@
 <script lang="ts">
-  import {
-    setThemePreference,
-    themePreference,
-    type ThemePreference,
-  } from "$lib/stores/theme";
-  import { onMount } from "svelte";
-
-  let preference: ThemePreference = "system";
-  let systemTheme: "light" | "dark" = "dark";
-
-  onMount(() => {
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    const updateSystemTheme = () => {
-      systemTheme = mediaQuery.matches ? "dark" : "light";
-    };
-    updateSystemTheme();
-    mediaQuery.addEventListener("change", updateSystemTheme);
-
-    const unsubPreference = themePreference.subscribe((value) => {
-      preference = value;
-    });
-
-    return () => {
-      mediaQuery.removeEventListener("change", updateSystemTheme);
-      unsubPreference();
-    };
-  });
-
-  function cycleTheme() {
-    if (preference === "system") {
-      setThemePreference(systemTheme === "dark" ? "light" : "dark");
-      return;
-    }
-
-    if (preference === "light") {
-      setThemePreference("dark");
-      return;
-    }
-
-    setThemePreference("system");
-  }
-
-  $: themeIcon =
-    preference === "system"
-      ? "fa-circle-half-stroke"
-      : preference === "light"
-        ? "fa-sun"
-        : "fa-moon";
-
-  $: themeLabel =
-    preference === "system"
-      ? `System (${systemTheme})`
-      : preference === "light"
-        ? "Light"
-        : "Dark";
+  const socials = [
+    { href: '/github', label: 'GitHub', icon: 'fa-brands fa-github' },
+    { href: '/linkedin', label: 'LinkedIn', icon: 'fa-brands fa-linkedin-in' },
+    { href: '/discord', label: 'Discord', icon: 'fa-brands fa-discord' },
+    { href: '/modrinth', label: 'Modrinth', icon: 'fa-solid fa-cube' }
+  ];
 </script>
 
 <footer class="site-footer">
-  <div class="footer-container">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <p class="footer-title">Kablan.nl</p>
-        <p class="footer-description">
-          A compact discoverability hub for practical tooling, projects, and
-          technical writing.
-        </p>
-      </div>
-
-      <button
-        type="button"
-        class="theme-cycle-toggle"
-        on:click={cycleTheme}
-        aria-label="Cycle theme mode"
-        title="Cycle theme mode"
-      >
-        <i class={`fa-solid ${themeIcon}`}></i>
-        {themeLabel}
-      </button>
-    </div>
-
-    <div class="footer-divider" aria-hidden="true"></div>
-
-    <div class="footer-grid">
-      <div class="footer-column">
-        <h2>Projects</h2>
-        <nav class="footer-links" aria-label="Project links">
-          <a href="https://kable.kablan.nl" target="_blank" rel="noreferrer"
-            >Kable Launcher</a
-          >
-          <a
-            href="https://github.com/SacBase/vscode/"
-            target="_blank"
-            rel="noreferrer">SaC VS Code Extension</a
-          >
-          <a
-            href="https://github.com/LuckyLuuk12/kable"
-            target="_blank"
-            rel="noreferrer">Kable on GitHub</a
-          >
-          <a href="https://luuk.kablan.nl" target="_blank" rel="noreferrer"
-            >Portfolio</a
-          >
-          <a href="https://luuks-lab.kablan.nl" target="_blank" rel="noreferrer"
-            >Blog</a
-          >
-        </nav>
-      </div>
-
-      <div class="footer-column">
-        <h2>Service</h2>
-        <nav class="footer-links" aria-label="Site links">
-          <a href="/">Home</a>
-          <a href="/projects">Projects</a>
-          <a href="/about">About</a>
-          <a href="/privacy">Privacy</a>
-          <a href="/terms">Terms</a>
-        </nav>
-      </div>
-
-      <div class="footer-column">
-        <h2>Contact</h2>
-        <nav class="footer-links" aria-label="Contact links">
-          <a
-            href="https://luuk.kablan.nl/github"
-            target="_blank"
-            rel="noreferrer">GitHub</a
-          >
-          <a
-            href="https://luuk.kablan.nl/linkedin"
-            target="_blank"
-            rel="noreferrer">LinkedIn</a
-          >
-          <a
-            href="https://luuk.kablan.nl/discord"
-            target="_blank"
-            rel="noreferrer">Discord</a
-          >
-          <a href="https://luuk.kablan.nl/kofi" target="_blank" rel="noreferrer"
-            >Ko-fi</a
-          >
-        </nav>
+  <div class="footer-inner">
+    <div class="footer-main">
+      <a class="footer-wordmark" href="/"><img src="/brand-mark.svg" alt="" />KABLAN<span>.NL</span></a>
+      <p>A personal index of software, experiments and useful things.</p>
+      <div class="footer-socials">
+        {#each socials as social}
+          <a href={social.href} target="_blank" rel="noreferrer" aria-label={social.label} title={social.label}><i class={social.icon} aria-hidden="true"></i></a>
+        {/each}
       </div>
     </div>
+    <div class="footer-links">
+      <div><span class="footer-label">Explore</span><a href="/projects">Project index</a><a href="/about">About</a></div>
+      <div><span class="footer-label">Elsewhere</span><a href="/github">GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="/discord">Discord <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="https://luuks-lab.kablan.nl" target="_blank" rel="noreferrer">Luuk’s Lab <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+      <div><span class="footer-label">Information</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/donate" target="_blank" rel="noreferrer">Support <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+    </div>
+    <div class="footer-bottom"><span>© {new Date().getFullYear()} Luuk Kablan</span><span>Designed and built with intent.</span><a href="#top">Back to top <i class="fa-solid fa-arrow-up"></i></a></div>
   </div>
 </footer>
 
 <style>
-  .site-footer {
-    border-top: 1px solid var(--line-soft);
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--bg-root) 72%, var(--surface-elevated)) 0%,
-      color-mix(in srgb, var(--bg-root) 88%, var(--surface-elevated)) 100%
-    );
-  }
-
-  .footer-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 2rem 1rem 2.1rem;
-    display: grid;
-    gap: 1.15rem;
-    align-items: center;
-  }
-
-  .footer-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-
-  .footer-brand {
-    display: grid;
-    gap: 0.35rem;
-  }
-
-  .footer-title {
-    margin: 0;
-    color: var(--text-main);
-    font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-  }
-
-  .footer-description {
-    margin: 0;
-    color: var(--text-muted);
-    max-width: 60ch;
-    font-size: 0.95rem;
-  }
-
-  .theme-cycle-toggle {
-    border: 1px solid var(--line-soft);
-    background: transparent;
-    color: var(--text-main);
-    border-radius: 0.5rem;
-    padding: 0.3rem 0.75rem;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    cursor: pointer;
-    transition:
-      border-color 0.2s ease,
-      transform 0.2s ease,
-      background 0.2s ease;
-  }
-
-  .theme-cycle-toggle:hover {
-    border-color: var(--line-strong);
-    background: rgba(88, 101, 242, 0.08);
-  }
-
-  .theme-cycle-toggle:active {
-    transform: translateY(1px);
-  }
-
-  .footer-divider {
-    width: 100%;
-    height: 1px;
-    background: var(--line-soft);
-  }
-
-  .footer-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.1rem 1.5rem;
-  }
-
-  .footer-column {
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-  }
-
-  .footer-column h2 {
-    margin: 0;
-    color: var(--text-main);
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    font-weight: 700;
-  }
-
-  .footer-links {
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-  }
-
-  .footer-links a {
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: 0.94rem;
-    width: fit-content;
-    transition:
-      color 0.2s ease,
-      border-color 0.2s ease;
-  }
-
-  .footer-links a:hover {
-    color: var(--text-main);
-  }
-
-  @media (max-width: 768px) {
-    .footer-container {
-      padding-top: 1.5rem;
-      padding-bottom: 1.8rem;
-    }
-
-    .footer-grid {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-
-    .footer-top {
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    .theme-cycle-toggle {
-      width: 100%;
-      justify-content: center;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .footer-container {
-      padding-left: 0.85rem;
-      padding-right: 0.85rem;
-    }
-
-    .footer-description {
-      max-width: none;
-    }
-  }
+  .site-footer { margin-top: 5rem; border-top: 1px solid rgba(255,255,255,.07); background: rgba(10, 14, 20, 0.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  .footer-inner { width: min(1180px, calc(100% - 48px)); margin: auto; padding: 3rem 0 1.25rem; }
+  .footer-main { display: grid; grid-template-columns: 1fr minmax(200px, 1fr) auto; align-items: center; gap: 2rem; padding-bottom: 2.4rem; }
+  .footer-wordmark { display:flex;align-items:center;gap:.65rem;font-weight: 800; letter-spacing: .08em; text-decoration: none; font-size: 1.1rem; } .footer-wordmark img{width:30px;height:30px}
+  .footer-wordmark span { color: var(--text-soft); font-weight: 500; }
+  .footer-main p { max-width: 34ch; color: var(--text-muted); font-size: .86rem; }
+  .footer-socials { display: flex; gap: .5rem; }
+  .footer-socials a { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line-soft); border-radius: 50%; color: var(--text-muted); font-size: .9rem; text-decoration: none; transition: color .2s, border-color .2s; }
+  .footer-socials a:hover { color: var(--brand-500); border-color: var(--brand-500); }
+  .footer-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding: 1.6rem 0 2.2rem; border-top: 1px solid var(--line-soft); }
+  .footer-links > div { display: flex; flex-direction: column; align-items: flex-start; gap: .55rem; }
+  .footer-label { margin-bottom: .35rem; color: var(--text-soft); font: .68rem var(--font-mono); letter-spacing: .09em; text-transform: uppercase; }
+  .footer-links a { color: var(--text-muted); text-decoration: none; font-size: .82rem; }
+  .footer-links a:hover { color: var(--brand-500); }
+  .footer-links a i { font-size: .72rem; margin-left: .3rem; }
+  .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .8rem; padding-top: 1rem; border-top: 1px solid var(--line-soft); color: var(--text-soft); font: .68rem var(--font-mono); }
+  .footer-bottom a { color: var(--text-muted); text-decoration: none; }
+  @media(max-width: 700px) { .footer-main { grid-template-columns: 1fr; gap: .5rem; align-items: start; } .footer-socials { margin-top: .7rem; } .footer-links { gap: 1rem; } }
+  @media(max-width: 480px) { .footer-inner { width: calc(100% - 32px); } .footer-links { grid-template-columns: repeat(2, 1fr); } .footer-bottom { flex-direction: column; } }
 </style>

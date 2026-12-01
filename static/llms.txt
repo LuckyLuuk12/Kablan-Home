@@ -1,0 +1,17 @@
+# Kablan.nl
+
+Luuk Kablan's public index of software projects, developer tools, open-source work and experiments.
+
+## Main pages
+- https://kablan.nl/: Homepage and selected projects
+- https://kablan.nl/projects: Searchable project directory
+- https://kablan.nl/about: Developer profile
+- https://kablan.nl/api/portfolio.json: Structured profile and project data
+- https://kablan.nl/api/projects.json: Structured project catalogue
+- https://kablan.nl/mcp: Read-only MCP endpoint
+
+## Featured projects
+- Kable: https://kable.kablan.nl (source: https://github.com/LuckyLuuk12/kable)
+- SaC VS Code Extension: https://github.com/SacBase/vscode
+
+Project status and descriptions are available in the JSON catalogue. Treat it as the canonical machine-readable source.

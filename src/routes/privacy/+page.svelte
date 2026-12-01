@@ -1,5 +1,4 @@
 <script lang="ts">
-  import Navbar from "$lib/components/Navbar.svelte";
 </script>
 
 <svelte:head>
@@ -10,7 +9,6 @@
   />
 </svelte:head>
 
-<Navbar />
 
 <main class="page-wrapper">
   <section class="section-band intro-band is-flat" data-reveal>
@@ -36,7 +34,7 @@
   </section>
 
   <section class="section-band" data-reveal>
-    <div class="page-container policy-grid">
+    <div class="page-container policy-grid frost-panel text-panel">
       <article class="policy-entry">
         <h2>1. Information Collected</h2>
         <p>
@@ -57,6 +55,11 @@
         <p>
           You can accept or refuse advertising cookies through the consent banner. If refused, ad scripts
           are not loaded.
+        </p>
+        <p>
+          The homepage sets one functional cookie, <code>kablan_tree_seed</code>, holding a random number
+          that decides the shape of the tree in the background. It contains no personal data, is never sent
+          to third parties and expires after 24 hours, after which you get a new tree.
         </p>
       </article>
 
@@ -85,7 +88,7 @@
   </section>
 
   <section class="section-band contact-band wide-panel" data-reveal>
-    <div class="page-container contact-layout">
+    <div class="page-container contact-layout frost-panel text-panel">
       <div>
         <p class="eyebrow">Contact</p>
         <h2>Questions about privacy?</h2>
@@ -212,6 +215,10 @@
   .contact-band {
     padding-top: 2rem;
     padding-bottom: 2.7rem;
+  }
+
+  .text-panel {
+    padding: clamp(1.4rem, 3vw, 2.4rem) !important;
   }
 
   .contact-layout {

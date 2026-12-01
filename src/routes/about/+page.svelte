@@ -1,429 +1,127 @@
 <script lang="ts">
-  import InlineAd from "$lib/components/InlineAd.svelte";
-  import Navbar from "$lib/components/Navbar.svelte";
-
   const principles = [
-    "Configurability that enables real workflows",
-    "Useful outcomes first, with wide compatibility",
-    "Well-structured systems that stay maintainable",
-    "Optimization where it clearly improves user experience",
+    "Configurability that supports real workflows",
+    "Useful outcomes before feature count",
+    "Systems that remain understandable and maintainable",
+    "Compatibility considered from the beginning"
   ];
-
-  const focusAreas = [
-    {
-      title: "Web",
-      text: "Practical web products designed to solve one workflow well.",
-      icon: "fa-solid fa-globe",
-    },
-    {
-      title: "Minecraft",
-      text: "Launchers, plugins, protocol-adjacent tools, and community utilities.",
-      icon: "fa-solid fa-cube",
-    },
-    {
-      title: "Tooling",
-      text: "Developer-facing helpers and productivity tools with strong defaults.",
-      icon: "fa-solid fa-screwdriver-wrench",
-    },
+  const areas = [
+    { icon: "fa-solid fa-code", title: "Software engineering", description: "Designing and building applications with attention to architecture, performance and maintainability." },
+    { icon: "fa-solid fa-cubes", title: "Minecraft ecosystem", description: "Launchers, plugins and utilities for players, server owners and developers." },
+    { icon: "fa-solid fa-screwdriver-wrench", title: "Developer tooling", description: "Small, focused tools that remove friction from technical workflows." }
+  ];
+  const contacts = [
+    { href: "/discord", icon: "fa-brands fa-discord", label: "Discord", detail: "Community & messages" },
+    { href: "/github", icon: "fa-brands fa-github", label: "GitHub", detail: "Source code" },
+    { href: "/linkedin", icon: "fa-brands fa-linkedin-in", label: "LinkedIn", detail: "Professional profile" }
   ];
 </script>
 
 <svelte:head>
-  <title>About — Luuk (Kablan)</title>
-  <meta
-    name="description"
-    content="Luuk Kablan builds practical tooling across web, developer workflows, and Minecraft ecosystems with a focus on configurability and clean architecture."
-  />
+  <title>About — Luuk Kablan</title>
+  <meta name="description" content="About Luuk Kablan and the ideas behind his software projects and developer tools." />
 </svelte:head>
 
-<Navbar />
+<!-- The scene sits at the roots of the tree here: copy on the left, trunk on the right. -->
+<main id="top" class="about-page wide-container">
+  <header class="about-heading">
+    <p class="kicker">The roots · A short introduction</p>
+    <h1>Hi, I’m Luuk<span>.</span></h1>
+    <p class="about-lead">I’m a software developer interested in the systems behind useful products: how they are structured, how they behave, and how they can stay adaptable as they grow.</p>
+  </header>
 
-<main class="page-wrapper">
-  <section class="section-band intro-band is-flat" data-reveal>
-    <div class="page-container intro-layout">
-      <div class="intro-copy">
-        <p class="eyebrow">About</p>
-        <h1>Hi, I’m Luuk.</h1>
-        <p class="lead">
-          I build practical, high-value tooling for the web, developer
-          workflows, and gaming communities.
-        </p>
-
-        <div class="intro-actions">
-          <a
-            class="social-btn github"
-            href="https://luuk.kablan.nl/github"
-            target="_blank"
-            rel="noopener"
-          >
-            <i class="fa-brands fa-github"></i>
-            GitHub
-          </a>
-          <a
-            class="social-btn linkedin"
-            href="https://luuk.kablan.nl/linkedin"
-            target="_blank"
-            rel="noopener"
-          >
-            <i class="fa-brands fa-linkedin"></i>
-            LinkedIn
-          </a>
-          <a
-            class="social-btn discord"
-            href="https://luuk.kablan.nl/discord"
-            target="_blank"
-            rel="noopener"
-          >
-            <i class="fa-brands fa-discord"></i>
-            Discord
-          </a>
-        </div>
+  <section class="frost-panel panel approach" aria-labelledby="approach-title">
+    <div class="approach-copy">
+      <p class="kicker">The approach</p>
+      <h2 id="approach-title">Make the useful thing work exceptionally well.</h2>
+      <p>I build software across web applications, developer workflows and the Minecraft ecosystem. The projects vary in size, but I tend to approach them in a similar way: understand the problem, keep the structure deliberate, and make the result practical to use.</p>
+      <p>Kablan.nl is not intended to be a complete résumé. It is an index that connects the things I build with the people who might find them useful.</p>
+      <div class="actions">
+        <a class="text-link" href="/projects">Explore projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a class="text-link" href="/github" target="_blank" rel="noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub <i class="fa-solid fa-arrow-up-right-from-square small" aria-hidden="true"></i></a>
       </div>
+    </div>
+    <aside class="principles" aria-label="Working principles">
+      <p class="kicker">Working principles</p>
+      {#each principles as principle, i}
+        <div class="principle"><span>{String(i + 1).padStart(2, "0")}</span><p>{principle}</p></div>
+      {/each}
+    </aside>
+  </section>
 
-      <aside class="intro-panel glass-panel">
-        <h2>How I work</h2>
-        <ul>
-          {#each principles as item}
-            <li>
-              <i class="fa-solid fa-check"></i>
-              <span>{item}</span>
-            </li>
-          {/each}
-        </ul>
-      </aside>
+  <section class="frost-panel panel" aria-labelledby="areas-title">
+    <p class="kicker">Areas of interest</p>
+    <h2 id="areas-title">Different problems. <span>Shared engineering mindset.</span></h2>
+    <div class="area-list">
+      {#each areas as area}
+        <article>
+          <span class="area-icon"><i class={area.icon} aria-hidden="true"></i></span>
+          <div><h3>{area.title}</h3><p>{area.description}</p></div>
+        </article>
+      {/each}
     </div>
   </section>
 
-  <section class="section-band narrative-band" data-reveal>
-    <div class="page-container narrative-layout">
-      <div class="narrative-text">
-        <p class="eyebrow">Direction</p>
-        <h2>Small scope, high clarity</h2>
-        <p>
-          This site is intentionally not a traditional portfolio wall. It is a
-          discoverability hub: a practical map to the tools I build, what they
-          solve, and how they fit together. The goal is simple: help people
-          quickly find something genuinely useful.
-        </p>
-      </div>
-
-      <div class="focus-grid">
-        {#each focusAreas as area}
-          <article class="focus-card">
-            <div class="focus-icon"><i class={area.icon}></i></div>
-            <h3>{area.title}</h3>
-            <p>{area.text}</p>
-          </article>
-        {/each}
-      </div>
-    </div>
-  </section>
-
-  <InlineAd />
-
-  <section class="section-band contact-band wide-panel" data-reveal>
-    <div class="page-container contact-layout">
-      <div>
-        <p class="eyebrow">Contact</p>
-        <h2>Open to collaboration and requests</h2>
-        <p>
-          I’m available for custom plugin development, targeted tooling, and
-          technical collaboration. If you have a concrete idea, reach out
-          through one of the channels below.
-        </p>
-      </div>
-
-      <div class="contact-links">
-        <a
-          href="https://luuk.kablan.nl/discord"
-          target="_blank"
-          rel="noopener"
-          class="contact-link"
-        >
-          <i class="fa-brands fa-discord"></i>
-          <span>Discord Community</span>
+  <section class="frost-panel panel" id="contact" aria-labelledby="contact-title">
+    <p class="kicker">Get in touch</p>
+    <h2 id="contact-title">Have something concrete in mind?</h2>
+    <p class="panel-lead">For questions, collaboration or project-related discussion, these are the easiest ways to reach me.</p>
+    <div class="contact-links">
+      {#each contacts as contact}
+        <a href={contact.href} target="_blank" rel="noreferrer">
+          <i class={`${contact.icon} contact-icon`} aria-hidden="true"></i>
+          <span><strong>{contact.label}</strong><small>{contact.detail}</small></span>
+          <i class="fa-solid fa-arrow-up-right-from-square contact-arrow" aria-hidden="true"></i>
         </a>
-        <a
-          href="https://luuk.kablan.nl/github"
-          target="_blank"
-          rel="noopener"
-          class="contact-link"
-        >
-          <i class="fa-brands fa-github"></i>
-          <span>GitHub</span>
-        </a>
-        <a
-          href="https://luuk.kablan.nl/linkedin"
-          target="_blank"
-          rel="noopener"
-          class="contact-link"
-        >
-          <i class="fa-brands fa-linkedin"></i>
-          <span>LinkedIn</span>
-        </a>
-        <a
-          href="https://luuk.kablan.nl/kofi"
-          target="_blank"
-          rel="noopener"
-          class="contact-link"
-        >
-          <i class="fa-solid fa-mug-hot"></i>
-          <span>Support on Ko-fi</span>
-        </a>
-      </div>
+      {/each}
     </div>
   </section>
 </main>
 
 <style>
-  .page-wrapper {
-    min-height: 100vh;
+  .wide-container { width: min(1380px, calc(100% - 64px)); margin-inline: auto; }
+  .about-page { display: flex; flex-direction: column; gap: 1.6rem; padding-bottom: 2rem; }
+  .about-page > * { width: min(900px, 100%); }
+  .kicker { margin: 0; color: #83c992; font-size: .68rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+  .about-heading { padding: clamp(4rem, 12vh, 8rem) 0 2.5rem; }
+  .about-heading h1 { margin: .8rem 0 1rem; color: #f4f5f4; font-size: clamp(3.4rem, 8vw, 6.4rem); line-height: .98; letter-spacing: -.05em; text-shadow: 0 2px 30px rgba(0,0,0,.35); }
+  .about-heading h1 span { color: #83cb92; }
+  .about-lead { max-width: 60ch; margin: 0; color: rgba(235,239,240,.86); font-size: clamp(1.05rem, 1.6vw, 1.22rem); line-height: 1.75; }
+  .panel { padding: clamp(1.5rem, 3vw, 2.4rem); border-radius: 20px; }
+  .panel h2 { margin: .6rem 0 .9rem; color: var(--text-main); font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.08; letter-spacing: -.035em; }
+  .panel h2 span { color: var(--brand-400); }
+  .panel-lead, .approach-copy > p:not(.kicker) { max-width: 62ch; margin: .8rem 0; color: #c3cbcd; font-size: .95rem; line-height: 1.8; }
+  .approach { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(240px, .75fr); gap: clamp(1.5rem, 4vw, 3rem); }
+  .actions { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.4rem; }
+  .text-link { display: inline-flex; align-items: center; gap: .5rem; color: var(--text-main); text-decoration: none; font-size: .88rem; font-weight: 600; }
+  .text-link i { color: #88cf98; }
+  .text-link i.small { font-size: .75rem; }
+  .text-link:hover { color: #fff; }
+  .principles { align-self: start; padding: 1.2rem 1.2rem .4rem; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; background: rgba(255,255,255,.03); }
+  .principle { display: grid; grid-template-columns: 30px 1fr; gap: .6rem; padding: .85rem 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+  .principle:last-child { border-bottom: 0; }
+  .principle > span { color: #c9a66c; font: .72rem var(--font-mono); padding-top: .15rem; }
+  .principle p { margin: 0; color: var(--text-main); font-size: .9rem; font-weight: 600; line-height: 1.5; }
+  .principles .kicker { margin-bottom: .3rem; }
+  .area-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; margin-top: 1.2rem; }
+  .area-list article { padding: 1.1rem; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; background: rgba(255,255,255,.03); }
+  .area-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; background: rgba(131,201,146,.12); color: #8fd09d; }
+  .area-list h3 { margin: .9rem 0 .35rem; color: var(--text-main); font-size: 1rem; }
+  .area-list p { margin: 0; color: #a9b4b6; font-size: .84rem; line-height: 1.65; }
+  .contact-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: 1.2rem; }
+  .contact-links a { display: flex; align-items: center; gap: .8rem; padding: .95rem 1rem; border: 1px solid rgba(255,255,255,.09); border-radius: 14px; background: rgba(255,255,255,.03); text-decoration: none; transition: border-color .2s, background .2s; }
+  .contact-links a:hover { border-color: rgba(131,201,146,.45); background: rgba(131,201,146,.07); }
+  .contact-links span { flex: 1; min-width: 0; }
+  .contact-links strong, .contact-links small { display: block; }
+  .contact-links strong { color: var(--text-main); font-size: .9rem; }
+  .contact-links small { color: #a2adb0; font-size: .74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .contact-icon { width: 22px; color: #e7ece8; font-size: 1.15rem; text-align: center; }
+  .contact-arrow { color: #83c992; font-size: .75rem; }
+  @media (max-width: 860px) {
+    .approach, .area-list, .contact-links { grid-template-columns: 1fr; }
   }
-
-  .intro-band {
-    padding-top: 4.5rem;
-    padding-bottom: 3.2rem;
-  }
-
-  .eyebrow {
-    margin: 0;
-    text-transform: uppercase;
-    letter-spacing: 0.13em;
-    font-size: 0.74rem;
-    font-weight: 700;
-    color: var(--text-soft);
-  }
-
-  .intro-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
-    gap: 1.4rem;
-    align-items: start;
-  }
-
-  .intro-copy h1 {
-    margin: 0.45rem 0 0;
-    color: var(--text-main);
-    font-size: clamp(2.1rem, 6.2vw, 4rem);
-    letter-spacing: -0.02em;
-    line-height: 1.04;
-  }
-
-  .lead {
-    margin: 1rem 0 0;
-    color: var(--text-muted);
-    max-width: 62ch;
-    font-size: clamp(1.02rem, 1.7vw, 1.18rem);
-    line-height: 1.7;
-  }
-
-  .intro-actions {
-    margin-top: 1.5rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.72rem;
-  }
-
-  .social-btn {
-    border: 1px solid var(--line-soft);
-    background: rgba(88, 101, 242, 0.06);
-    color: var(--text-main);
-    text-decoration: none;
-    border-radius: 10px;
-    padding: 0.62rem 0.95rem;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    transition:
-      background 0.2s ease,
-      border-color 0.2s ease,
-      transform 0.2s ease;
-  }
-
-  .social-btn:hover {
-    border-color: var(--line-strong);
-    background: rgba(88, 101, 242, 0.12);
-    transform: translateY(-1px);
-  }
-
-  .intro-panel {
-    padding: 1.25rem;
-  }
-
-  .intro-panel h2 {
-    margin: 0;
-    color: var(--text-main);
-    font-size: 1.2rem;
-    letter-spacing: -0.01em;
-  }
-
-  .intro-panel ul {
-    margin: 0.95rem 0 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    gap: 0.62rem;
-  }
-
-  .intro-panel li {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.62rem;
-    color: var(--text-muted);
-    line-height: 1.55;
-  }
-
-  .intro-panel li i {
-    margin-top: 0.2rem;
-    color: var(--brand-400);
-  }
-
-  .narrative-band {
-    padding-top: 2.2rem;
-    padding-bottom: 2rem;
-  }
-
-  .narrative-layout {
-    display: grid;
-    gap: 1.3rem;
-  }
-
-  .narrative-text h2 {
-    margin: 0.45rem 0 0;
-    color: var(--text-main);
-    font-size: clamp(1.7rem, 4.1vw, 2.8rem);
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-  }
-
-  .narrative-text p {
-    margin: 0.85rem 0 0;
-    color: var(--text-muted);
-    max-width: 74ch;
-    line-height: 1.72;
-  }
-
-  .focus-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.9rem;
-  }
-
-  .focus-card {
-    border: 1px solid var(--line-soft);
-    background: var(--surface-glass);
-    border-radius: 12px;
-    padding: 1rem;
-  }
-
-  .focus-icon {
-    width: 2.2rem;
-    height: 2.2rem;
-    border-radius: 0.6rem;
-    display: grid;
-    place-items: center;
-    color: #fff;
-    background: linear-gradient(135deg, var(--brand-500), var(--accent-500));
-    font-size: 0.95rem;
-    margin-bottom: 0.65rem;
-  }
-
-  .focus-card h3 {
-    margin: 0;
-    color: var(--text-main);
-    font-size: 1.02rem;
-  }
-
-  .focus-card p {
-    margin: 0.45rem 0 0;
-    color: var(--text-muted);
-    font-size: 0.92rem;
-    line-height: 1.55;
-  }
-
-  .contact-band {
-    padding-top: 2.2rem;
-    padding-bottom: 3rem;
-  }
-
-  .contact-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(270px, 0.9fr);
-    gap: 1.2rem;
-    align-items: center;
-    padding: 1.8rem 0;
-  }
-
-  .contact-layout h2 {
-    margin: 0.45rem 0 0;
-    color: var(--text-main);
-    font-size: clamp(1.45rem, 3.5vw, 2.2rem);
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-  }
-
-  .contact-layout p {
-    margin: 0.8rem 0 0;
-    color: var(--text-muted);
-    line-height: 1.66;
-    max-width: 64ch;
-  }
-
-  .contact-links {
-    display: grid;
-    gap: 0.62rem;
-  }
-
-  .contact-link {
-    border: 1px solid var(--line-soft);
-    background: rgba(88, 101, 242, 0.06);
-    border-radius: 10px;
-    padding: 0.68rem 0.82rem;
-    text-decoration: none;
-    color: var(--text-main);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    transition:
-      background 0.2s ease,
-      border-color 0.2s ease;
-  }
-
-  .contact-link i {
-    color: var(--brand-400);
-  }
-
-  .contact-link:hover {
-    border-color: var(--line-strong);
-    background: rgba(88, 101, 242, 0.12);
-  }
-
-  @media (max-width: 900px) {
-    .intro-layout,
-    .focus-grid,
-    .contact-layout {
-      grid-template-columns: 1fr;
-    }
-
-    .intro-band {
-      padding-top: 3.2rem;
-      padding-bottom: 2.5rem;
-    }
-
-    .contact-layout {
-      padding: 1.4rem 0;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .intro-actions {
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    .social-btn {
-      justify-content: center;
-    }
+  @media (max-width: 760px) {
+    .wide-container { width: calc(100% - 32px); }
+    .about-heading { padding-top: 3rem; }
   }
 </style>

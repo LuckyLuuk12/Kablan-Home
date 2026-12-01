@@ -1,5 +1,4 @@
 <script lang="ts">
-  import Navbar from "$lib/components/Navbar.svelte";
 </script>
 
 <svelte:head>
@@ -10,7 +9,6 @@
   />
 </svelte:head>
 
-<Navbar />
 
 <main class="page-wrapper">
   <section class="section-band intro-band is-flat" data-reveal>
@@ -36,7 +34,7 @@
   </section>
 
   <section class="section-band" data-reveal>
-    <div class="page-container terms-grid">
+    <div class="page-container terms-grid frost-panel text-panel">
       <article class="term-entry">
         <h2>1. Use of Site</h2>
         <p>
@@ -85,7 +83,7 @@
   </section>
 
   <section class="section-band contact-band wide-panel" data-reveal>
-    <div class="page-container contact-layout">
+    <div class="page-container contact-layout frost-panel text-panel">
       <div>
         <p class="eyebrow">Contact</p>
         <h2>Need clarification?</h2>
@@ -207,6 +205,10 @@
   .contact-band {
     padding-top: 2rem;
     padding-bottom: 2.7rem;
+  }
+
+  .text-panel {
+    padding: clamp(1.4rem, 3vw, 2.4rem) !important;
   }
 
   .contact-layout {

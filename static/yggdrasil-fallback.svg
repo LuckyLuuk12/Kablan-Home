@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="bark" x1="560" y1="900" x2="670" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#49392d"/><stop offset=".55" stop-color="#76583c"/><stop offset="1" stop-color="#9b7950"/></linearGradient>
+    <radialGradient id="leaf"><stop stop-color="#c0b96e"/><stop offset="1" stop-color="#496a43"/></radialGradient>
+  </defs>
+  <g stroke="url(#bark)" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="42" d="M470 880c42-113 91-174 122-271 27-85 12-174 55-264 23-49 61-80 93-116"/>
+    <path stroke-width="23" d="M586 617c-104-48-173-121-236-190-48-52-108-81-173-98M600 570c116-61 190-144 267-221 65-65 128-89 216-93M637 422c-10-89-5-161 31-239M504 739c-98-28-177-20-252 22M692 698c77-26 155-22 237 17"/>
+    <path stroke-width="12" d="M363 430c-57-58-107-75-168-78m230 113c-14-73-7-119 26-173m-80 147c-71-14-121-8-176 26m672-183c48-55 102-78 162-81m-263 125c28-81 70-128 130-170m-148 192c83-13 143-2 209 39M650 280c-49-69-62-121-53-183m65 178c53-47 104-63 166-55"/>
+  </g>
+  <g fill="url(#leaf)" opacity=".88">
+    <ellipse cx="182" cy="334" rx="115" ry="66"/><ellipse cx="316" cy="280" rx="123" ry="70"/><ellipse cx="424" cy="381" rx="106" ry="66"/>
+    <ellipse cx="865" cy="266" rx="126" ry="73"/><ellipse cx="1033" cy="247" rx="126" ry="72"/><ellipse cx="760" cy="381" rx="122" ry="69"/>
+    <ellipse cx="638" cy="104" rx="105" ry="65"/><ellipse cx="512" cy="195" rx="94" ry="57"/><ellipse cx="955" cy="477" rx="90" ry="52"/>
+  </g>
+</svg>

@@ -1,452 +1,70 @@
-<!-- @component
-no description yet
--->
+
 <script lang="ts">
-  import type { ProjectCategory, Site } from "$lib/types";
-  import { onMount } from "svelte";
-
-  export let selectedCategory: ProjectCategory = "tooling";
-
-  const categoryLabels: Record<ProjectCategory, string> = {
-    web: "Web",
-    minecraft: "Minecraft",
-    tooling: "Tooling",
-    "open-source": "Open Source",
-    educational: "Educational",
-  };
-
-  let sites: Site[] = [
-    {
-      url: "https://luuk.kablan.nl",
-      websiteUrl: "https://luuk.kablan.nl",
-      name: "Luuk's Portfolio",
-      description:
-        "Professional portfolio showcasing projects, skills, and experience.",
-      icon: "fa-solid fa-briefcase",
-      categories: ["web"],
-    },
-    {
-      url: "https://studio-terraverde.pages.dev",
-      websiteUrl: "https://studio-terraverde.pages.dev",
-      name: "Studio Terraverde",
-      description:
-        "Creative and sustainable architecture-focused web presence.",
-      icon: "fa-solid fa-palette",
-      categories: ["web"],
-    },
-    {
-      url: "https://luuks-lab.kablan.nl",
-      websiteUrl: "https://luuks-lab.kablan.nl",
-      name: "Luuk's Lab",
-      description:
-        "Technical blog with deep dives into software engineering and architecture.",
-      icon: "fa-solid fa-flask",
-      categories: ["web"],
-    },
-    {
-      url: "https://kable.kablan.nl",
-      websiteUrl: "https://kable.kablan.nl",
-      githubUrl: "https://github.com/LuckyLuuk12/kable",
-      name: "Kable Launcher",
-      description:
-        "Feature-rich Minecraft launcher with modern UX and customization.",
-      icon: "fa-solid fa-cube",
-      categories: ["minecraft", "tooling", "open-source"],
-    },
-    {
-      url: "https://github.com/SacBase/vscode/",
-      githubUrl: "https://github.com/SacBase/vscode/",
-      name: "SAC VS Code Extension",
-      description:
-        "VS Code extension for the Single Assignment C language (SAC): an array-oriented language built on C and tuned for highly parallel and concurrent execution.",
-      icon: "fa-solid fa-code",
-      categories: ["tooling", "open-source"],
-    },
-    {
-      url: "https://varint.kablan.nl",
-      websiteUrl: "https://varint.kablan.nl",
-      name: "Varint Converter",
-      description:
-        "VarInt conversion utility for protocol and packet development work.",
-      icon: "fa-solid fa-exchange-alt",
-      categories: ["minecraft", "tooling", "web"],
-    },
-    {
-      url: "https://rank-prefix-generator.kablan.nl",
-      websiteUrl: "https://rank-prefix-generator.kablan.nl",
-      name: "Rank Prefix Generator",
-      description:
-        "Minecraft resource pack generator for custom rank prefixes and chat styles.",
-      icon: "fa-solid fa-tag",
-      categories: ["minecraft", "tooling", "web"],
-    },
-    {
-      url: "https://luukahead.kablan.nl",
-      websiteUrl: "https://luukahead.kablan.nl",
-      name: "Luuk Ahead",
-      description:
-        "Agile project management workspace with planning and collaboration workflows.",
-      icon: "fa-solid fa-tasks",
-      categories: ["tooling", "web"],
-    },
-    {
-      url: "https://luckytab.kablan.nl",
-      websiteUrl: "https://luckytab.kablan.nl",
-      name: "Lucky Tab",
-      description:
-        "Customizable new-tab experience focused on productivity and quick access.",
-      icon: "fa-solid fa-window-restore",
-      categories: ["tooling", "web"],
-    },
-    {
-      url: "https://new-tab.firefox.kablan.nl",
-      websiteUrl: "https://new-tab.firefox.kablan.nl",
-      name: "Firefox New Tab",
-      description:
-        "Lightweight Firefox new-tab extension with practical defaults.",
-      icon: "fa-brands fa-firefox",
-      categories: ["tooling", "web"],
-    },
-    {
-      url: "https://noteoverlay.kablan.nl",
-      websiteUrl: "https://noteoverlay.kablan.nl",
-      name: "NoteOverlay",
-      description:
-        "Overlay note letters on sheet music with configurable visual options.",
-      icon: "fa-solid fa-music",
-      categories: ["tooling", "educational", "web"],
-    },
-    {
-      url: "https://mathgraph.kablan.nl",
-      websiteUrl: "https://mathgraph.kablan.nl",
-      name: "MathGraph",
-      description:
-        "Visual ORM and schema graphing utility for system design workflows.",
-      icon: "fa-solid fa-diagram-project",
-      categories: ["tooling", "educational", "web"],
-    },
-    {
-      url: "https://reken-escape-room.kablan.nl",
-      websiteUrl: "https://reken-escape-room.kablan.nl",
-      name: "Math Escape Room",
-      description:
-        "Interactive educational game for practicing primary school mathematics.",
-      icon: "fa-solid fa-graduation-cap",
-      categories: ["educational", "web"],
-    },
-    {
-      url: "https://memes.kablan.nl",
-      websiteUrl: "https://memes.kablan.nl",
-      name: "Meme Archive",
-      description:
-        "Personal meme archive with search, tags, and quick copy workflows.",
-      icon: "fa-solid fa-images",
-      categories: ["web"],
-    },
-  ];
-
-  const LOCAL_STORAGE_KEY = "subsites_order";
-
-  $: filteredSites = sites.filter((site) =>
-    site.categories?.includes(selectedCategory),
-  );
-
-  onMount(() => {
-    const storedOrder = localStorage.getItem(LOCAL_STORAGE_KEY);
-    if (!storedOrder) {
-      return;
-    }
-
-    const parsedOrder = JSON.parse(storedOrder) as string[];
-    const orderedSites = parsedOrder
-      .map((url) => sites.find((site) => site.url === url))
-      .filter((site): site is Site => site !== undefined);
-
-    const newSites = sites.filter((site) => !parsedOrder.includes(site.url));
-    sites = [...orderedSites, ...newSites];
+  import { projects, type Project } from "$lib/projects";
+  export let selectedCategory = "all";
+  let search = "";
+  let status = "all";
+  $: categories = ["all", ...new Set(projects.flatMap(p=>p.categories))];
+  $: filtered = projects.filter((p:Project)=>{
+    const q=search.trim().toLowerCase();
+    const categoryMatch=selectedCategory==="all"||p.categories.includes(selectedCategory);
+    const statusMatch=status==="all"||p.status===status;
+    const queryMatch=!q||[p.name,p.description,...p.categories,...p.technologies].join(" ").toLowerCase().includes(q);
+    return categoryMatch&&statusMatch&&queryMatch;
   });
-
-  function saveOrder() {
-    const order = sites.map((site) => site.url);
-    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(order));
-  }
-
-  function handleDragStart(event: DragEvent, index: number) {
-    event.dataTransfer?.setData("text/plain", index.toString());
-  }
-
-  function handleDrop(event: DragEvent, targetIndex: number) {
-    event.preventDefault();
-    const sourceIndex = Number.parseInt(
-      event.dataTransfer?.getData("text/plain") || "-1",
-      10,
-    );
-
-    if (sourceIndex < 0 || sourceIndex === targetIndex) {
-      return;
-    }
-
-    const [movedItem] = sites.splice(sourceIndex, 1);
-    sites.splice(targetIndex, 0, movedItem);
-    sites = [...sites];
-    saveOrder();
-  }
-
-  function handleDragOver(event: DragEvent) {
-    event.preventDefault();
-  }
-
-  function getFaviconUrl(siteUrl: string) {
-    const domain = new URL(siteUrl).hostname;
-    return `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
-  }
-
-  function getCategoryBadges(site: Site) {
-    return (site.categories || [])
-      .slice(0, 3)
-      .map((category) => categoryLabels[category]);
-  }
+  const statusLabel:Record<string,string>={active:"Active",occasional:"Occasional",experimental:"Experimental",archived:"Archived"};
 </script>
-
-<div class="landing-container">
-  <section class="projects-section" data-reveal>
-    {#if filteredSites.length === 0}
-      <div class="empty-state glass-panel">
-        <h3>No projects in this category yet.</h3>
-        <p>Try switching tabs to browse another category.</p>
-      </div>
-    {:else}
-      <div class="projects-grid">
-        {#each filteredSites as site}
-          {@const globalIndex = sites.indexOf(site)}
-          <article
-            class="project-card glass-panel"
-            draggable="true"
-            on:dragstart={(event) => handleDragStart(event, globalIndex)}
-            on:dragover={handleDragOver}
-            on:drop={(event) => handleDrop(event, globalIndex)}
-          >
-            <div class="project-top-row">
-              <div class="project-icon" aria-hidden="true">
-                <i class={site.icon || "fa-solid fa-layer-group"}></i>
-              </div>
-
-              <div class="project-actions">
-                {#if site.websiteUrl}
-                  <a
-                    href={site.websiteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="project-action"
-                    aria-label={`Open ${site.name} website`}
-                    title="Website"
-                  >
-                    <img src={getFaviconUrl(site.websiteUrl)} alt="" />
-                  </a>
-                {/if}
-
-                {#if site.githubUrl}
-                  <a
-                    href={site.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="project-action"
-                    aria-label={`Open ${site.name} GitHub repository`}
-                    title="GitHub"
-                  >
-                    <i class="fa-brands fa-github"></i>
-                  </a>
-                {/if}
-              </div>
-            </div>
-
-            <div class="project-content">
-              <h3 class="project-name">{site.name}</h3>
-              <p class="project-description">{site.description}</p>
-
-              <div class="project-tags">
-                {#each getCategoryBadges(site) as tag}
-                  <span>{tag}</span>
-                {/each}
-              </div>
-            </div>
-          </article>
-        {/each}
-      </div>
-    {/if}
-  </section>
-</div>
-
+<section class="directory page-container" aria-label="Project directory">
+  <div class="toolbar glass-panel">
+    <label class="search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="sr-only">Search projects</span><input bind:value={search} placeholder="Search projects, technologies or purpose…"/></label>
+    <label class="status-select"><span class="sr-only">Filter by maintenance status</span><select bind:value={status}><option value="all">All maintenance states</option><option value="active">Active</option><option value="occasional">Occasional</option><option value="experimental">Experimental</option><option value="archived">Archived</option></select></label>
+    <span class="count">{filtered.length} / {projects.length} projects</span>
+  </div>
+  <div class="category-list" aria-label="Project categories">
+    {#each categories as category}<button class:active={selectedCategory===category} on:click={()=>selectedCategory=category}>{category==="all"?"Everything":category}</button>{/each}
+  </div>
+  {#if filtered.length}
+    <div class="project-grid">
+      {#each filtered as project}
+        <article class="project glass-panel">
+          <div class="project-top"><span class="project-monogram">{project.name.slice(0,1)}</span><span class={`status ${project.status}`}>{statusLabel[project.status]}</span></div>
+          <div class="project-body">
+            <div class="tags">{#each project.categories.slice(0,3) as category}<span>{category}</span>{/each}</div>
+            <h2>{project.name}</h2><p>{project.description}</p>
+            <div class="technologies">{#each project.technologies as tech}<span>{tech}</span>{/each}</div>
+          </div>
+          <div class="project-footer">
+            {#if project.website}<a href={project.website} target="_blank" rel="noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Visit project</a>{/if}
+            {#if project.repository}<a href={project.repository} target="_blank" rel="noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Source code</a>{/if}
+          </div>
+        </article>
+      {/each}
+    </div>
+  {:else}
+    <div class="empty glass-panel"><h2>No matching projects</h2><p>Try another search or maintenance filter.</p><button on:click={()=>{search="";status="all";selectedCategory="all"}}>Reset filters</button></div>
+  {/if}
+</section>
 <style>
-  .landing-container {
-    width: 100%;
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 1.25rem 1rem 2.2rem;
-  }
-
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 1rem;
-  }
-
-  .project-card {
-    border-radius: 12px;
-    padding: 1rem;
-    display: grid;
-    grid-template-rows: auto 1fr;
-    gap: 0.9rem;
-    transition:
-      transform 0.2s ease,
-      border-color 0.2s ease,
-      box-shadow 0.2s ease;
-    cursor: grab;
-    min-height: 240px;
-  }
-
-  .project-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--line-strong);
-    box-shadow: var(--shadow-soft);
-  }
-
-  .project-card:active {
-    cursor: grabbing;
-  }
-
-  .project-top-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-
-  .project-icon {
-    width: 2.3rem;
-    height: 2.3rem;
-    border-radius: 0.65rem;
-    display: grid;
-    place-items: center;
-    background: linear-gradient(135deg, var(--brand-500), var(--accent-500));
-    color: #fff;
-    font-size: 0.95rem;
-    flex-shrink: 0;
-  }
-
-  .project-actions {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-  }
-
-  .project-action {
-    width: 2rem;
-    height: 2rem;
-    border-radius: 999px;
-    border: 1px solid var(--line-soft);
-    background: rgba(88, 101, 242, 0.06);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    color: var(--text-muted);
-    transition:
-      background 0.2s ease,
-      color 0.2s ease,
-      border-color 0.2s ease;
-  }
-
-  .project-action img {
-    width: 14px;
-    height: 14px;
-    border-radius: 3px;
-  }
-
-  .project-action:hover {
-    background: rgba(88, 101, 242, 0.12);
-    border-color: var(--line-strong);
-    color: var(--text-main);
-  }
-
-  .project-content {
-    display: grid;
-    grid-template-rows: minmax(2.6rem, auto) minmax(4.9rem, 1fr) auto;
-    gap: 0.52rem;
-    align-content: stretch;
-  }
-
-  .project-name {
-    margin: 0;
-    color: var(--text-main);
-    font-size: 1.05rem;
-    line-height: 1.25;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .project-description {
-    margin: 0;
-    color: var(--text-muted);
-    font-size: 0.78rem;
-    line-height: 1.6;
-    display: -webkit-box;
-    -webkit-line-clamp: 4;
-    line-clamp: 4;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-    margin-top: 0.1rem;
-  }
-
-  .project-tags span {
-    font-size: 0.57rem;
-    font-weight: 650;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text-soft);
-    border: 1px solid var(--line-soft);
-    padding: 0.2rem 0.4rem;
-    border-radius: 0.45rem;
-    background: rgba(88, 101, 242, 0.06);
-  }
-
-  .empty-state {
-    border-radius: 12px;
-    padding: 1.2rem;
-    text-align: center;
-  }
-
-  .empty-state h3 {
-    margin: 0;
-    color: var(--text-main);
-    font-size: 1.08rem;
-  }
-
-  .empty-state p {
-    margin: 0.45rem 0 0;
-    color: var(--text-muted);
-  }
-
-  @media (max-width: 768px) {
-    .landing-container {
-      padding: 1rem 0.8rem 1.8rem;
-    }
-
-    .projects-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .project-content {
-      grid-template-rows: minmax(2.4rem, auto) minmax(4.5rem, 1fr) auto;
-    }
-  }
+.directory{padding-top:1.5rem;padding-bottom:4rem}
+.toolbar{display:flex;align-items:center;gap:.8rem;padding:.8rem;border-radius:14px}
+.search{display:flex;align-items:center;gap:.7rem;flex:1;min-width:180px;padding:.55rem .7rem}.search>i{font-size:.95rem;color:var(--brand-500)}
+.search input,.status-select select{width:100%;border:0;background:transparent;color:var(--text-main);outline:0;font-size:.84rem}
+.status-select{padding:.55rem .7rem;border-left:1px solid var(--line-soft);min-width:190px}.status-select select{cursor:pointer}
+.count{font: .7rem var(--font-mono);color:var(--text-soft);white-space:nowrap;padding-inline:.5rem}
+.category-list{display:flex;gap:.45rem;overflow:auto;padding:1rem 0;scrollbar-width:thin}
+.category-list button{white-space:nowrap;border:1px solid var(--line-soft);border-radius:999px;background:rgba(13,18,25,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:.5rem .85rem;color:var(--text-muted);font-size:.76rem;cursor:pointer}
+.category-list button.active,.category-list button:hover{background:var(--brand-500);color:#102017;border-color:var(--brand-500)}
+.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+.project{border-radius:15px;overflow:hidden;display:flex;flex-direction:column;min-height:290px;transition:transform .2s,border-color .2s}.project:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+.project-top{display:flex;justify-content:space-between;align-items:center;padding:1rem 1rem .3rem}
+.project-monogram{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--surface-muted);color:var(--brand-500);font:1.25rem Georgia,serif}
+.status{font-size:.66rem;padding:.28rem .55rem;border-radius:999px;background:var(--surface-muted);color:var(--text-muted)}
+.status.active{background:#304534;color:#b6d2b1}.status.experimental{background:#4a402d;color:#e0c58d}.status.archived{background:#3a3d39;color:#b3b7ae}
+.project-body{padding:.7rem 1rem 1rem;flex:1}.tags,.technologies{display:flex;flex-wrap:wrap;gap:.35rem}.tags span{font: .59rem var(--font-mono);color:var(--brand-500);text-transform:uppercase;letter-spacing:.04em}
+.project h2{font-size:1.15rem;letter-spacing:-.03em;margin:.55rem 0 .35rem}.project p{color:var(--text-muted);font-size:.8rem;line-height:1.7;margin:0}
+.technologies{margin-top:.9rem}.technologies span{font-size:.65rem;color:var(--text-soft);background:var(--surface-muted);padding:.2rem .45rem;border-radius:5px}
+.project-footer{display:flex;gap:1rem;padding:.8rem 1rem;border-top:1px solid var(--line-soft)}.project-footer a{display:inline-flex;align-items:center;gap:.4rem;font-size:.76rem;font-weight:700;color:var(--text-main);text-decoration:none}.project-footer a i{color:var(--brand-500);font-size:.8rem}.project-footer a:hover{color:var(--brand-500)}
+.empty{padding:3rem;text-align:center;border-radius:16px}.empty p{color:var(--text-muted)}.empty button{padding:.6rem 1rem;border:1px solid var(--line-soft);border-radius:8px;background:var(--surface);cursor:pointer}
+@media(max-width:900px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.toolbar{align-items:stretch;flex-direction:column}.status-select{border-left:0;border-top:1px solid var(--line-soft)}.count{padding:.3rem}.project-grid{grid-template-columns:1fr}}
 </style>

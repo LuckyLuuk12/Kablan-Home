@@ -1,0 +1,21 @@
+# Kablan.nl — Full AI-readable overview
+
+Kablan.nl is the personal software project index of Luuk Kablan. It collects desktop applications, developer tooling, Minecraft-related software, open-source projects, utilities and experiments.
+
+## Featured work
+
+### Kable
+An open-source Minecraft launcher for players, modders and developers who want control over their installations. Technologies include Rust, Tauri, Svelte and TypeScript.
+Website: https://kable.kablan.nl
+Repository: https://github.com/LuckyLuuk12/kable
+
+### SaC VS Code Extension
+Language support for Single Assignment C (SaC) in Visual Studio Code. This is compiler-related developer tooling.
+Repository: https://github.com/SacBase/vscode
+
+## Discovery and machine interfaces
+- Project catalogue: https://kablan.nl/api/projects.json
+- Portfolio data: https://kablan.nl/api/portfolio.json
+- MCP: https://kablan.nl/mcp
+
+The JSON project catalogue is the canonical source for project names, descriptions, categories, technologies and maintenance classifications.

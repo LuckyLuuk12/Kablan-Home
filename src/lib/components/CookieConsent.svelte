@@ -68,155 +68,52 @@ no description yet
     position: fixed;
     left: 1rem;
     right: 1rem;
-    bottom: 1.5rem;
+    bottom: 1rem;
     z-index: 2000;
-    max-width: 600px;
-    margin: 0 auto;
-    animation: slideUp 0.4s ease-out;
+    width: min(560px, calc(100% - 2rem));
+    margin-inline: auto;
   }
-
-  @keyframes slideUp {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
   .cookie-inner {
     display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    padding: 1.25rem;
-    background: var(--surface-elevated);
-    border: 1px solid var(--line-soft);
-    border-radius: 1rem;
-    box-shadow: var(--shadow-strong);
-    backdrop-filter: saturate(130%) blur(8px);
-  }
-
-  .cookie-content {
-    display: flex;
-    gap: 1rem;
-    align-items: start;
-  }
-
-  .cookie-icon {
-    flex-shrink: 0;
-    width: 40px;
-    height: 40px;
-    display: flex;
     align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, var(--brand-500), var(--accent-500));
-    border-radius: 0.75rem;
+    gap: 1.2rem;
+    padding: 1rem 1.1rem;
+    background: var(--surface-raised);
+    border: 1px solid var(--line-strong);
+    box-shadow: var(--shadow-soft);
+  }
+  .cookie-content { display: flex; align-items: flex-start; gap: .8rem; flex: 1; }
+  .cookie-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
     color: white;
-    font-size: 1.25rem;
+    background: var(--brand-500);
   }
-
-  .cookie-text {
-    flex: 1;
-  }
-
-  .cookie-text strong {
-    display: block;
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--text-main);
-    margin-bottom: 0.25rem;
-  }
-
-  .cookie-text p {
-    font-size: 0.9rem;
-    line-height: 1.5;
-    color: var(--text-muted);
-    margin: 0;
-  }
-
-  .cookie-text a {
-    color: var(--brand-300);
-    text-decoration: underline;
-    transition: color 0.3s ease;
-  }
-
-  .cookie-text a:hover {
-    color: var(--accent-500);
-  }
-
-  .cookie-actions {
-    display: flex;
-    gap: 0.75rem;
-  }
-
-  .btn-refuse,
-  .btn-accept {
-    flex: 1;
+  .cookie-text strong { display: block; color: var(--text-main); font-size: .85rem; }
+  .cookie-text p { margin: .2rem 0 0; color: var(--text-muted); font-size: .75rem; line-height: 1.55; }
+  .cookie-text a { color: var(--brand-500); text-underline-offset: 3px; }
+  .cookie-actions { display: flex; gap: .4rem; }
+  .btn-refuse, .btn-accept {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1rem;
-    border-radius: 0.5rem;
-    font-weight: 600;
-    font-size: 0.95rem;
-    border: none;
-    cursor: pointer;
-    transition: all 0.3s ease;
-  }
-
-  .btn-refuse {
-    background: rgba(141, 161, 236, 0.09);
-    color: var(--text-muted);
+    gap: .4rem;
+    padding: .6rem .7rem;
     border: 1px solid var(--line-soft);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: .75rem;
+    font-weight: 800;
+    cursor: pointer;
   }
-
-  .btn-refuse:hover {
-    background: rgba(88, 101, 242, 0.12);
-    border-color: var(--line-strong);
-    transform: translateY(-1px);
-  }
-
-  .btn-accept {
-    background: linear-gradient(135deg, var(--brand-500), var(--brand-600));
-    color: white;
-    border: 1px solid var(--line-strong);
-    box-shadow: 0 4px 12px rgba(68, 92, 190, 0.35);
-  }
-
-  .btn-accept:hover {
-    background: linear-gradient(135deg, var(--brand-400), var(--brand-500));
-    box-shadow: 0 6px 16px rgba(68, 92, 190, 0.4);
-    transform: translateY(-1px);
-  }
-
-  @media (max-width: 640px) {
-    .cookie-banner {
-      left: 0.75rem;
-      right: 0.75rem;
-      bottom: 0.75rem;
-    }
-
-    .cookie-inner {
-      padding: 1rem;
-      gap: 1rem;
-    }
-
-    .cookie-content {
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .cookie-actions {
-      flex-direction: column;
-    }
-
-    .btn-refuse,
-    .btn-accept {
-      width: 100%;
-    }
+  .btn-accept { background: var(--brand-500); border-color: var(--brand-500); color: white; }
+  .btn-refuse:hover { border-color: var(--line-strong); color: var(--text-main); }
+  .btn-accept:hover { filter: brightness(1.1); }
+  @media(max-width: 600px) {
+    .cookie-inner { align-items: stretch; flex-direction: column; gap: .8rem; }
+    .cookie-actions { display: grid; grid-template-columns: 1fr 1fr; }
   }
 </style>

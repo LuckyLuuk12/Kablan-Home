@@ -1,169 +1,20 @@
+
 <script lang="ts">
-  import Navbar from "$lib/components/Navbar.svelte";
-  import Sidebars from "$lib/components/Sidebars.svelte";
-  import SubSites from "$lib/components/SubSites.svelte";
-  import type { ProjectCategory } from "$lib/types";
-
-  const categoryTabs: { key: ProjectCategory; label: string }[] = [
-    { key: "web", label: "Web" },
-    { key: "minecraft", label: "Minecraft" },
-    { key: "tooling", label: "Tooling" },
-    { key: "open-source", label: "Open Source" },
-    { key: "educational", label: "Educational" },
-  ];
-
-  let selectedCategory: ProjectCategory = "tooling";
+ import SubSites from "$lib/components/SubSites.svelte";
+ import { page } from "$app/stores";
+ let selectedCategory="all";
+ $: category=$page.url.searchParams.get("category");
+ $: selectedCategory=category==="minecraft"?"Minecraft":category==="tooling"?"Developer tooling":category==="web"?"Web":category==="educational"?"Education":"all";
 </script>
-
-<svelte:head>
-  <title>Projects - Kablan</title>
-  <meta
-    name="description"
-    content="Project index and ecosystem links by Kablan"
-  />
-</svelte:head>
-
-<Navbar />
-
-<div class="page-wrapper">
-  <Sidebars />
-
-  <main>
-    <section class="projects-hero" data-reveal>
-      <div class="hero-inner">
-        <p class="projects-badge">
-          <i class="fa-solid fa-compass"></i>
-          Project Discoverability Hub
-        </p>
-        <h1>Browse everything I build</h1>
-        <p>
-          Multi-category project index with quick links to websites and
-          repositories.
-        </p>
-
-        <nav class="category-nav" aria-label="Project categories">
-          {#each categoryTabs as tab}
-            <button
-              type="button"
-              class="category-tab"
-              class:active={selectedCategory === tab.key}
-              on:click={() => (selectedCategory = tab.key)}
-            >
-              {tab.label}
-            </button>
-          {/each}
-        </nav>
-      </div>
-    </section>
-
-    <SubSites {selectedCategory} />
-  </main>
-</div>
-
+<svelte:head><title>Projects — Kablan.nl</title><meta name="description" content="Discover software projects, developer tools, Minecraft utilities and experiments by Luuk Kablan."/></svelte:head>
+<main id="top" class="projects-page">
+ <header class="page-container heading">
+  <p class="eyebrow">Up in the branches · The project index</p>
+  <h1>Find something<br/><em>worth exploring.</em></h1>
+  <p>Major software projects, small utilities and experiments. Search by name, technology or purpose, and filter by the project's current maintenance state.</p>
+ </header>
+ <SubSites bind:selectedCategory/>
+</main>
 <style>
-  .page-wrapper {
-    position: relative;
-    width: 100%;
-    max-width: 100vw;
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-
-  main {
-    width: 100%;
-    max-width: 100vw;
-    min-height: 100vh;
-    overflow-x: hidden;
-    padding: 0 0 0;
-  }
-
-  .projects-hero {
-    width: 100%;
-    border-top: 1px solid var(--line-soft);
-    border-bottom: 1px solid var(--line-soft);
-    background: color-mix(in srgb, var(--bg-root) 78%, var(--surface-elevated));
-  }
-
-  .hero-inner {
-    width: min(1180px, calc(100% - 2rem));
-    margin: 0 auto;
-    padding: 1.45rem 0 0;
-  }
-
-  .projects-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--brand-300);
-    border: 1px solid var(--line-soft);
-    background: rgba(88, 101, 242, 0.1);
-    border-radius: 999px;
-    padding: 0.44rem 0.95rem;
-    font-size: 0.82rem;
-    font-weight: 600;
-    margin-bottom: 0.65rem;
-  }
-
-  .projects-hero h1 {
-    color: var(--text-main);
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-    font-size: clamp(1.85rem, 4.4vw, 3rem);
-    margin-bottom: 0.45rem;
-  }
-
-  .projects-hero p {
-    color: var(--text-muted);
-    max-width: 780px;
-    margin-bottom: 0.9rem;
-  }
-
-  .category-nav {
-    display: flex;
-    align-items: flex-end;
-    gap: 1.05rem;
-    overflow-x: auto;
-    scrollbar-width: thin;
-    padding-bottom: 0;
-  }
-
-  .category-tab {
-    border: none;
-    border-bottom: 4px solid transparent;
-    background: transparent;
-    color: var(--text-soft);
-    font-weight: 700;
-    font-size: 0.95rem;
-    letter-spacing: 0.01em;
-    padding: 0.7rem 0.05rem 0.7rem;
-    cursor: pointer;
-    white-space: nowrap;
-    transition:
-      color 0.2s ease,
-      border-color 0.2s ease;
-  }
-
-  .category-tab:hover {
-    color: var(--text-main);
-  }
-
-  .category-tab.active {
-    color: var(--text-main);
-    border-color: var(--brand-500);
-  }
-
-  @media (max-width: 768px) {
-    .hero-inner {
-      width: calc(100% - 1.6rem);
-      padding-top: 1.1rem;
-    }
-
-    .projects-hero h1 {
-      font-size: clamp(1.55rem, 7vw, 2.2rem);
-    }
-
-    .category-nav {
-      gap: 0.75rem;
-    }
-  }
+.projects-page{position:relative;z-index:1}.heading{padding-top:clamp(4rem,10vh,7rem);padding-bottom:1.6rem;text-align:center;display:flex;flex-direction:column;align-items:center}.heading .eyebrow{color:#83c992;letter-spacing:.16em}.heading h1{font-size:clamp(3rem,7vw,6rem);line-height:1;letter-spacing:-.05em;margin:1rem 0;text-shadow:0 2px 30px rgba(0,0,0,.45)}.heading h1 em{font-family:Georgia,serif;font-weight:400;color:var(--brand-500)}.heading>p:last-child{max-width:62ch;color:rgba(232,238,236,.86);font-size:1rem;text-shadow:0 1px 12px rgba(0,0,0,.5)}
 </style>
