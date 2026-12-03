@@ -67,15 +67,15 @@
   }
 </script>
 
-<Seo title="Luuk Kablan – Software projects, developer tools & experiments" description="Software projects by Luuk Kablan: the Kable Minecraft launcher, VS Code language tooling, developer utilities, web apps and experiments in one searchable index." path="/" />
+<Seo title="Configurable developer tools & software | Luuk Kablan" description="Configurable developer tools by Luuk Kablan: the Kable Minecraft launcher, VS Code language tooling, Rust libraries, web apps and experiments." path="/" />
 
 
 <main id="top" class="home-page">
   <section class="hero wide-container" aria-labelledby="hero-title" data-snap="start">
     <div class="hero-content">
       <p class="eyebrow">Build · Explore · Create</p>
-      <h1 id="hero-title">Projects by<br /><span>Luuk Kablan</span></h1>
-      <p class="hero-description">Software projects, developer tools and experiments by Luuk Kablan.<br />Discover what you can build, explore what inspires you.</p>
+      <h1 id="hero-title">Configurable<br /><span>developer tools.</span></h1>
+      <p class="hero-description">I’m Luuk Kablan. I build configurable developer tools, launchers and software that fit real workflows.<br />Discover what you can build, explore what inspires you.</p>
       <div class="hero-actions">
         <a class="button-primary" href="/projects">Explore projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         <a class="text-link" href="/about">A little about me <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
@@ -186,10 +186,10 @@
   /* Content hugs the left edge so the tree keeps the right side of the screen. */
   .wide-container { width: min(1380px, calc(100% - 64px)); margin-inline: auto; }
   .hero { min-height: 100svh; position: relative; display: flex; align-items: center; padding-top: 76px; padding-bottom: 6rem; }
-  .hero-content { position: relative; z-index: 2; max-width: 600px; }
+  .hero-content { position: relative; z-index: 2; max-width: 700px; }
   .eyebrow,.section-kicker { margin: 0; color: #b7c0c4; font-size: .74rem; font-weight: 500; letter-spacing: .19em; text-transform: uppercase; }
   .eyebrow { display: flex; align-items: center; gap: .65rem; }
-  .hero h1 { margin: 1.15rem 0 1.1rem; color: #f4f5f4; font-size: clamp(3.6rem, 7.6vw, 6.8rem); line-height: .98; letter-spacing: -.045em; font-weight: 560; text-shadow: 0 2px 30px rgba(0,0,0,.25); }
+  .hero h1 { margin: 1.15rem 0 1.1rem; color: #f4f5f4; font-size: clamp(3.2rem, 6.4vw, 6rem); line-height: .98; letter-spacing: -.045em; font-weight: 560; text-shadow: 0 2px 30px rgba(0,0,0,.25); }
   .hero h1 span { color: #83cb92; font-weight: 700; }
   .hero-description { margin: 0; color: rgba(235,239,240,.84); font-size: clamp(1rem, 1.35vw, 1.1rem); line-height: 1.72; }
   .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.6rem; margin-top: 2rem; }
@@ -265,7 +265,7 @@
     .index-grid { grid-template-columns: 1fr; }
     .wide-container { width: calc(100% - 32px); }
     .hero { align-items: flex-start; padding-top: 7rem; }
-    .hero h1 { font-size: clamp(3.4rem, 16vw, 5rem); }
+    .hero h1 { font-size: clamp(2.6rem, 12.5vw, 4.4rem); }
     .hero-actions { gap: 1.1rem; }
     .panels { gap: 40vh; }
     .panel { border-radius: 16px; }

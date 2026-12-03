@@ -1,9 +1,9 @@
 <script lang="ts">
   const socials = [
-    { href: '/github', label: 'GitHub', icon: 'fa-brands fa-github' },
-    { href: '/linkedin', label: 'LinkedIn', icon: 'fa-brands fa-linkedin-in' },
-    { href: '/discord', label: 'Discord', icon: 'fa-brands fa-discord' },
-    { href: '/modrinth', label: 'Modrinth', icon: 'fa-solid fa-cube' }
+    { href: '/github', label: 'Luuk on GitHub', icon: 'fa-brands fa-github' },
+    { href: '/linkedin', label: 'Luuk on LinkedIn', icon: 'fa-brands fa-linkedin-in' },
+    { href: '/discord', label: 'Luuk on Discord', icon: 'fa-brands fa-discord' },
+    { href: '/modrinth', label: 'Luuk on Modrinth', icon: 'fa-solid fa-cube' }
   ];
 </script>
 
@@ -19,8 +19,8 @@
       </div>
     </div>
     <div class="footer-links">
-      <div><span class="footer-label">Explore</span><a href="/projects">Project index</a><a href="/about">About</a></div>
-      <div><span class="footer-label">Elsewhere</span><a href="/github">GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="/discord">Discord <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="https://luuks-lab.kablan.nl" target="_blank" rel="noreferrer">Luuk’s Lab <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+      <div><span class="footer-label">Explore</span><a href="/projects">Project index</a><a href="/about">About Luuk</a></div>
+      <div><span class="footer-label">Elsewhere</span><a href="/github">Source code on GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="/discord">Discord community <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="https://luuks-lab.kablan.nl" target="_blank" rel="noreferrer">Luuk’s Lab <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
       <div><span class="footer-label">Information</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/donate" target="_blank" rel="noreferrer">Support <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
     </div>
     <div class="footer-bottom"><span>© {new Date().getFullYear()} Luuk Kablan</span><span>Designed and built with intent.</span><a href="#top">Back to top <i class="fa-solid fa-arrow-up"></i></a></div>

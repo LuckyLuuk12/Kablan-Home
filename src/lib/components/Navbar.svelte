@@ -56,10 +56,10 @@
     { href: '/donate', label: 'Support the work', external: true }
   ];
   const socials = [
-    { href: '/github', label: 'GitHub', icon: 'fa-brands fa-github' },
-    { href: '/linkedin', label: 'LinkedIn', icon: 'fa-brands fa-linkedin-in' }
+    { href: '/github', label: 'GitHub profile', icon: 'fa-brands fa-github' },
+    { href: '/linkedin', label: 'LinkedIn profile', icon: 'fa-brands fa-linkedin-in' }
   ];
-  const drawerSocials = [...socials, { href: '/discord', label: 'Discord', icon: 'fa-brands fa-discord' }];
+  const drawerSocials = [...socials, { href: '/discord', label: 'Discord server', icon: 'fa-brands fa-discord' }];
 </script>
 
 <svelte:window bind:scrollY on:keydown={onKeydown} />
