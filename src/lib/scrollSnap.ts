@@ -9,7 +9,7 @@
  * Any user input cancels a snap in progress. Reduced motion disables it entirely.
  */
 export function enableSmoothSnap(options: { idleMs?: number; headerOffset?: number; force?: boolean } = {}) {
-  const idleMs = options.idleMs ?? 260;
+  const idleMs = options.idleMs ?? 460;
   const headerOffset = options.headerOffset ?? 88;
   if (!options.force && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => undefined;
 
