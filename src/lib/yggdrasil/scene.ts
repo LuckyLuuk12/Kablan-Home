@@ -31,6 +31,8 @@ export interface YggdrasilScene {
   setPreset(preset: ScenePreset): void;
   setReducedMotion(reduced: boolean): void;
   setVisible(visible: boolean): void;
+  /** Whether the browser window has focus; ambient animation slows down when it doesn't. */
+  setWindowFocused(focused: boolean): void;
   setPointer(x: number, y: number): void;
   /** Shifts the tree sideways to make room for content: +1 = content on the right (tree moves left). */
   setFocus(focus: number): void;
@@ -80,6 +82,9 @@ const smooth = (a: number, b: number, x: number) => {
   return t * t * (3 - 2 * t);
 };
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+/** Landscape home view: one lens throughout, the camera only dollies. */
+const HOME_FOV = 38;
+const HOME_START_DISTANCE = 46;
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const newPose = (): Pose => ({ position: new THREE.Vector3(), target: new THREE.Vector3(), fov: 38, near: 1 });
 const copyPose = (to: Pose, from: Pose) => {
@@ -110,13 +115,12 @@ export function createYggdrasilScene(canvas: HTMLCanvasElement, options: SceneOp
   const camera = new THREE.PerspectiveCamera(38, 1, 1, 2000);
   const atmosphere = createAtmosphere(options.seed);
 
-  scene.add(new THREE.HemisphereLight(0x7f90aa, 0x2a241c, 1.25));
+  // A single light source: the low sun. Everything else is soft sky light from
+  // above and a little warm bounce from the ground (no second "fill" sun).
+  scene.add(new THREE.HemisphereLight(0x8293ad, 0x2b251c, 1.55));
   const sun = new THREE.DirectionalLight(0xffc98a, 2.6);
   sun.position.copy(atmosphere.sunDir).multiplyScalar(100);
   scene.add(sun);
-  const fill = new THREE.DirectionalLight(0x9fb3cf, 0.75);
-  fill.position.set(-40, 30, 60);
-  scene.add(fill);
 
   const tree = generateYggdrasil({ seed: options.seed, leafDensity: low ? 0.7 : 1.2, maxDepth: 4 });
   const treeMeshes = createTreeMeshes(tree, atmosphere, low);
@@ -126,6 +130,36 @@ export function createYggdrasilScene(canvas: HTMLCanvasElement, options: SceneOp
   const squirrel = createSquirrel(atmosphere, tree);
   scene.add(environment.group, treeMeshes.group, birds.mesh, skyBirds.mesh, squirrel.object);
   const canopyCenter = new THREE.Vector3(...tree.canopyCenter);
+  /**
+   * The grown crown's extent, used to frame it like the design: leaves reach the
+   * top edge while the crown keeps sky on both sides (about 70% of the width).
+   * Percentiles rather than extremes, so one stray sprig doesn't set the frame.
+   */
+  const crown = (() => {
+    const pick = (values: number[], q: number) => values.sort((a, b) => a - b)[Math.floor((values.length - 1) * q)] ?? 0;
+    const xs = tree.leaves.map((l) => l.final[0] + l.offset[0]);
+    const ys = tree.leaves.map((l) => l.final[1] + l.offset[1]);
+    return { left: pick([...xs], 0.02), right: pick([...xs], 0.98), top: pick(ys, 0.995) };
+  })();
+  function matureFrame(aspect: number) {
+    const tanHalf = Math.tan(THREE.MathUtils.degToRad(HOME_FOV / 2));
+    const top = crown.top - 0.4;
+    const bottom = -2.4;
+    // Far enough that the full height and ~70% of the width fit, and never closer
+    // than the sapling view: growing should feel like the view opens up, not zooms in.
+    const byHeight = (top - bottom) / 2 / tanHalf;
+    const byWidth = (crown.right - crown.left) / 0.7 / 2 / (tanHalf * aspect);
+    const distance = THREE.MathUtils.clamp(Math.max(byHeight, byWidth, HOME_START_DISTANCE * 1.05), 36, 70);
+    const halfH = tanHalf * distance;
+    const halfW = halfH * aspect;
+    return {
+      distance,
+      // Pin the crown's top to the top edge (a farther camera shows more hill below).
+      lookY: top - halfH,
+      // Crown centred a little right of the middle of the screen.
+      lookX: (crown.left + crown.right) / 2 - 0.16 * halfW
+    };
+  }
 
   let width = 1;
   let height = 1;
@@ -152,6 +186,18 @@ export function createYggdrasilScene(canvas: HTMLCanvasElement, options: SceneOp
   let focusTarget = 0;
   let focus = 0;
   const frameTimes: number[] = [];
+  // Adaptive ambient animation (wind, clouds, fog) — interaction always renders at full rate.
+  let windowFocused = document.hasFocus();
+  let lastInteraction = performance.now();
+  let slowDevice = false;
+  const IDLE_AFTER_MS = 45000;
+  function ambientFps(now: number) {
+    if (!windowFocused) return 10;
+    if (now - lastInteraction > IDLE_AFTER_MS) return 15;
+    if (slowDevice) return 20;
+    return low ? 24 : 30;
+  }
+  const touch = () => (lastInteraction = performance.now());
   const pose = newPose();
   const goalPose = newPose();
   let flight: { from: Pose; start: number } | null = null;
@@ -182,14 +228,18 @@ export function createYggdrasilScene(canvas: HTMLCanvasElement, options: SceneOp
   function homePose(g: number, out: Pose) {
     const portrait = portraitAmount();
     const e = smooth(0, 1, g);
-    const distance = lerp(lerp(38, 41.5, e), lerp(56, 50, e), portrait);
-    const lookY = lerp(lerp(8.6, 12, e), 19, portrait);
-    // Landscape only: pan so the tree makes room for whichever side the content is on.
-    const lookX = lerp(lerp(-2.6, -3.8, e) + focus * 16, 1, portrait);
+    // Fully grown, the frame is fitted to this tree's crown: the leaves reach the
+    // top edge and the trunk's footing sits near the bottom, like the design.
+    const mature = matureFrame(width / height);
+    const distance = lerp(lerp(HOME_START_DISTANCE, mature.distance, e), lerp(58, 60, e), portrait);
+    const lookY = lerp(lerp(9, mature.lookY + 0.6, e), 19, portrait);
+    // Landscape only: a gentle nudge away from the side the content is on. Kept small on
+    // purpose: big sideways camera moves while scrolling are disorienting.
+    const lookX = lerp(lerp(-2.6, mature.lookX, e) + focus * 3.5, 1, portrait);
     const cameraX = lookX + lerp(-0.8, -15, portrait);
-    out.position.set(cameraX + pointerSmooth.x * 0.6, lerp(2, 4, portrait) + pointerSmooth.y * 0.3, distance);
+    out.position.set(cameraX + pointerSmooth.x * 0.6, 5 + pointerSmooth.y * 0.3, distance);
     out.target.set(lookX, lookY, 0);
-    out.fov = lerp(38, 52, portrait);
+    out.fov = lerp(HOME_FOV, 52, portrait);
     out.near = 1;
   }
 
@@ -348,6 +398,9 @@ export function createYggdrasilScene(canvas: HTMLCanvasElement, options: SceneOp
       pixelRatio = Math.max(floor, pixelRatio * 0.8);
       renderer.setPixelRatio(pixelRatio);
       renderer.setSize(width, height, false);
+    } else if (median > 40) {
+      // Already at the lowest resolution and still slow: calm the ambient animation instead.
+      slowDevice = true;
     }
   }
 
@@ -365,7 +418,7 @@ export function createYggdrasilScene(canvas: HTMLCanvasElement, options: SceneOp
     pointerSmooth.lerp(pointer, 1 - Math.exp(-dt * 3));
     const pointerMoving = pointerSmooth.distanceToSquared(pointer) > 1e-5;
     const focusGoal = preset === 'home' ? focusTarget : 0;
-    focus = reducedMotion ? focusGoal : focus + (focusGoal - focus) * (1 - Math.exp(-dt * 2.2));
+    focus = reducedMotion ? focusGoal : focus + (focusGoal - focus) * (1 - Math.exp(-dt * 1.2));
     if (Math.abs(focusGoal - focus) < 1e-3) focus = focusGoal;
     const panning = focus !== focusGoal;
     const frameUniform = treeMeshes.frameUniforms.uFrame;
@@ -376,7 +429,7 @@ export function createYggdrasilScene(canvas: HTMLCanvasElement, options: SceneOp
     const framing = frameUniform.value !== frameGoal;
     const still = isStill();
     if (!reducedMotion && !still) time += dt;
-    if (!reducedMotion && config().events) {
+    if (!reducedMotion && config().events && windowFocused) {
       if (time > nextFlyOver && !skyBirds.active) {
         launchFlyOver();
         nextFlyOver = time + 35 + Math.random() * 70;
@@ -391,7 +444,7 @@ export function createYggdrasilScene(canvas: HTMLCanvasElement, options: SceneOp
     const squirrelActive = squirrel.update(dt, current);
     const busy = growing || panning || framing || flight !== null || birdsFlying || skyBirdsFlying || squirrelActive || pointerMoving || dirty;
     const ambient = !reducedMotion && !still;
-    if (busy || (ambient && now - lastRender > 1000 / 30)) {
+    if (busy || (ambient && now - lastRender > 1000 / ambientFps(now))) {
       if (busy && previousBusy) adaptQuality(now - lastRender);
       render(now);
       dirty = false;
@@ -433,6 +486,7 @@ export function createYggdrasilScene(canvas: HTMLCanvasElement, options: SceneOp
 
   return {
     setProgress(progress: number) {
+      touch();
       progressTarget = clamp01(progress);
       if (preset === 'home' && progressTarget >= BIRD_TRIGGER && birdsArmed && !reducedMotion) {
         birdsArmed = false;
@@ -443,6 +497,7 @@ export function createYggdrasilScene(canvas: HTMLCanvasElement, options: SceneOp
       wake();
     },
     setPreset(next: ScenePreset) {
+      touch();
       if (next === preset) return;
       if (readyFired && !reducedMotion) flight = { from: copyPose(newPose(), pose), start: performance.now() };
       preset = next;
@@ -452,10 +507,20 @@ export function createYggdrasilScene(canvas: HTMLCanvasElement, options: SceneOp
       reducedMotion = reduced;
       wake();
     },
+    setWindowFocused(value: boolean) {
+      windowFocused = value;
+      if (value) touch();
+      wake();
+    },
     setVisible(value: boolean) {
       visible = value;
       if (visible) wake();
-      else cancelAnimationFrame(frame);
+      else {
+        // Mark the loop as stopped too, or wake() would think it is still running
+        // and never restart it when the tab becomes visible again (frozen scene).
+        cancelAnimationFrame(frame);
+        running = false;
+      }
     },
     setFocus(value: number) {
       const next = Math.max(-1, Math.min(1, value));
@@ -464,6 +529,7 @@ export function createYggdrasilScene(canvas: HTMLCanvasElement, options: SceneOp
       wake();
     },
     setPointer(x: number, y: number) {
+      touch();
       if (reducedMotion || low || preset !== 'home') return;
       pointer.set(x, y);
       wake();

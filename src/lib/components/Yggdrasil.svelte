@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { fade } from 'svelte/transition';
   import { page } from '$app/stores';
+  import { afterNavigate } from '$app/navigation';
   import { getVisitSeed } from '$lib/yggdrasil/seed';
   import type { ScenePreset, YggdrasilScene } from '$lib/yggdrasil/scene';
 
@@ -10,6 +11,14 @@
   let ready = false;
   let slow = false;
   let scene: YggdrasilScene | undefined;
+  /** Re-reads the page (height, scroll position) and pushes it to the scene; set once mounted. */
+  let resync: () => void = () => undefined;
+
+  // The scene outlives page changes, so re-measure the new page once it has rendered.
+  // Without this, the tree kept the previous page's scroll state until the next scroll.
+  afterNavigate(() => {
+    requestAnimationFrame(() => resync());
+  });
 
   /** Each page is a place in the same world. */
   function presetFor(path: string): ScenePreset {
@@ -61,10 +70,17 @@
       return total;
     };
     const onScroll = () => {
-      scene?.setProgress(Math.min(1, window.scrollY / maxScroll));
+      // Only the home page drives growth from scrolling; other pages use a fixed scene.
+      if (presetFor(window.location.pathname) === 'home') scene?.setProgress(Math.min(1, window.scrollY / maxScroll));
       scene?.setFocus(focusOf());
     };
+    resync = () => {
+      measure();
+      onScroll();
+    };
     const onVisibility = () => scene?.setVisible(!document.hidden);
+    const onFocus = () => scene?.setWindowFocused(true);
+    const onBlur = () => scene?.setWindowFocused(false);
     const onMotion = () => scene?.setReducedMotion(prefersReduced());
     const onPointer = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse') return;
@@ -107,6 +123,8 @@
         window.addEventListener('scroll', onScroll, { passive: true });
         window.addEventListener('pointermove', onPointer, { passive: true });
         document.addEventListener('visibilitychange', onVisibility);
+        window.addEventListener('focus', onFocus);
+        window.addEventListener('blur', onBlur);
         motionQuery.addEventListener('change', onMotion);
         if (import.meta.env.DEV) (window as unknown as { __ygg?: unknown }).__ygg = { scene, seed };
       })
@@ -123,6 +141,8 @@
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('pointermove', onPointer);
       document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('focus', onFocus);
+      window.removeEventListener('blur', onBlur);
       motionQuery.removeEventListener('change', onMotion);
       scene?.dispose();
       scene = undefined;
@@ -193,11 +213,11 @@
       radial-gradient(ellipse 75% 70% at 55% 55%, rgba(6, 10, 12, 0.25), rgba(6, 10, 12, 0.72) 100%),
       rgba(6, 10, 12, 0.25);
   }
-  /* At the roots: copy on the left, trunk on the right. */
+  /* At the roots: content spans the full width, so dim evenly (a touch more on the left). */
   .shade-roots {
     background:
-      linear-gradient(90deg, rgba(8, 11, 15, 0.8) 0%, rgba(8, 11, 15, 0.55) 45%, rgba(8, 11, 15, 0.1) 75%),
-      linear-gradient(0deg, rgba(8, 11, 15, 0.5), transparent 30%);
+      linear-gradient(90deg, rgba(8, 11, 15, 0.62) 0%, rgba(8, 11, 15, 0.38) 60%, rgba(8, 11, 15, 0.3) 100%),
+      linear-gradient(0deg, rgba(8, 11, 15, 0.45), transparent 30%);
   }
   .shade-distant { background: rgba(9, 12, 17, 0.55); }
 

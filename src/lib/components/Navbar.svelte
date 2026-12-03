@@ -165,15 +165,15 @@
   .more-menu a:hover { background: rgba(255,255,255,.07); color: #fff; }
   .more-menu a i { font-size: .8rem; color: var(--brand-500); }
   .header-actions { display: flex; align-items: center; gap: .5rem; }
-  .icon-button { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.1); border-radius: 50%; background: rgba(12,18,24,.35); color: #e9eeea; font-size: .92rem; text-decoration: none; cursor: pointer; backdrop-filter: blur(8px); transition: background .2s, color .2s, border-color .2s, opacity .2s; }
-  .icon-button:hover { background: rgba(131,203,146,.16); border-color: rgba(131,203,146,.45); color: #fff; }
+  .icon-button { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.16); border-radius: 50%; background: rgba(255,255,255,.08); color: #eef2ef; font-size: .92rem; text-decoration: none; cursor: pointer; backdrop-filter: blur(8px); transition: background .2s, color .2s, border-color .2s, opacity .2s; }
+  .icon-button:hover { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.3); color: #fff; }
   .menu-toggle { display: none; }
   .menu-toggle.hidden { opacity: 0; pointer-events: none; }
 
   /* Floating menu button, top-right (thumb-friendly on phones). */
-  .nav-fab { position: fixed; top: 16px; right: 16px; z-index: 1200; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; background: rgba(13, 18, 25, 0.72); color: #f1f4f2; cursor: pointer; backdrop-filter: blur(14px) saturate(1.15); -webkit-backdrop-filter: blur(14px) saturate(1.15); box-shadow: 0 10px 30px rgba(0,0,0,.35); opacity: 0; transform: translateY(-12px) scale(.9); pointer-events: none; transition: opacity .3s ease, transform .3s ease, background .2s, border-color .2s; }
+  .nav-fab { position: fixed; top: 16px; right: 16px; z-index: 1200; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(255,255,255,.18); border-radius: 50%; background: rgba(255,255,255,.09); color: #f1f4f2; cursor: pointer; backdrop-filter: blur(10px) saturate(1.1); -webkit-backdrop-filter: blur(10px) saturate(1.1); box-shadow: 0 6px 18px rgba(0,0,0,.14); opacity: 0; transform: translateY(-12px) scale(.9); pointer-events: none; transition: opacity .3s ease, transform .3s ease, background .2s, border-color .2s; }
   .nav-fab.visible { opacity: 1; transform: none; pointer-events: auto; }
-  .nav-fab:hover { background: rgba(26, 38, 32, 0.85); border-color: rgba(131,203,146,.5); }
+  .nav-fab:hover { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.32); }
   .fab-icon { position: relative; width: 18px; height: 14px; }
   .fab-icon span { position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor; transition: transform .25s ease, opacity .2s ease, top .25s ease; }
   .fab-icon span:nth-child(1) { top: 0; }

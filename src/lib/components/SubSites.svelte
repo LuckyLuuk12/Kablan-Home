@@ -15,13 +15,16 @@
   const statusLabel:Record<string,string>={active:"Active",occasional:"Occasional",experimental:"Experimental",archived:"Archived"};
 </script>
 <section class="directory page-container" aria-label="Project directory">
+  <!-- Search and filters stay at the top while scrolling through the projects. -->
+  <div class="filters">
   <div class="toolbar glass-panel">
-    <label class="search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="sr-only">Search projects</span><input bind:value={search} placeholder="Search projects, technologies or purpose…"/></label>
-    <label class="status-select"><span class="sr-only">Filter by maintenance status</span><select bind:value={status}><option value="all">All maintenance states</option><option value="active">Active</option><option value="occasional">Occasional</option><option value="experimental">Experimental</option><option value="archived">Archived</option></select></label>
+    <label class="search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="sr-only">Search projects</span><input bind:value={search} placeholder="Search projects or tech…"/></label>
+    <label class="status-select"><span class="sr-only">Filter by maintenance status</span><select bind:value={status}><option value="all">All states</option><option value="active">Active</option><option value="occasional">Occasional</option><option value="experimental">Experimental</option><option value="archived">Archived</option></select></label>
     <span class="count">{filtered.length} / {projects.length} projects</span>
   </div>
   <div class="category-list" aria-label="Project categories">
     {#each categories as category}<button class:active={selectedCategory===category} on:click={()=>selectedCategory=category}>{category==="all"?"Everything":category}</button>{/each}
+  </div>
   </div>
   {#if filtered.length}
     <div class="project-grid">
@@ -46,6 +49,10 @@
 </section>
 <style>
 .directory{padding-top:1.5rem;padding-bottom:4rem}
+.filters{position:sticky;top:14px;z-index:20;margin-bottom:.4rem}
+.filters .category-list{padding:.7rem 0 .2rem}
+/* Phones: one compact row pinned to the top, leaving room for the floating menu button. */
+@media(max-width:760px){.filters{top:10px;padding-right:56px}.filters .toolbar{flex-direction:row!important;align-items:center!important;padding:.45rem .55rem;gap:.4rem}.filters .search{flex:1 1 auto;min-width:0;padding:.35rem .4rem}.filters .search input{min-width:0}.filters .status-select{flex:0 0 33%!important;width:33%!important;max-width:33%!important;min-width:0!important;border:0!important}.filters .status-select select{width:100%;min-width:0}.filters .status-select select{text-overflow:ellipsis;font-size:.76rem}.filters .search input{font-size:.8rem}.filters .count{display:none}}
 .toolbar{display:flex;align-items:center;gap:.8rem;padding:.8rem;border-radius:14px}
 .search{display:flex;align-items:center;gap:.7rem;flex:1;min-width:180px;padding:.55rem .7rem}.search>i{font-size:.95rem;color:var(--brand-500)}
 .search input,.status-select select{width:100%;border:0;background:transparent;color:var(--text-main);outline:0;font-size:.84rem}

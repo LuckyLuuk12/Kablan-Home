@@ -95,6 +95,10 @@ interface WalkSpec {
   curlFreq: number;
   pull: number;
   ground?: boolean;
+  /** Sapling only: bend the young path abruptly every few segments (zig-zag growth). */
+  kink?: number;
+  /** Mature shape never heads lower than this (y component of the unit direction). */
+  minUpF?: number;
 }
 
 const TAU = Math.PI * 2;
@@ -154,16 +158,28 @@ function walk(rng: Random, spec: WalkSpec): { young: V3[]; final: V3[] } {
   let pf = spec.startF;
   const young: V3[] = [py];
   const final: V3[] = [pf];
+  // Young wood grows in spurts: each spurt ends in a node where the shoot changes direction.
+  const kinkEvery = Math.max(2, Math.round(spec.segments / rng.range(2.6, 3.6)));
+  let kinkPhase = rng() * TAU;
 
   for (let i = 1; i <= spec.segments; i++) {
     const s = i / spec.segments;
     const jitter: V3 = [rng.range(-1, 1), rng.range(-1, 1), rng.range(-1, 1)];
     dy = norm(add(add(add(dy, mul(jitter, spec.jitter * 0.6)), [0, spec.upY(s), 0]), mul(sub(targetY, dy), spec.pull)));
+    if (spec.kink && i % kinkEvery === 0 && i < spec.segments) {
+      dy = deflect(dy, spec.kink * rng.range(0.6, 1.2), kinkPhase);
+      kinkPhase += Math.PI + rng.range(-0.9, 0.9);
+    }
     const angle = phase + s * spec.curlFreq * TAU;
     const curl = add(mul(ca, Math.cos(angle)), mul(cb, Math.sin(angle)));
     df = norm(
       add(add(add(add(df, mul(jitter, spec.jitter)), mul(curl, spec.curlAmp)), [0, spec.upF(s), 0]), mul(sub(targetF, df), spec.pull))
     );
+    if (spec.minUpF !== undefined && df[1] < spec.minUpF) {
+      const flat = Math.hypot(df[0], df[2]) || 1;
+      const k = Math.sqrt(1 - spec.minUpF * spec.minUpF) / flat;
+      df = [df[0] * k, spec.minUpF, df[2] * k];
+    }
     py = add(py, mul(dy, step));
     pf = add(pf, mul(df, step));
     if (spec.ground) {
@@ -179,9 +195,9 @@ function walk(rng: Random, spec: WalkSpec): { young: V3[]; final: V3[] } {
 const DEPTH = [
   null,
   null,
-  { perLength: 0.5, lenFactor: [0.42, 0.6], theta: [0.55, 0.95], segments: 16, jitter: 0.05, curl: 0.11, sMin: 0.16, sMax: 0.95, minLen: 2 },
-  { perLength: 0.82, lenFactor: [0.48, 0.66], theta: [0.5, 0.9], segments: 10, jitter: 0.06, curl: 0.07, sMin: 0.14, sMax: 0.95, minLen: 1.1 },
-  { perLength: 1.15, lenFactor: [0.5, 0.72], theta: [0.45, 0.85], segments: 7, jitter: 0.08, curl: 0.05, sMin: 0.18, sMax: 0.98, minLen: 0.7 }
+  { perLength: 0.58, lenFactor: [0.44, 0.62], theta: [0.5, 0.95], segments: 16, jitter: 0.05, curl: 0.11, sMin: 0.12, sMax: 0.95, minLen: 2 },
+  { perLength: 0.86, lenFactor: [0.48, 0.66], theta: [0.5, 0.9], segments: 10, jitter: 0.06, curl: 0.07, sMin: 0.12, sMax: 0.95, minLen: 1.1 },
+  { perLength: 1.0, lenFactor: [0.5, 0.72], theta: [0.45, 0.85], segments: 7, jitter: 0.08, curl: 0.05, sMin: 0.18, sMax: 0.98, minLen: 0.7 }
 ] as const;
 
 const PACE = [0.085, 0.1, 0.12, 0.14, 0.16];
@@ -189,10 +205,10 @@ const DELAY = [0, 0.12, 0.22, 0.28, 0.3];
 const FLEX = [0, 0.012, 0.03, 0.055, 0.085];
 const LEAF = [
   null,
-  { density: 1.8, sMin: 0.4, dist: [0.2, 0.6], size: [0.75, 1.1] },
-  { density: 2.2, sMin: 0.28, dist: [0.18, 0.55], size: [0.7, 1.05] },
-  { density: 3.6, sMin: 0.14, dist: [0.12, 0.5], size: [0.6, 0.95] },
-  { density: 6.4, sMin: 0.06, dist: [0.1, 0.45], size: [0.55, 0.9] }
+  { density: 1.0, sMin: 0.55, bias: 2.8, dist: [0.2, 0.6], size: [0.8, 1.15] },
+  { density: 0.85, sMin: 0.45, bias: 2.4, dist: [0.18, 0.55], size: [0.75, 1.1] },
+  { density: 1.6, sMin: 0.35, bias: 1.5, dist: [0.12, 0.5], size: [0.72, 1.05] },
+  { density: 3.0, sMin: 0.3, bias: 1.3, dist: [0.1, 0.45], size: [0.66, 0.98] }
 ] as const;
 
 /**
@@ -249,9 +265,10 @@ export function generateYggdrasil(options: TreeOptions): GeneratedTree {
       phi += 2.39996 + rng.range(-0.45, 0.45);
       const theta = rng.range(cfg.theta[0], cfg.theta[1]);
       let dirF = deflect(tangentAt(node.final, at), theta, phi);
-      const dirY = deflect(tangentAt(node.young, at), theta * 0.55, phi);
+      const dirY = deflect(tangentAt(node.young, at), theta * 0.85, phi);
       dirF = norm([dirF[0] + 0.1, dirF[1] + 0.12, dirF[2] * 0.8]);
-      if (dirF[1] < -0.3) dirF = norm([dirF[0], -0.3, dirF[2]]);
+      const floor = depth === 2 ? 0.12 : -0.3;
+      if (dirF[1] < floor) dirF = norm([dirF[0], floor, dirF[2]]);
       const length = Math.max(cfg.minLen, node.length * rng.range(cfg.lenFactor[0], cfg.lenFactor[1]) * (1 - 0.35 * s)) * (1 + 0.15 * dirF[0]);
       const path = walk(rng, {
         startY: at3(node.young, at),
@@ -267,34 +284,37 @@ export function generateYggdrasil(options: TreeOptions): GeneratedTree {
         jitter: cfg.jitter,
         curlAmp: cfg.curl,
         curlFreq: rng.range(1, 2),
-        pull: 0.03
+        pull: 0.03,
+        kink: [0, 0, 0.32, 0.36, 0.3][depth],
+        minUpF: depth === 2 ? 0.08 : undefined
       });
       spawnChildren(createNode('limb', depth, node, at, path));
     }
   };
 
   // Trunk: young is a straight sapling stem; final is a leaning S-curve.
-  const trunkHeight = rng.range(7.6, 9.2);
+  const trunkHeight = rng.range(9.4, 11);
   const lean = rng.range(0.1, 0.22);
   const trunk = createNode('trunk', 0, null, 0, walk(rng, {
-    startY: [0, -0.6, 0],
-    startF: [0, -0.6, 0],
+    startY: [0, -2.6, 0],
+    startF: [0, -2.6, 0],
     dirY: [lean * 0.4, 1, 0],
     dirF: [-lean * 0.9, 1, rng.range(-0.08, 0.08)],
     targetY: [lean * 0.4, 1, 0],
     targetF: [lean * 1.1, 1, 0],
-    length: trunkHeight,
+    length: trunkHeight + 2,
     segments: 30,
     upY: () => 0,
     upF: () => 0,
     jitter: 0.015,
     curlAmp: 0.045,
     curlFreq: rng.range(0.7, 1.2),
-    pull: 0.07
+    pull: 0.07,
+    kink: 0.1
   }));
 
   // Primary limbs: spread wide (spreading more as the tree matures), biased to the right.
-  const limbCount = rng.int(4, 5);
+  const limbCount = rng.int(5, 6);
   const azBase = rng.range(0, TAU);
   const trunkLast = trunk.final.length - 1;
   const limbs = Array.from({ length: limbCount }, (_, i) => ({
@@ -304,13 +324,13 @@ export function generateYggdrasil(options: TreeOptions): GeneratedTree {
 
   limbs.forEach((limb, i) => {
     const t = i / Math.max(1, limbCount - 1);
-    const at = trunkLast * (0.58 + 0.36 * t) + rng.range(-0.5, 0.5);
+    const at = trunkLast * (0.52 + 0.4 * t) + rng.range(-0.5, 0.5);
     const hx = Math.cos(limb.az);
-    const elevF = 0.14 + 0.4 * t + rng.range(-0.06, 0.08);
+    const elevF = 0.2 + 0.44 * t + rng.range(-0.04, 0.08);
     const elevY = elevF + rng.range(0.22, 0.4);
     const dirF: V3 = [Math.cos(elevF) * Math.cos(limb.az), Math.sin(elevF), Math.cos(elevF) * Math.sin(limb.az) * 0.7];
     const dirY: V3 = [Math.cos(elevY) * Math.cos(limb.az), Math.sin(elevY), Math.cos(elevY) * Math.sin(limb.az) * 0.7];
-    const length = rng.range(10.5, 13.5) * (1 + 0.12 * hx) * (1.1 - 0.2 * t);
+    const length = rng.range(12.5, 15.5) * (1 + 0.06 * hx) * (1.1 - 0.2 * t);
     const path = walk(rng, {
       startY: at3(trunk.young, at),
       startF: at3(trunk.final, at),
@@ -321,11 +341,13 @@ export function generateYggdrasil(options: TreeOptions): GeneratedTree {
       length,
       segments: 24,
       upY: () => 0.01,
-      upF: (s) => -0.02 + 0.045 * s,
+      upF: (s) => 0.005 + 0.04 * s,
       jitter: 0.035,
       curlAmp: 0.13,
       curlFreq: rng.range(1.1, 1.9),
-      pull: 0.035
+      pull: 0.035,
+      kink: 0.3,
+      minUpF: 0.14
     });
     spawnChildren(createNode('limb', 1, trunk, at, path));
   });
@@ -340,16 +362,46 @@ export function generateYggdrasil(options: TreeOptions): GeneratedTree {
       startF: trunk.final[trunkLast],
       dirY,
       dirF,
-      length: rng.range(8, 10),
-      segments: 22,
+      length: rng.range(11, 13),
+      segments: 24,
       upY: () => 0.01,
       upF: (s) => -0.01 + 0.03 * s,
       jitter: 0.035,
       curlAmp: 0.08,
       curlFreq: rng.range(1.1, 1.8),
-      pull: 0.04
+      pull: 0.04,
+      kink: 0.26,
+      minUpF: 0.3
     });
     spawnChildren(createNode('limb', 1, trunk, trunkLast, path));
+  }
+
+  // Crown fillers: shorter, steeper limbs high on the trunk so the middle of the
+  // crown is full instead of leaving a gap between the big spreading limbs.
+  const fillers = rng.int(2, 3);
+  for (let i = 0; i < fillers; i++) {
+    const az = rng.range(0, TAU);
+    const elevF = rng.range(0.75, 1.1);
+    const dirF: V3 = [Math.cos(elevF) * Math.cos(az), Math.sin(elevF), Math.cos(elevF) * Math.sin(az) * 0.7];
+    const dirY: V3 = [Math.cos(elevF) * Math.cos(az) * 0.5, 1, Math.cos(elevF) * Math.sin(az) * 0.35];
+    const at = trunkLast * rng.range(0.8, 0.96);
+    const path = walk(rng, {
+      startY: at3(trunk.young, at),
+      startF: at3(trunk.final, at),
+      dirY,
+      dirF,
+      length: rng.range(7.5, 9.5),
+      segments: 18,
+      upY: () => 0.01,
+      upF: (s) => 0.01 * s,
+      jitter: 0.04,
+      curlAmp: 0.09,
+      curlFreq: rng.range(1.1, 1.8),
+      pull: 0.04,
+      kink: 0.28,
+      minUpF: 0.25
+    });
+    spawnChildren(createNode('limb', 1, trunk, at, path));
   }
 
   // Surface roots spill over the rocks.
@@ -357,7 +409,7 @@ export function generateYggdrasil(options: TreeOptions): GeneratedTree {
   for (let i = 0; i < rootCount; i++) {
     const az = (i / rootCount) * TAU + rng.range(-0.3, 0.3);
     const dir: V3 = [Math.cos(az), -0.12, Math.sin(az) * 0.85];
-    const start: V3 = [Math.cos(az) * 0.35, 0.1, Math.sin(az) * 0.35];
+    const start: V3 = [Math.cos(az) * 0.35, -0.4, Math.sin(az) * 0.35];
     const path = walk(rng, {
       startY: start,
       startF: start,
@@ -382,23 +434,39 @@ export function generateYggdrasil(options: TreeOptions): GeneratedTree {
     node.terminals = 1 + node.children.reduce((sum, child) => sum + child.node.terminals, 0);
   }
   const R_TIP = 0.04;
-  const EXPONENT = 0.6;
+  const EXPONENT = 0.5;
   for (const node of nodes) {
     const last = node.final.length - 1;
     for (let i = 0; i <= last; i++) {
       let count = 1;
-      for (const child of node.children) count += child.node.terminals * (1 - smoothstep(child.at - 1.2, child.at + 0.8, i));
+      // Hand thickness over to each child gradually (wider on the long trunk and limbs),
+      // so the parent flows into its branches instead of stepping down in a ledge.
+      const blend = node.depth === 0 ? 5 : node.depth === 1 ? 3 : 1.6;
+      for (const child of node.children) count += child.node.terminals * (1 - smoothstep(child.at - 0.2, child.at + blend, i));
       const s = i / last;
       let r = R_TIP * Math.pow(count, EXPONENT);
       r *= 1 - 0.7 * smoothstep(0.55, 1, s) * (node.children.length ? 0.4 : 1);
-      if (node.kind === 'trunk') r *= 1 + 0.85 * Math.exp(-s * 7);
-      node.radii.push(i === last ? r * 0.3 : r);
+      if (node.kind === 'trunk') r *= 1 + 0.42 * Math.exp(-s * 6);
+      // Close free tips to a point (no open tubes), but never a tip that another
+      // branch continues from, or the junction would pinch into a visible gap.
+      const continuing = node.children.filter((child) => child.at > last - 2.5);
+      if (i === last) {
+        if (!continuing.length) r = 0;
+        else {
+          // Narrow down to the branch that carries on, so there is no open "lip" at the joint.
+          const carry = Math.max(...continuing.map((child) => R_TIP * Math.pow(child.node.terminals, EXPONENT)));
+          r = Math.min(r, carry * 0.95);
+        }
+      }
+      node.radii.push(r);
     }
   }
   const trunkBase = trunk.radii[0];
   for (const root of roots) {
     const last = root.final.length - 1;
-    root.radii = root.final.map((_, i) => trunkBase * 0.4 * Math.pow(1 - i / last, 1.3) + 0.035);
+    root.radii = root.final.map((_, i) => (i === last ? 0 : trunkBase * 0.26 * Math.pow(1 - i / last, 1.3) + 0.03));
+    root.final = root.final.map((p, i) => [p[0], hillHeight(p[0], p[2]) - root.radii[i] * 0.55 - 0.05, p[2]] as V3);
+    root.young = root.young.map((p, i) => [p[0], root.final[i][1] - 0.8 - (i / last) * 1.2, p[2]] as V3);
   }
 
   // Twisted strands spiral around the trunk, giving it a gnarled, braided look when mature.
@@ -418,10 +486,10 @@ export function generateYggdrasil(options: TreeOptions): GeneratedTree {
       const axisF = at3(trunk.final, t);
       const tr = at1(trunk.radii, t);
       const angle = phi0 + twist * u;
-      const radius = tr * (0.7 + 0.55 * Math.exp(-u * 10));
+      const radius = tr * (0.75 + 0.14 * Math.exp(-u * 10));
       final.push([axisF[0] + Math.cos(angle) * radius, axisF[1], axisF[2] + Math.sin(angle) * radius]);
       young.push(at3(trunk.young, t));
-      radii.push(tr * 0.42 * (1 - 0.85 * smoothstep(0.65, 1, u)) * (i === segments ? 0.4 : 1));
+      radii.push(tr * 0.36 * (1 - 0.85 * smoothstep(0.65, 1, u)) * (i === segments ? 0 : 1));
       trunkT.push(t);
     }
     const node = createNode('strand', 0, null, 0, { young, final }, false);
@@ -499,12 +567,13 @@ export function generateYggdrasil(options: TreeOptions): GeneratedTree {
     const count = Math.round(node.length * (1 - cfg.sMin) * cfg.density * leafDensity);
     const last = node.final.length - 1;
     let death = 9;
-    if (node.children.length && node.depth <= 2) {
+    if (node.children.length && node.depth <= 1) {
       const childEnds = node.children.map((c) => c.node.births[c.node.births.length - 1]);
       death = childEnds.reduce((a, b) => a + b, 0) / childEnds.length + (node.depth === 1 ? 0.1 : 0.2);
     }
     for (let c = 0; c < count; c++) {
-      const s = 1 - (1 - cfg.sMin) * Math.pow(rng(), 1.3);
+      // Higher bias packs the leaves towards the branch end (sapling tufts at the tips).
+      const s = 1 - (1 - cfg.sMin) * Math.pow(rng(), cfg.bias);
       const t = s * last;
       const tangent = tangentAt(node.final, t);
       let dir: V3 = [rng.range(-1, 1), rng.range(-0.4, 1), rng.range(-1, 1)];

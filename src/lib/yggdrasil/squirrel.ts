@@ -10,70 +10,125 @@ export interface TreePose {
 }
 
 function createSquirrelModel(atmosphere: Atmosphere) {
-  const fur = new THREE.MeshStandardMaterial({ color: '#c0703a', roughness: 0.9, flatShading: true });
   // Warm fill so the squirrel reads against the shaded bark.
   const fill = `${RIM_GLSL}
- outgoingLight += diffuseColor.rgb * uSunColor * 0.35;`;
-  atmosphere.patch(fur, 'ygg-squirrel', { uniforms: { uRim: { value: 4 } }, fragmentPars: 'uniform float uRim;', beforeOpaque: fill });
-  const belly = new THREE.MeshStandardMaterial({ color: '#e2c39a', roughness: 0.95, flatShading: true });
+ outgoingLight += diffuseColor.rgb * uSunColor * 0.2;`;
+  const fur = new THREE.MeshStandardMaterial({ color: '#8a4a26', roughness: 1, vertexColors: true });
+  atmosphere.patch(fur, 'ygg-squirrel', {
+    uniforms: { uRim: { value: 4.5 } },
+    fragmentPars: 'uniform float uRim;',
+    // Fine fur grain so the surfaces don't look like smooth plastic.
+    afterColor: 'diffuseColor.rgb *= 0.82 + 0.3 * yNoise(vAtmoWorld.xy * 90.0 + vAtmoWorld.z * 40.0);',
+    beforeOpaque: fill
+  });
+  const belly = new THREE.MeshStandardMaterial({ color: '#d6bd96', roughness: 1 });
   atmosphere.patch(belly, 'ygg-squirrel-belly', { uniforms: { uRim: { value: 2 } }, fragmentPars: 'uniform float uRim;', beforeOpaque: fill });
+  const dark = new THREE.MeshStandardMaterial({ color: '#0d0b0a', roughness: 0.25, metalness: 0 });
+
+  const white = (geometry: THREE.BufferGeometry) => {
+    geometry.setAttribute('color', new THREE.BufferAttribute(new Float32Array(geometry.getAttribute('position').count * 3).fill(1), 3));
+    return geometry;
+  };
+  const sphere = (radius: number, material: THREE.Material, segments = 18) =>
+    new THREE.Mesh(material === fur ? white(new THREE.SphereGeometry(radius, segments, Math.round(segments * 0.7))) : new THREE.SphereGeometry(radius, segments, Math.round(segments * 0.7)), material);
 
   const root = new THREE.Group();
   const bodyPivot = new THREE.Group();
   root.add(bodyPivot);
 
-  const body = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), fur);
-  body.scale.set(0.16, 0.14, 0.3);
-  body.position.set(0, 0.15, 0);
-  const chest = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), belly);
-  chest.scale.set(0.11, 0.1, 0.2);
-  chest.position.set(0, 0.11, 0.08);
-  const head = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), fur);
-  head.scale.set(0.11, 0.1, 0.13);
-  head.position.set(0, 0.24, 0.31);
-  const earGeometry = new THREE.ConeGeometry(0.035, 0.09, 5);
-  const leftEar = new THREE.Mesh(earGeometry, fur);
-  leftEar.position.set(-0.055, 0.34, 0.29);
-  const rightEar = leftEar.clone();
-  rightEar.position.x = 0.055;
+  // Pear-shaped body (heavier hindquarters), lathed around its length.
+  const profile = [
+    [0.0, -0.27], [0.08, -0.25], [0.13, -0.19], [0.155, -0.1], [0.15, -0.01], [0.13, 0.08], [0.1, 0.15], [0.07, 0.2], [0.0, 0.23]
+  ].map(([r, y]) => new THREE.Vector2(r, y));
+  const bodyGeometry = white(new THREE.LatheGeometry(profile, 22));
+  bodyGeometry.rotateX(Math.PI / 2);
+  const body = new THREE.Mesh(bodyGeometry, fur);
+  body.position.set(0, 0.16, 0);
+  body.scale.set(1, 0.92, 1);
+  const haunches = [-1, 1].map((side) => {
+    const haunch = sphere(0.085, fur);
+    haunch.position.set(side * 0.085, 0.13, -0.11);
+    haunch.scale.set(0.9, 1, 1.15);
+    return haunch;
+  });
+  const chest = sphere(0.1, belly);
+  chest.scale.set(0.85, 0.7, 1.45);
+  chest.position.set(0, 0.1, 0.06);
 
+  // Head with a short snout, nose, glossy eyes and pointed ears.
+  const headPivot = new THREE.Group();
+  headPivot.position.set(0, 0.24, 0.22);
+  const head = sphere(0.1, fur);
+  head.scale.set(0.95, 0.92, 1.08);
+  head.position.set(0, 0.03, 0.05);
+  const snout = sphere(0.055, fur);
+  snout.scale.set(1, 0.85, 1.25);
+  snout.position.set(0, 0.0, 0.135);
+  const cheeks = sphere(0.05, belly);
+  cheeks.scale.set(1.3, 0.7, 1);
+  cheeks.position.set(0, -0.03, 0.1);
+  const nose = sphere(0.016, dark, 10);
+  nose.position.set(0, 0.012, 0.198);
+  const eyes = [-1, 1].map((side) => {
+    const eye = sphere(0.019, dark, 12);
+    eye.position.set(side * 0.058, 0.05, 0.11);
+    return eye;
+  });
+  const ears = [-1, 1].map((side) => {
+    const ear = new THREE.Mesh(white(new THREE.ConeGeometry(0.03, 0.085, 10)), fur);
+    ear.position.set(side * 0.052, 0.13, 0.02);
+    ear.rotation.set(-0.25, 0, -side * 0.25);
+    return ear;
+  });
+  headPivot.add(head, snout, cheeks, nose, ...eyes, ...ears);
+
+  // Big fluffy tail: a thick tube along an S-curve, roughened into tufts, lighter at the tip.
   const tailCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0, 0.16, -0.26),
-    new THREE.Vector3(0, 0.36, -0.46),
-    new THREE.Vector3(0, 0.62, -0.42),
-    new THREE.Vector3(0, 0.74, -0.24),
-    new THREE.Vector3(0, 0.68, -0.1)
+    new THREE.Vector3(0, 0.12, -0.24),
+    new THREE.Vector3(0, 0.26, -0.44),
+    new THREE.Vector3(0, 0.52, -0.5),
+    new THREE.Vector3(0, 0.74, -0.36),
+    new THREE.Vector3(0, 0.78, -0.16),
+    new THREE.Vector3(0, 0.7, -0.04)
   ]);
-  const tailGeometry = new THREE.TubeGeometry(tailCurve, 16, 0.085, 6, false);
+  const tubular = 40;
+  const radial = 14;
+  const tailGeometry = new THREE.TubeGeometry(tailCurve, tubular, 0.1, radial, false);
   const tailPosition = tailGeometry.getAttribute('position');
+  const tailColors = new Float32Array(tailPosition.count * 3);
   const v = new THREE.Vector3();
   for (let i = 0; i < tailPosition.count; i++) {
-    // Bushy in the middle, thinner at the base and tip.
-    const t = Math.floor(i / 7) / 16;
+    const ring = Math.floor(i / (radial + 1));
+    const t = ring / tubular;
     const center = tailCurve.getPoint(t);
-    v.fromBufferAttribute(tailPosition, i).sub(center).multiplyScalar(0.55 + Math.sin(t * Math.PI) * 0.9).add(center);
+    const around = (i % (radial + 1)) / radial;
+    const fluff = 1 + 0.22 * Math.sin(around * Math.PI * 2 * 3 + t * 20) * Math.sin(t * 37 + around * 9);
+    const thickness = (0.35 + Math.sin(Math.min(1, t * 1.25) * Math.PI) * 1.05) * fluff;
+    v.fromBufferAttribute(tailPosition, i).sub(center).multiplyScalar(thickness).add(center);
     tailPosition.setXYZ(i, v.x, v.y, v.z);
+    const tip = THREE.MathUtils.smoothstep(t, 0.75, 1);
+    tailColors.set([1 + tip * 0.35, 1 + tip * 0.45, 1 + tip * 0.55], i * 3);
   }
+  tailGeometry.setAttribute('color', new THREE.BufferAttribute(tailColors, 3));
   tailGeometry.computeVertexNormals();
   const tail = new THREE.Mesh(tailGeometry, fur);
   const tailPivot = new THREE.Group();
-  tailPivot.position.set(0, 0.16, -0.26);
-  tail.position.set(0, -0.16, 0.26);
+  tailPivot.position.set(0, 0.12, -0.24);
+  tail.position.set(0, -0.12, 0.24);
   tailPivot.add(tail);
 
-  const legGeometry = new THREE.IcosahedronGeometry(1, 0);
-  const legs = [-1, 1].flatMap((side) =>
-    [0.16, -0.14].map((z) => {
-      const leg = new THREE.Mesh(legGeometry, fur);
-      leg.scale.set(0.04, 0.07, 0.05);
-      leg.position.set(side * 0.1, 0.04, z);
-      return leg;
-    })
-  );
-  const headPivot = new THREE.Group();
-  headPivot.add(head, leftEar, rightEar);
-  bodyPivot.add(body, chest, headPivot, tailPivot, ...legs);
-  return { root, bodyPivot, headPivot, tailPivot, legs, materials: [fur, belly] };
+  // Slim front legs and long hind feet.
+  const legs = [-1, 1].flatMap((side) => {
+    const front = new THREE.Mesh(white(new THREE.CapsuleGeometry(0.022, 0.09, 4, 10)), fur);
+    front.position.set(side * 0.065, 0.06, 0.15);
+    const hind = new THREE.Mesh(white(new THREE.CapsuleGeometry(0.026, 0.1, 4, 10)), fur);
+    hind.position.set(side * 0.085, 0.035, -0.06);
+    hind.rotation.x = Math.PI / 2.4;
+    return [front, hind];
+  });
+
+  bodyPivot.add(body, ...haunches, chest, headPivot, tailPivot, ...legs);
+  return { root, bodyPivot, headPivot, tailPivot, legs, materials: [fur, belly, dark] };
 }
 
 interface PathPoint {
@@ -142,7 +197,9 @@ export function createSquirrel(atmosphere: Atmosphere, tree: GeneratedTree) {
       }
     });
     const raw: Array<{ position: THREE.Vector3; normal: THREE.Vector3 }> = [];
-    for (let i = 2; i <= join; i++) raw.push(ringPoint(trunk, i, pose, camera, false));
+    // Start where the trunk leaves the ground (its lowest rings are buried).
+    const firstAbove = Math.max(1, trunk.rings.findIndex((ring) => ring.final[1] > 0.3));
+    for (let i = firstAbove; i <= join; i++) raw.push(ringPoint(trunk, i, pose, camera, false));
     const limbEnd = Math.floor(limb.rings.length * 0.8);
     for (let i = 1; i <= limbEnd; i++) raw.push(ringPoint(limb, i, pose, camera, true));
     path = [];

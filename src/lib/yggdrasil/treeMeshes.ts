@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { ATMOSPHERE_GLSL, OUTPUT_GLSL, RIM_GLSL, type Atmosphere } from './atmosphere';
 import type { GeneratedTree, TreeBranch, V3 } from './generateTree';
 import { createRandom } from './random';
-import { createBarkTexture, createLeafTexture } from './textures';
+import { TERRAIN_RADIUS, forestTrees, groundHeight, hillScatter, slopeAt } from './terrain';
+import { createBarkTextures, createLeafTexture } from './textures';
 
 export const WIND_GLSL = /* glsl */ `
 vec3 windOffset(vec3 p, float flex) {
@@ -186,6 +187,84 @@ function buildFrameGeometry(count: number) {
   return buildLeafGeometry({ seed: 0, branches: [], leaves, canopyCenter: [0, 0, 0] });
 }
 
+/** Small leafy bushes on the hill: clusters of leaf cards around a low dome. */
+function buildShrubGeometry(count: number) {
+  const random = createRandom(777);
+  const leaves: GeneratedTree['leaves'] = [];
+  for (let i = 0; i < count; i++) {
+    const { x, z } = hillScatter(random, 0.04 + Math.pow(random(), 1.1) * 0.96, 28);
+    if (slopeAt(x, z) > 0.8) continue; // shrubs grow on ledges, not cliff faces
+    const ground = groundHeight(x, z);
+    const radius = 0.35 + random() * 0.7;
+    const cards = 7 + Math.floor(random() * 8);
+    const tint = random() * 0.45;
+    for (let c = 0; c < cards; c++) {
+      const a = random() * Math.PI * 2;
+      const up = random();
+      const dir: V3 = [Math.cos(a) * (1 - up * 0.6), 0.35 + up * 0.8, Math.sin(a) * (1 - up * 0.6)];
+      const len = Math.hypot(dir[0], dir[1], dir[2]);
+      const n: V3 = [dir[0] / len, dir[1] / len, dir[2] / len];
+      leaves.push({
+        young: [x, ground, z],
+        final: [x, ground, z],
+        offset: [n[0] * radius, n[1] * radius * 0.8, n[2] * radius],
+        normal: n,
+        birth: -10,
+        death: 10,
+        size: 0.45 + random() * 0.45,
+        tint: Math.min(1, tint + random() * 0.25),
+        angle: random() * Math.PI * 2,
+        flex: 0.12
+      });
+    }
+  }
+  return buildLeafGeometry({ seed: 0, branches: [], leaves, canopyCenter: [0, 0, 0] });
+}
+
+/**
+ * Background woodland made of the same leaf cards as the tree, grouped into
+ * several puffs per crown, so it reads as soft, leafy silhouettes in the haze.
+ */
+function buildForestGeometry(low: boolean) {
+  const random = createRandom(4321);
+  const leaves: GeneratedTree['leaves'] = [];
+  for (const tree of forestTrees(low, TERRAIN_RADIUS)) {
+    const s = tree.scale;
+    // Rounded dome crowns that start right at the ground and overlap their
+    // neighbours: a closed canopy with no trunks showing.
+    const crownY = tree.ground + (0.7 + random() * 0.5) * s;
+    const puffs = 2 + Math.floor(random() * 2);
+    for (let p = 0; p < puffs; p++) {
+      const px = tree.x + (random() - 0.5) * 2.4 * s;
+      const pz = tree.z + (random() - 0.5) * 2.0 * s;
+      const py = crownY + (random() - 0.3) * 0.9 * s;
+      const radius = (1.8 + random() * 0.8) * s;
+      const cards = low ? 7 : 11;
+      for (let c = 0; c < cards; c++) {
+        const a = random() * Math.PI * 2;
+        const y = random() * 1.15 - 0.15; // mostly the upper half: domes, not columns
+        const ring = Math.sqrt(Math.max(0, 1 - y * y));
+        const n: V3 = [Math.cos(a) * ring, y, Math.sin(a) * ring];
+        const len = Math.hypot(n[0], n[1], n[2]) || 1;
+        const normal: V3 = [n[0] / len, n[1] / len, n[2] / len];
+        leaves.push({
+          young: [px, py, pz],
+          final: [px, py, pz],
+          offset: [normal[0] * radius, normal[1] * radius * 0.7, normal[2] * radius],
+          normal,
+          birth: -10,
+          death: 10,
+          size: (2.0 + random() * 1.0) * s,
+          tint: tree.shade * (0.1 + random() * 0.4),
+          angle: random() * Math.PI * 2,
+          flex: 0.008
+        });
+      }
+    }
+  }
+  return buildLeafGeometry({ seed: 0, branches: [], leaves, canopyCenter: [0, 0, 0] });
+}
+
 export function createTreeMeshes(tree: GeneratedTree, atmosphere: Atmosphere, low: boolean) {
   const uniforms: TreeUniforms = {
     uGrowth: { value: 0 },
@@ -196,13 +275,17 @@ export function createTreeMeshes(tree: GeneratedTree, atmosphere: Atmosphere, lo
   };
   const group = new THREE.Group();
 
-  const barkTexture = createBarkTexture();
+  const barkTextures = createBarkTextures(low);
+  const barkTexture = barkTextures.map;
   const bark = new THREE.MeshStandardMaterial({
     color: new THREE.Color('#b3a08b'),
     map: barkTexture,
-    bumpMap: barkTexture,
-    bumpScale: 3,
+    normalMap: barkTextures.normalMap,
+    normalScale: new THREE.Vector2(1.1, 1.1),
     roughness: 0.93,
+    // Thick, sharply curving limbs can pinch inside-out up close (roots view);
+    // rendering both sides keeps them solid instead of showing see-through gaps.
+    side: THREE.DoubleSide,
     metalness: 0
   });
   atmosphere.patch(bark, 'ygg-bark', {
@@ -234,30 +317,30 @@ export function createTreeMeshes(tree: GeneratedTree, atmosphere: Atmosphere, lo
       diffuseColor.rgb = mix(diffuseColor.rgb, uMossColor, mossMask * 0.8);
       diffuseColor.rgb *= mix(0.5, 1.0, smoothstep(-0.6, 2.4, vAtmoWorld.y));`,
     beforeOpaque: `${RIM_GLSL}
-      outgoingLight += diffuseColor.rgb * uSunColor * 0.55 * clamp(dot(vAtmoNormal, uSunDir) + 0.45, 0.0, 1.0);
+      outgoingLight += diffuseColor.rgb * uSunColor * 0.5 * clamp(dot(vAtmoNormal, uSunDir) + 0.15, 0.0, 1.0);
       outgoingLight += uSunColor * 0.035 * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 3.0) * clamp(dot(vAtmoNormal, uSunDir) + 0.2, 0.0, 1.0);`
   });
   const branchMesh = new THREE.Mesh(buildBranchGeometry(tree, low), bark);
   branchMesh.frustumCulled = false;
   group.add(branchMesh);
 
-  const leafTexture = createLeafTexture();
+  const leafTexture = createLeafTexture(low);
   const frameUniforms = {
     /** 0..1: how far the close-up canopy frame (projects page) has slid into view. */
     uFrame: { value: 0 },
     uCamMatrix: { value: new THREE.Matrix4() }
   };
-  const makeLeafMaterial = (frame: boolean) =>
+  const makeLeafMaterial = (variant: 'tree' | 'frame' | 'static') =>
     new THREE.ShaderMaterial({
-      defines: frame ? { FRAME_FOLIAGE: '' } : {},
+      defines: variant === 'frame' ? { FRAME_FOLIAGE: '' } : variant === 'static' ? { STATIC_FOLIAGE: '' } : {},
       uniforms: {
         ...atmosphere.uniforms,
         ...uniforms,
         ...frameUniforms,
         uMap: { value: leafTexture },
-        uLeafDark: { value: new THREE.Color('#3b5219') },
-        uLeafLight: { value: new THREE.Color('#7d9a2c') },
-        uLeafFresh: { value: new THREE.Color('#a9c845') },
+        uLeafDark: { value: new THREE.Color('#25350f') },
+        uLeafLight: { value: new THREE.Color('#516b1f') },
+        uLeafFresh: { value: new THREE.Color('#7f9c30') },
         uTrans: { value: new THREE.Color('#e2ea6a') },
         uAmbTop: { value: new THREE.Color('#7d8ea6') },
         uAmbBottom: { value: new THREE.Color('#2a2a22') }
@@ -279,7 +362,7 @@ export function createTreeMeshes(tree: GeneratedTree, atmosphere: Atmosphere, lo
         varying float vTint;
         varying float vFresh;
         void main() {
-          float flutter = sin(uTime * 2.1 + iMisc.x * 13.0) * 0.12 * uWind;
+          float flutter = sin(uTime * 2.1 + iMisc.x * 13.0) * 0.12 * uWind * clamp(iMisc.y * 6.0, 0.0, 1.0);
           float angle = iMisc.x + flutter;
           float c = cos(angle);
           float s = sin(angle);
@@ -295,6 +378,14 @@ export function createTreeMeshes(tree: GeneratedTree, atmosphere: Atmosphere, lo
           float size = iData.z * k;
           vWorld = (uCamMatrix * mv).xyz;
           vNormalW = normalize(cameraPosition - vWorld);
+          vFresh = 0.0;
+        #elif defined(STATIC_FOLIAGE)
+          vec3 center = iFinal + iOffset + windOffset(iFinal, iMisc.y);
+          float k = smoothstep(1.2, 3.2, distance(center, cameraPosition));
+          vec4 mv = viewMatrix * vec4(center, 1.0);
+          float size = iData.z * k;
+          vWorld = center;
+          vNormalW = iNormal;
           vFresh = 0.0;
         #else
           float appear = smoothstep(iData.x, iData.x + 0.04, uGrowth);
@@ -314,7 +405,9 @@ export function createTreeMeshes(tree: GeneratedTree, atmosphere: Atmosphere, lo
           // instead of flickering as parallel planes when the wind moves them.
           vec2 tilt = vec2(cos(iMisc.x * 3.7), sin(iMisc.x * 5.3)) * 0.75;
           mv.z += dot(corner, tilt) * size;
-          vUv = uv;
+          // Pick one of the four sprig variants in the 2x2 atlas, stable per card.
+          float cell = floor(fract(iMisc.x * 3.183 + iData.w * 1.7) * 4.0);
+          vUv = (uv + vec2(mod(cell, 2.0), 1.0 - floor(cell / 2.0))) * 0.5;
           vTint = iData.w;
           gl_Position = projectionMatrix * mv;
           if (k <= 0.001) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
@@ -350,12 +443,12 @@ export function createTreeMeshes(tree: GeneratedTree, atmosphere: Atmosphere, lo
           float rim = 1.0 - abs(dot(N, -viewDir));
           float sunSide = smoothstep(-0.4, 0.7, ndl);
           float through = back * (0.3 + 0.7 * max(rim * rim, sunSide)) * (0.65 + 0.35 * tex.g);
-          vec3 col = base * (ambient * 0.9 + uSunColor * max(ndl, 0.0) * 0.9);
+          vec3 col = base * (ambient * 0.72 + uSunColor * max(ndl, 0.0) * 0.7);
         #ifdef FRAME_FOLIAGE
           // Near silhouettes: mostly dark, with sunlight glowing through the leaf edges.
           col = base * ambient * 0.35 + base * uTrans * uSunColor * (0.15 + 0.85 * back) * (0.25 + 0.5 * tex.g) * 1.6;
         #else
-          col += base * uTrans * uSunColor * through * 3.2;
+          col += base * uTrans * uSunColor * through * 2.7;
           col = applyAtmosphere(col, vWorld);
         #endif
           gl_FragColor = vec4(col, alpha);
@@ -365,17 +458,31 @@ export function createTreeMeshes(tree: GeneratedTree, atmosphere: Atmosphere, lo
       side: THREE.DoubleSide,
       alphaToCoverage: true
     });
-  const leafMaterial = makeLeafMaterial(false);
+  const leafMaterial = makeLeafMaterial('tree');
   const leafMesh = new THREE.Mesh(buildLeafGeometry(tree), leafMaterial);
   leafMesh.frustumCulled = false;
   group.add(leafMesh);
 
   // Close-up foliage around the screen edges, only shown in the canopy view.
-  const frameMesh = new THREE.Mesh(buildFrameGeometry(low ? 46 : 80), makeLeafMaterial(true));
+  const frameMesh = new THREE.Mesh(buildFrameGeometry(low ? 46 : 80), makeLeafMaterial('frame'));
   frameMesh.frustumCulled = false;
   frameMesh.renderOrder = 5;
   frameMesh.visible = false;
   group.add(frameMesh);
+
+  // Low shrubs scattered over the hill, between the rocks and grass.
+  const shrubMesh = new THREE.Mesh(buildShrubGeometry(low ? 110 : 220), makeLeafMaterial('static'));
+  shrubMesh.frustumCulled = false;
+  group.add(shrubMesh);
+
+  // Background woodland: darker, less translucent foliage than the tree itself.
+  const forestMaterial = makeLeafMaterial('static');
+  forestMaterial.uniforms.uLeafDark.value.set('#10160c');
+  forestMaterial.uniforms.uLeafLight.value.set('#25301a');
+  forestMaterial.uniforms.uTrans.value.set('#40482a');
+  const forestMesh = new THREE.Mesh(buildForestGeometry(low), forestMaterial);
+  forestMesh.frustumCulled = false;
+  group.add(forestMesh);
 
   /** World-space position of a leaf at the current growth state (used as bird perches). */
   function leafPosition(i: number, target: THREE.Vector3) {
@@ -387,5 +494,5 @@ export function createTreeMeshes(tree: GeneratedTree, atmosphere: Atmosphere, lo
       .multiplyScalar(uniforms.uScale.value);
   }
 
-  return { group, uniforms, frameUniforms, frameMesh, leafPosition, textures: [barkTexture, leafTexture] };
+  return { group, uniforms, frameUniforms, frameMesh, leafPosition, textures: [barkTexture, barkTextures.normalMap, leafTexture] };
 }
