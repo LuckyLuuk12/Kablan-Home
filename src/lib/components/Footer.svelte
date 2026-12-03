@@ -10,7 +10,7 @@
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-main">
-      <a class="footer-wordmark" href="/"><img src="/brand-mark.svg" alt="" />KABLAN<span>.NL</span></a>
+      <a class="footer-wordmark" href="/"><img src="/brand-mark.svg" alt="Kablan logo" />KABLAN<span>.NL</span></a>
       <p>A personal index of software, experiments and useful things.</p>
       <div class="footer-socials">
         {#each socials as social}

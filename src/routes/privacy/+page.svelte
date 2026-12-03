@@ -1,13 +1,8 @@
 <script lang="ts">
+  import Seo from "$lib/components/Seo.svelte";
 </script>
 
-<svelte:head>
-  <title>Privacy Policy — Luuk (Kablan)</title>
-  <meta
-    name="description"
-    content="Privacy policy for Luuk's personal site and project hub."
-  />
-</svelte:head>
+<Seo title="Privacy policy – Luuk Kablan" description="How kablan.nl handles privacy: what information is collected, cookies and advertising, third-party services, and how to make a data request." path="/privacy" />
 
 
 <main class="page-wrapper">

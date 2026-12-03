@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Seo from "$lib/components/Seo.svelte";
   const principles = [
     "Configurability that supports real workflows",
     "Useful outcomes before feature count",
@@ -17,10 +18,7 @@
   ];
 </script>
 
-<svelte:head>
-  <title>About — Luuk Kablan</title>
-  <meta name="description" content="About Luuk Kablan and the ideas behind his software projects and developer tools." />
-</svelte:head>
+<Seo title="About Luuk Kablan – Software developer" description="About Luuk Kablan, a software developer building desktop software, developer tooling, compiler-related projects and Minecraft tools, and how to get in touch." path="/about" />
 
 <!-- A 12-column grid that uses the full width; the roots scene shows through the frosted panels. -->
 <main id="top" class="about-page wide-container">

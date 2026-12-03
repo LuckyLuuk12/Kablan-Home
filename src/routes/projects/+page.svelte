@@ -1,12 +1,23 @@
 
 <script lang="ts">
  import SubSites from "$lib/components/SubSites.svelte";
- import { page } from "$app/stores";
+ import Seo from "$lib/components/Seo.svelte";
+ import { projects } from "$lib/projects";
+ import { onMount } from "svelte";
  let selectedCategory="all";
- $: category=$page.url.searchParams.get("category");
- $: selectedCategory=category==="minecraft"?"Minecraft":category==="tooling"?"Developer tooling":category==="web"?"Web":category==="educational"?"Education":"all";
+ // Category links use a #fragment (e.g. /projects#minecraft), so every crawlable URL is
+ // parameter-free. Old ?category= links still work.
+ const slug=(name:string)=>name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+ const legacy:Record<string,string>={tooling:"developer-tooling",educational:"education"};
+ function applyFromUrl(){
+  const url=new URL(window.location.href);
+  const key=url.hash.slice(1)||url.searchParams.get("category")||"";
+  const wanted=legacy[key]??key;
+  selectedCategory=[...new Set(projects.flatMap(p=>p.categories))].find(c=>slug(c)===wanted)??"all";
+ }
+ onMount(()=>{applyFromUrl();window.addEventListener("hashchange",applyFromUrl);return()=>window.removeEventListener("hashchange",applyFromUrl);});
 </script>
-<svelte:head><title>Projects — Kablan.nl</title><meta name="description" content="Discover software projects, developer tools, Minecraft utilities and experiments by Luuk Kablan."/></svelte:head>
+<Seo title="Projects – Software, Minecraft tools & experiments | Luuk Kablan" description="Browse every project by Luuk Kablan: the Kable Minecraft launcher, VS Code extensions, Rust libraries, browser tools, web apps and experiments, filtered by category and status." path="/projects"/>
 <main id="top" class="projects-page">
  <header class="page-container heading">
   <p class="eyebrow">Up in the branches · The project index</p>

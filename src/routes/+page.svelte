@@ -1,6 +1,14 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { enableSmoothSnap } from '$lib/scrollSnap';
+  import Seo from '$lib/components/Seo.svelte';
+  import { projects } from '$lib/projects';
+
+  /** A few real project names per category, so each entry says what it actually contains. */
+  const examples = (category: string) => {
+    const names = projects.filter((p) => p.categories.includes(category)).map((p) => p.name);
+    return names.length > 3 ? `${names.slice(0, 3).join(', ')} and ${names.length - 3} more` : names.join(', ');
+  };
 
   // Ease to the nearest section once the visitor pauses scrolling.
   onMount(() => enableSmoothSnap({ force: import.meta.env.DEV && new URLSearchParams(window.location.search).has('motion') }));
@@ -8,6 +16,7 @@
   const featured = [
     {
       name: 'Kable',
+      short: 'Kable',
       category: 'Desktop application',
       description: 'An open-source Minecraft launcher for players, modders and developers who want control over their installations.',
       technologies: 'Rust · Tauri · Svelte · TypeScript',
@@ -17,6 +26,7 @@
     },
     {
       name: 'SaC for Visual Studio Code',
+      short: 'SaC extension',
       category: 'Language tooling',
       description: 'Editor support for Single Assignment C, connecting compiler-oriented workflows with a practical development environment.',
       technologies: 'TypeScript · VS Code · Compiler tooling',
@@ -27,10 +37,10 @@
   ];
 
   const categories = [
-    { name: 'Minecraft ecosystem', detail: 'Launchers, protocol tools and related projects', href: '/projects?category=minecraft', icon: 'fa-solid fa-cubes' },
-    { name: 'Developer tooling', detail: 'Extensions, workflow tools and utilities', href: '/projects?category=tooling', icon: 'fa-solid fa-screwdriver-wrench' },
-    { name: 'Web applications', detail: 'Interfaces, services and interactive experiments', href: '/projects?category=web', icon: 'fa-solid fa-globe' },
-    { name: 'Learning & experiments', detail: 'Explorations, prototypes and small ideas', href: '/projects?category=educational', icon: 'fa-solid fa-flask' }
+    { name: 'Minecraft ecosystem', detail: 'Launchers, protocol tools and related projects', examples: examples('Minecraft'), href: '/projects#minecraft', icon: 'fa-solid fa-cubes' },
+    { name: 'Developer tooling', detail: 'Extensions, workflow tools and utilities', examples: examples('Developer tooling'), href: '/projects#developer-tooling', icon: 'fa-solid fa-screwdriver-wrench' },
+    { name: 'Web applications', detail: 'Interfaces, services and interactive experiments', examples: examples('Web'), href: '/projects#web', icon: 'fa-solid fa-globe' },
+    { name: 'Learning & experiments', detail: 'Explorations, prototypes and small ideas', examples: examples('Education'), href: '/projects#education', icon: 'fa-solid fa-flask' }
   ];
 
   const socials = [
@@ -57,22 +67,15 @@
   }
 </script>
 
-<svelte:head>
-  <title>Kablan.nl | Luuk Kablan</title>
-  <meta name="description" content="A place for projects, ideas and more. Discover software, developer tools and experiments by Luuk Kablan." />
-  <meta name="theme-color" content="#101720" />
-  <meta property="og:title" content="Kablan.nl | Build · Explore · Create" />
-  <meta property="og:description" content="Explore software, developer tools and experiments by Luuk Kablan." />
-  <meta property="og:type" content="website" />
-</svelte:head>
+<Seo title="Luuk Kablan – Software projects, developer tools & experiments" description="Software projects by Luuk Kablan: the Kable Minecraft launcher, VS Code language tooling, developer utilities, web apps and experiments in one searchable index." path="/" />
 
 
 <main id="top" class="home-page">
   <section class="hero wide-container" aria-labelledby="hero-title" data-snap="start">
     <div class="hero-content">
       <p class="eyebrow">Build · Explore · Create</p>
-      <h1 id="hero-title">Welcome to<br /><span>Kablan</span></h1>
-      <p class="hero-description">A place for projects, ideas and more.<br />Discover what you can build, explore what inspires you.</p>
+      <h1 id="hero-title">Projects by<br /><span>Luuk Kablan</span></h1>
+      <p class="hero-description">Software projects, developer tools and experiments by Luuk Kablan.<br />Discover what you can build, explore what inspires you.</p>
       <div class="hero-actions">
         <a class="button-primary" href="/projects">Explore projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         <a class="text-link" href="/about">A little about me <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
@@ -96,8 +99,8 @@
               <p class="project-description">{project.description}</p>
               <p class="project-technologies">{project.technologies}</p>
               <div class="project-links">
-                <a href={project.href} target="_blank" rel="noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Visit project</a>
-                <a href={project.source} target="_blank" rel="noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Source code</a>
+                <a href={project.href} target="_blank" rel="noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Visit {project.short}</a>
+                <a href={project.source} target="_blank" rel="noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> {project.short} source</a>
               </div>
             </div>
           </article>
@@ -114,7 +117,7 @@
         {#each categories as category}
           <a class="category-entry" href={category.href}>
             <span class="category-icon"><i class={category.icon} aria-hidden="true"></i></span>
-            <span class="category-copy"><strong>{category.name}</strong><small>{category.detail}</small></span>
+            <span class="category-copy"><strong>{category.name}</strong><small>{category.detail}</small><small class="category-examples">{category.examples}</small></span>
             <i class="fa-solid fa-arrow-right category-arrow" aria-hidden="true"></i>
           </a>
         {/each}
@@ -129,7 +132,32 @@
       <a class="text-link" href="/about">More about me <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
     </section>
 
-    <section class="panel panel-left panel-indent" aria-labelledby="elsewhere-title" data-scene-focus="-0.15" data-snap="center" use:reveal>
+    <section class="panel panel-left panel-wide" aria-labelledby="index-title" data-scene-focus="-0.2" data-snap="center" use:reveal>
+      <p class="section-kicker">Inside the index</p>
+      <h2 id="index-title">What you will find <span>on Kablan.nl.</span></h2>
+      <p class="section-description">Kablan.nl is my personal project index: one place that collects the software I build, maintain and experiment with. Every project links to a live site, a download or its source code, so you can go straight from a short description to the real thing.</p>
+      <div class="index-grid">
+        <article>
+          <h3><i class="fa-solid fa-cubes" aria-hidden="true"></i> Minecraft launchers and tools</h3>
+          <p>A large part of my work lives in the Minecraft ecosystem. Kable is an open-source launcher, written in Rust with Tauri and Svelte, for players, modders and developers who want control over their installations. Around it sit smaller tools: ResourceMerger, a Rust library for merging resource packs, a VarInt converter for the Minecraft protocol, a rank prefix generator for chat assets, the LuckyBindings Fabric mod and resource packs such as BetterSurvival.</p>
+        </article>
+        <article>
+          <h3><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Developer tooling and language support</h3>
+          <p>I like tools that remove friction from technical work. The SaC extension brings Single Assignment C support to Visual Studio Code, connecting compiler workflows with an everyday editor. VSC-FoP explores feature-oriented programming in the same editor, and smaller projects such as userscripts, Firefox styling fixes and custom new-tab pages improve the tools I use daily.</p>
+        </article>
+        <article>
+          <h3><i class="fa-solid fa-globe" aria-hidden="true"></i> Web applications and experiments</h3>
+          <p>Many ideas start as a small web app. MathGraph visualises material from the Information Systems courses at Radboud University, NoteOverlay annotates MusicXML sheet music, and Luuk’s Lab is a small blog with projects, experiences and opinions. Other entries, like generative wallpapers or a personal scrum board, are smaller experiments in design and planning.</p>
+        </article>
+        <article>
+          <h3><i class="fa-solid fa-code-branch" aria-hidden="true"></i> Open source, with an honest status</h3>
+          <p>Most projects are open source on GitHub, and each one carries a status in the project index: active, occasional, experimental or archived. That shows at a glance which projects receive regular updates, which are maintained when needed, and which are finished work, such as the code from my bachelor thesis on detecting misleading cryptocurrency ads.</p>
+        </article>
+      </div>
+      <p class="section-description index-outro">This website is a project too. The tree in the background is generated in your browser with Three.js from a random seed that changes every day, and it grows from a thin sapling into a full crown as you scroll.</p>
+    </section>
+
+    <section class="panel panel-right panel-inset" aria-labelledby="elsewhere-title" data-scene-focus="0.7" data-snap="center" use:reveal>
       <p class="section-kicker">Elsewhere</p>
       <h2 id="elsewhere-title">Continue exploring.</h2>
       <p class="section-description">Places where the work, code and conversations live.</p>
@@ -181,6 +209,13 @@
   .panel-inset { width: min(520px, 100%); margin-right: 2vw; }
   .panel-left { width: min(620px, 100%); margin-left: 2vw; }
   .panel-indent { margin-left: 7vw; }
+  /* Longer reading section: wider, with its topics in two columns. */
+  .panel-wide { width: min(880px, 100%); }
+  .index-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 2rem; margin: .4rem 0 1.4rem; }
+  .index-grid h3 { display: flex; align-items: center; gap: .6rem; margin: 0 0 .5rem; color: var(--text-main); font-size: 1.02rem; font-weight: 620; letter-spacing: -.01em; }
+  .index-grid h3 i { color: var(--brand-400); font-size: .9rem; }
+  .index-grid p { margin: 0; color: #b9c2c4; font-size: .88rem; line-height: 1.7; }
+  .index-outro { margin-bottom: 0; }
   :global(.reveal-pending) { opacity: 0; transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
   :global(.reveal-pending.panel-right) { transform: translateX(48px); }
   :global(.reveal-pending.panel-left), :global(.reveal-pending.closing) { transform: translateX(-48px); }
@@ -211,6 +246,7 @@
   .category-copy strong,.category-copy small { display: block; }
   .category-copy strong { color: var(--text-main); font-size: .96rem; font-weight: 600; }
   .category-copy small { margin-top: .15rem; color: #a9b4b6; font-size: .78rem; }
+  .category-copy .category-examples { color: #7f8b8e; font-size: .72rem; }
   .category-arrow { color: #83c992; font-size: .9rem; transition: transform .2s; }
   .category-entry:hover .category-arrow { transform: translateX(3px); }
   .social-list { display: grid; grid-template-columns: repeat(2,1fr); gap: .7rem; }
@@ -226,6 +262,7 @@
   .closing h2 { font-size: clamp(2.4rem, 5vw, 4.2rem); text-shadow: 0 2px 30px rgba(0,0,0,.35); }
   .closing .button-primary { margin-top: .8rem; }
   @media (max-width: 760px) {
+    .index-grid { grid-template-columns: 1fr; }
     .wide-container { width: calc(100% - 32px); }
     .hero { align-items: flex-start; padding-top: 7rem; }
     .hero h1 { font-size: clamp(3.4rem, 16vw, 5rem); }

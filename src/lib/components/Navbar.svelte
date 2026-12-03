@@ -67,7 +67,7 @@
 <header class="site-header" class:home-header={isHome} class:tucked={collapsed && !isHome}>
   <div class="header-inner">
     <a class="wordmark" href="/" aria-label="Kablan home">
-      <img class="mark-image" src="/brand-mark.svg" alt="" />
+      <img class="mark-image" src="/brand-mark.svg" alt="Kablan logo" />
       <span>Kablan</span>
     </a>
 
@@ -121,7 +121,7 @@
 {#if drawerOpen}
   <div class="drawer-backdrop" transition:fade={{ duration: 180 }} on:click={() => closeDrawer(false)} role="presentation"></div>
   <nav id="site-menu" class="drawer" bind:this={drawer} aria-label="Site menu" transition:scale={{ start: 0.94, duration: 200, opacity: 0 }}>
-    <a class="drawer-brand" href="/"><img src="/brand-mark.svg" alt="" /><span>Kablan</span></a>
+    <a class="drawer-brand" href="/"><img src="/brand-mark.svg" alt="Kablan logo" /><span>Kablan</span></a>
     <div class="drawer-links">
       {#each links as link}
         <a href={link.href} class:active={link.href !== '/about#contact' && isActive(link.href)}>

@@ -1,13 +1,8 @@
 <script lang="ts">
+  import Seo from "$lib/components/Seo.svelte";
 </script>
 
-<svelte:head>
-  <title>Terms of Service — Luuk (Kablan)</title>
-  <meta
-    name="description"
-    content="Terms of Service for Luuk's personal site and project hub."
-  />
-</svelte:head>
+<Seo title="Terms of service – Luuk Kablan" description="The terms of service for kablan.nl, Luuk Kablan's personal site and project index: use of the site, intellectual property, disclaimer and updates." path="/terms" />
 
 
 <main class="page-wrapper">
