@@ -2,8 +2,12 @@
   import Seo from "$lib/components/Seo.svelte";
 </script>
 
-<Seo title="Terms of service – Luuk Kablan" description="The terms of service for kablan.nl, Luuk Kablan's personal site and project index: use of the site, intellectual property, disclaimer and updates." path="/terms" />
-
+<Seo
+  title="Terms of Service | Luuk Kablan"
+  description="Terms of Service for kablan.nl, the personal website and project index of Luuk Kablan. Information about website usage, intellectual property, disclaimers and policy updates."
+  path="/terms"
+  image="/og-image.png"
+/>
 
 <main class="page-wrapper">
   <section class="section-band intro-band is-flat" data-reveal>
@@ -20,9 +24,21 @@
       <aside class="intro-panel glass-panel">
         <h2>At a glance</h2>
         <ul>
-          <li><i class="fa-solid fa-check"></i><span>Use the site respectfully</span></li>
-          <li><i class="fa-solid fa-check"></i><span>Original content remains owned by Luuk (Kablan)</span></li>
-          <li><i class="fa-solid fa-check"></i><span>Service is provided as-is</span></li>
+          <li>
+            <i class="fa-solid fa-check"></i><span>
+              Use the site respectfully
+            </span>
+          </li>
+          <li>
+            <i class="fa-solid fa-check"></i><span>
+              Original content remains owned by Luuk (Kablan)
+            </span>
+          </li>
+          <li>
+            <i class="fa-solid fa-check"></i><span>
+              Service is provided as-is
+            </span>
+          </li>
         </ul>
       </aside>
     </div>
@@ -33,31 +49,34 @@
       <article class="term-entry">
         <h2>1. Use of Site</h2>
         <p>
-          Content is provided for informational and reference use. You may browse pages,
-          follow links, and use publicly shared resources responsibly.
+          Content is provided for informational and reference use. You may
+          browse pages, follow links, and use publicly shared resources
+          responsibly.
         </p>
         <p>
-          Disruptive behavior, unauthorized access attempts, or abuse of provided services
-          is not allowed.
+          Disruptive behavior, unauthorized access attempts, or abuse of
+          provided services is not allowed.
         </p>
       </article>
 
       <article class="term-entry">
         <h2>2. Intellectual Property</h2>
         <p>
-          Original code, content, and design are owned by Luuk (Kablan) unless otherwise stated.
-          Some projects are open-source and governed by their specific repository licenses.
+          Original code, content, and design are owned by Luuk (Kablan) unless
+          otherwise stated. Some projects are open-source and governed by their
+          specific repository licenses.
         </p>
         <p>
-          Do not redistribute or claim ownership of proprietary material without permission.
+          Do not redistribute or claim ownership of proprietary material without
+          permission.
         </p>
       </article>
 
       <article class="term-entry">
         <h2>3. Disclaimer</h2>
         <p>
-          The site and linked resources are provided without warranties. Availability, correctness,
-          and suitability are not guaranteed.
+          The site and linked resources are provided without warranties.
+          Availability, correctness, and suitability are not guaranteed.
         </p>
         <p>
           Use of information, tools, or linked resources is at your own risk.
@@ -67,11 +86,12 @@
       <article class="term-entry">
         <h2>4. Updates</h2>
         <p>
-          Terms may be updated over time. Continued use after updates indicates acceptance of
-          the revised terms.
+          Terms may be updated over time. Continued use after updates indicates
+          acceptance of the revised terms.
         </p>
         <p>
-          Major changes may be surfaced through this site or linked communication channels.
+          Major changes may be surfaced through this site or linked
+          communication channels.
         </p>
       </article>
     </div>
@@ -83,17 +103,28 @@
         <p class="eyebrow">Contact</p>
         <h2>Need clarification?</h2>
         <p>
-          For terms-related questions, reach out through the links below or visit the
+          For terms-related questions, reach out through the links below or
+          visit the
           <a href="/about">About page</a>.
         </p>
       </div>
 
       <div class="contact-links">
-        <a href="https://luuk.kablan.nl/github" target="_blank" rel="noopener" class="contact-link">
+        <a
+          href="https://luuk.kablan.nl/github"
+          target="_blank"
+          rel="noopener"
+          class="contact-link"
+        >
           <i class="fa-brands fa-github"></i>
           <span>GitHub</span>
         </a>
-        <a href="https://luuk.kablan.nl/linkedin" target="_blank" rel="noopener" class="contact-link">
+        <a
+          href="https://luuk.kablan.nl/linkedin"
+          target="_blank"
+          rel="noopener"
+          class="contact-link"
+        >
           <i class="fa-brands fa-linkedin"></i>
           <span>LinkedIn</span>
         </a>
@@ -250,7 +281,9 @@
     display: inline-flex;
     align-items: center;
     gap: 0.58rem;
-    transition: background 0.2s ease, border-color 0.2s ease;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease;
   }
 
   .contact-link i {

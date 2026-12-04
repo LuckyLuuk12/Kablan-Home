@@ -2,8 +2,12 @@
   import Seo from "$lib/components/Seo.svelte";
 </script>
 
-<Seo title="Privacy policy – Luuk Kablan" description="How kablan.nl handles privacy: what information is collected, cookies and advertising, third-party services, and how to make a data request." path="/privacy" />
-
+<Seo
+  title="Privacy Policy | Luuk Kablan"
+  description="Read the Privacy Policy for kablan.nl to learn how Luuk Kablan handles personal information, cookies, advertising, third-party services and data requests."
+  path="/privacy"
+  image="/og-image.png"
+/>
 
 <main class="page-wrapper">
   <section class="section-band intro-band is-flat" data-reveal>
@@ -20,9 +24,21 @@
       <aside class="intro-panel glass-panel">
         <h2>At a glance</h2>
         <ul>
-          <li><i class="fa-solid fa-check"></i><span>Minimal personal data handling</span></li>
-          <li><i class="fa-solid fa-check"></i><span>Cookie consent controls ad loading</span></li>
-          <li><i class="fa-solid fa-check"></i><span>Third-party links have their own policies</span></li>
+          <li>
+            <i class="fa-solid fa-check"></i><span>
+              Minimal personal data handling
+            </span>
+          </li>
+          <li>
+            <i class="fa-solid fa-check"></i><span>
+              Cookie consent controls ad loading
+            </span>
+          </li>
+          <li>
+            <i class="fa-solid fa-check"></i><span>
+              Third-party links have their own policies
+            </span>
+          </li>
         </ul>
       </aside>
     </div>
@@ -33,47 +49,50 @@
       <article class="policy-entry">
         <h2>1. Information Collected</h2>
         <p>
-          Basic technical information such as IP address, browser type, and visited pages may
-          be collected through normal server logging and third-party services used on this site.
+          Basic technical information such as IP address, browser type, and
+          visited pages may be collected through normal server logging and
+          third-party services used on this site.
         </p>
         <p>
-          This information is used for site operation, aggregate analytics, and reliability improvements.
+          This information is used for site operation, aggregate analytics, and
+          reliability improvements.
         </p>
       </article>
 
       <article class="policy-entry">
         <h2>2. Cookies and Advertising</h2>
         <p>
-          Google AdSense may be used to serve ads. AdSense can place cookies and process usage data
-          to personalize or measure advertising.
+          Google AdSense may be used to serve ads. AdSense can place cookies and
+          process usage data to personalize or measure advertising.
         </p>
         <p>
-          You can accept or refuse advertising cookies through the consent banner. If refused, ad scripts
-          are not loaded.
+          You can accept or refuse advertising cookies through the consent
+          banner. If refused, ad scripts are not loaded.
         </p>
         <p>
-          The homepage sets one functional cookie, <code>kablan_tree_seed</code>, holding a random number
-          that decides the shape of the tree in the background. It contains no personal data, is never sent
-          to third parties and expires after 24 hours, after which you get a new tree.
+          The homepage sets one functional cookie, <code>
+            kablan_tree_seed
+          </code>, holding a random number that decides the shape of the tree in
+          the background. It contains no personal data, is never sent to third
+          parties and expires after 24 hours, after which you get a new tree.
         </p>
       </article>
 
       <article class="policy-entry">
         <h2>3. Third-Party Services</h2>
         <p>
-          This site links to third-party services (for example GitHub, LinkedIn, Ko-fi, and related project sites).
-          Those services operate under their own privacy policies.
+          This site links to third-party services (for example GitHub, LinkedIn,
+          Ko-fi, and related project sites). Those services operate under their
+          own privacy policies.
         </p>
-        <p>
-          I am not responsible for external service data practices.
-        </p>
+        <p>I am not responsible for external service data practices.</p>
       </article>
 
       <article class="policy-entry">
         <h2>4. Data Requests</h2>
         <p>
-          If you have a request related to data access, correction, or deletion, use the contact options
-          on the <a href="/about">About page</a>.
+          If you have a request related to data access, correction, or deletion,
+          use the contact options on the <a href="/about">About page</a>.
         </p>
         <p>
           Requests are handled promptly in line with applicable regulations.
@@ -91,11 +110,21 @@
       </div>
 
       <div class="contact-links">
-        <a href="https://luuk.kablan.nl/github" target="_blank" rel="noopener" class="contact-link">
+        <a
+          href="https://luuk.kablan.nl/github"
+          target="_blank"
+          rel="noopener"
+          class="contact-link"
+        >
           <i class="fa-brands fa-github"></i>
           <span>GitHub</span>
         </a>
-        <a href="https://luuk.kablan.nl/linkedin" target="_blank" rel="noopener" class="contact-link">
+        <a
+          href="https://luuk.kablan.nl/linkedin"
+          target="_blank"
+          rel="noopener"
+          class="contact-link"
+        >
           <i class="fa-brands fa-linkedin"></i>
           <span>LinkedIn</span>
         </a>
@@ -252,7 +281,9 @@
     display: inline-flex;
     align-items: center;
     gap: 0.58rem;
-    transition: background 0.2s ease, border-color 0.2s ease;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease;
   }
 
   .contact-link i {
