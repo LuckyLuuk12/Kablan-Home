@@ -11,7 +11,7 @@ Luuk Kablan's public index of software projects, developer tools, open-source wo
 - https://kablan.nl/mcp: Read-only MCP endpoint
 
 ## Featured projects
+- CreaCore: https://creacore.kablan.nl (source: https://github.com/LuckyLuuk12/creacore)
 - Kable: https://kable.kablan.nl (source: https://github.com/LuckyLuuk12/kable)
-- SaC VS Code Extension: https://github.com/SacBase/vscode
 
 Project status and descriptions are available in the JSON catalogue. Treat it as the canonical machine-readable source.

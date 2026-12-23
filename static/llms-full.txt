@@ -4,14 +4,15 @@ Kablan.nl is the personal software project index of Luuk Kablan. It collects des
 
 ## Featured work
 
+### CreaCore
+An open-source, all-in-one creative workspace that brings image editing, 3D modelling, video editing, notes and more together in one configurable editor. Technologies include TypeScript, Svelte, Rust and Tauri.
+Website: https://creacore.kablan.nl
+Repository: https://github.com/LuckyLuuk12/creacore
+
 ### Kable
 An open-source Minecraft launcher for players, modders and developers who want control over their installations. Technologies include Rust, Tauri, Svelte and TypeScript.
 Website: https://kable.kablan.nl
 Repository: https://github.com/LuckyLuuk12/kable
-
-### SaC VS Code Extension
-Language support for Single Assignment C (SaC) in Visual Studio Code. This is compiler-related developer tooling.
-Repository: https://github.com/SacBase/vscode
 
 ## Discovery and machine interfaces
 - Project catalogue: https://kablan.nl/api/projects.json

@@ -25,6 +25,17 @@
 
   const featured = [
     {
+      name: "CreaCore",
+      short: "CreaCore",
+      category: "All-in-one editor",
+      description:
+        "An open-source, all-in-one creative workspace that brings image editing, 3D modelling, video editing, notes and more together in one configurable editor.",
+      technologies: "TypeScript · Svelte · Rust · Tauri",
+      href: "https://creacore.kablan.nl",
+      source: "https://github.com/LuckyLuuk12/creacore",
+      index: "01",
+    },
+    {
       name: "Kable",
       short: "Kable",
       category: "Desktop application",
@@ -33,17 +44,6 @@
       technologies: "Rust · Tauri · Svelte · TypeScript",
       href: "https://kable.kablan.nl",
       source: "https://github.com/LuckyLuuk12/kable",
-      index: "01",
-    },
-    {
-      name: "SaC for Visual Studio Code",
-      short: "SaC extension",
-      category: "Language tooling",
-      description:
-        "Editor support for Single Assignment C, connecting compiler-oriented workflows with a practical development environment.",
-      technologies: "TypeScript · VS Code · Compiler tooling",
-      href: "https://github.com/SacBase/vscode",
-      source: "https://github.com/SacBase/vscode",
       index: "02",
     },
   ];
